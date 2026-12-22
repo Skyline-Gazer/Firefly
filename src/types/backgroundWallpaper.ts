@@ -21,12 +21,6 @@ export type BackgroundWallpaperConfig = {
 			subtitle?: string | string[]; // 副标题，支持单个字符串或字符串数组
 			titleSize?: string; // 主标题字体大小，如 "3.5rem"
 			subtitleSize?: string; // 副标题字体大小，如 "1.5rem"
-			typewriter?: {
-				enable: boolean; // 是否启用打字机效果
-				speed: number; // 打字速度（毫秒）
-				deleteSpeed: number; // 删除速度（毫秒）
-				pauseTime: number; // 完整显示后的暂停时间（毫秒）
-			};
 			// 首页横幅标题下方的链接图标（可选）
 			linksEnable?: boolean; // 是否显示标题下方的链接图标（默认 true）
 			links?: {

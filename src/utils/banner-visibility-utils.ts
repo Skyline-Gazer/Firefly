@@ -36,7 +36,6 @@ export interface BannerVisibilityState {
 	homeTextEnable: boolean;
 	showHomeText: boolean;
 	homeTextLinksEnable: boolean;
-	initialRandomSubtitle: string | undefined;
 	showBannerPostMeta: boolean;
 	bannerPostInfoMode: "description" | "meta";
 	bannerDescriptionWidth: string | undefined;
@@ -50,16 +49,6 @@ export interface BannerVisibilityState {
 	hasMultipleImages: boolean;
 	configQuality: number;
 	mobileQuality: number;
-}
-
-/** 随机选择副标题（当打字机关闭且为数组时）；运行时内联脚本会再选一次，此处为 SSR 初始值 */
-function getRandomSubtitle(): string | undefined {
-	const subtitle = backgroundWallpaper.common?.homeText?.subtitle;
-	if (Array.isArray(subtitle)) {
-		const randomIndex = Math.floor(Math.random() * subtitle.length);
-		return subtitle[randomIndex];
-	}
-	return subtitle;
 }
 
 /** 按字符宽度估算描述所需行数，返回合适的 em 宽度（纯文本测量，从 MainGridLayout 迁出） */
@@ -197,7 +186,6 @@ export function getBannerVisibilityState(
 		homeTextEnable,
 		showHomeText,
 		homeTextLinksEnable,
-		initialRandomSubtitle: getRandomSubtitle(),
 		showBannerPostMeta,
 		bannerPostInfoMode,
 		bannerDescriptionWidth,
