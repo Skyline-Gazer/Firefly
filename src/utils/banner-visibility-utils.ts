@@ -52,7 +52,7 @@ export interface BannerVisibilityState {
 	mobileQuality: number;
 }
 
-/** 随机选择副标题（当打字机关闭且为数组时）；运行时内联脚本会再选一次，此处为 SSR 初始值 */
+/** 随机选择副标题（当配置为数组时）；运行时内联脚本会再选一次，此处为 SSR 初始值 */
 function getRandomSubtitle(): string | undefined {
 	const subtitle = backgroundWallpaper.common?.homeText?.subtitle;
 	if (Array.isArray(subtitle)) {

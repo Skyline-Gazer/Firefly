@@ -1,6 +1,5 @@
 ---
 import { Icon } from "astro-icon/components";
-import TypewriterText from "@/components/features/TypewriterText.astro";
 import { backgroundWallpaper } from "@/config";
 import { encodeMailto, MAILTO_ONCLICK_SCRIPT } from "@/utils/email-utils";
 
@@ -25,19 +24,10 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
                 )}
                 {homeText.subtitle && (
                     <div id="banner-subtitle" class="banner-subtitle text-white/90 leading-snug" style={{ fontSize: homeText.subtitleSize || "1.5rem" }} data-subtitles={JSON.stringify(homeText.subtitle)}>
-                        {homeText.typewriter?.enable ? (
-                            <TypewriterText
-                                text={homeText.subtitle}
-                                speed={homeText.typewriter.speed}
-                                deleteSpeed={homeText.typewriter.deleteSpeed}
-                                pauseTime={homeText.typewriter.pauseTime}
-                            />
-                        ) : (
-                            initialRandomSubtitle
-                        )}
+                        {initialRandomSubtitle}
                     </div>
                 )}
-                {/* 横幅标题下方的链接图标（subtitle 的兄弟节点，避免被打字机/随机副标题的 textContent 覆盖清掉） */}
+                {/* 横幅标题下方的链接图标（subtitle 的兄弟节点，避免被随机副标题的 textContent 覆盖清掉） */}
                 {homeTextLinksEnable && homeTextLinks && homeTextLinks.length > 0 && (
                     <div class="banner-links mt-5 flex items-center justify-center gap-3 pointer-events-auto">
                         {homeTextLinks.map((link) => {
@@ -82,8 +72,7 @@ const homeTextLinksEnable = homeText?.linksEnable !== false;
 
         try {
             const subtitles = JSON.parse(subtitlesData);
-            // Only randomize if it's an array and typewriter is NOT enabled (check for typewriter class)
-            if (Array.isArray(subtitles) && subtitles.length > 0 && !subtitleElement.querySelector('.typewriter')) {
+            if (Array.isArray(subtitles) && subtitles.length > 0) {
                 // Use a global variable to persist the subtitle across Swup navigations
                 // This variable will be reset on full page reload (F5), meeting the requirement
                 if (!window.fireflyCachedSubtitle) {
