@@ -484,16 +484,6 @@ export const ko: Translation = {
 	[Key.codeCollapsibleExpanded]: "코드 블록 펼쳐짐",
 	[Key.codeCollapsibleCollapsed]: "코드 블록 접힘",
 
-	// Gallery Page
-	[Key.gallery]: "갤러리",
-	[Key.galleryDescription]: "삶의 아름다운 순간을 담다",
-	[Key.galleryPhotos]: "장",
-	[Key.galleryAlbums]: "앨범",
-	[Key.galleryNoAlbums]: "아직 앨범이 없습니다",
-	[Key.galleryBackToAlbums]: "앨범으로 돌아가기",
-	[Key.galleryEnterAlbum]: "앨범 보기",
-	[Key.searchAlbums]: "앨범 검색...",
-
 	// Password Protection
 	[Key.passwordProtected]: "비밀번호로 보호됨",
 	[Key.passwordProtectedDesc]:

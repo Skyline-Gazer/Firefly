@@ -188,7 +188,6 @@ src/
 │   ├── fontConfig.ts             # 字体配置
 │   ├── FooterConfig.html           # 页脚配置
 │   ├── friendsConfig.ts          # 友链配置
-│   ├── galleryConfig.ts          # 相册配置
 │   ├── licenseConfig.ts          # 许可证配置
 │   ├── musicConfig.ts            # 音乐播放器配置
 │   ├── navBarConfig.ts           # 导航栏配置
