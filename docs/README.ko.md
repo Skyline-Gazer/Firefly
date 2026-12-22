@@ -193,7 +193,6 @@ src/
 │   ├── licenseConfig.ts          # License configuration
 │   ├── musicConfig.ts            # Music player configuration
 │   ├── navBarConfig.ts           # Navbar configuration
-│   ├── pioConfig.ts              # Mascot configuration
 │   ├── mermaidConfig.ts          # Mermaid diagram configuration
 │   ├── plantumlConfig.ts         # PlantUML diagram configuration
 │   ├── profileConfig.ts          # User profile configuration
@@ -288,7 +287,6 @@ Firefly 관련 이미지 에셋의 저작권은 게임 ["붕괴: 스타레일"](
 
 ### 기타 참고 자료
 - 블로거 `霞葉`의 [Bangumi Collection](https://kasuha.com/posts/fuwari-enhance-ep2/) 페이지 컴포넌트
-- Bilibili 크리에이터 `公公的日常`의 Q 버전 [Firefly 마스코트 Spine 모델](https://www.bilibili.com/video/BV1fuVzzdE5y)
 
 ## 📝 라이선스
 

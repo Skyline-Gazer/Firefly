@@ -194,7 +194,6 @@ src/
 │   ├── licenseConfig.ts          # ライセンス設定
 │   ├── musicConfig.ts            # 音楽プレーヤー設定
 │   ├── navBarConfig.ts           # ナビゲーションバー設定
-│   ├── pioConfig.ts              # マスコット設定
 │   ├── mermaidConfig.ts          # Mermaid 図表設定
 │   ├── plantumlConfig.ts         # PlantUML 図表設定
 │   ├── profileConfig.ts          # ユーザープロフィール設定
@@ -288,7 +287,6 @@ Astro がデフォルトで対応している[GitHub Flavored Markdown](https://
 
 ### その他の参考
 - ブロガー`霞葉`の [Bangumi コレクション](https://kasuha.com/posts/fuwari-enhance-ep2/) ページコンポーネント
-- Bilibili クリエイター `公公的日常` のQ版 [蛍看板娘 Spine モデル](https://www.bilibili.com/video/BV1fuVzzdE5y)
 
 ## 📝 ライセンス
 
