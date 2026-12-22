@@ -4,7 +4,6 @@ import Advertisement from "@/components/widget/Advertisement.astro";
 import Announcement from "@/components/widget/Announcement.astro";
 import Calendar from "@/components/widget/Calendar.astro";
 import Categories from "@/components/widget/Categories.astro";
-import Music from "@/components/widget/Music.astro";
 import Profile from "@/components/widget/Profile.astro";
 import SidebarTOC from "@/components/widget/SidebarTOC.astro";
 import SiteInfo from "@/components/widget/SiteInfo.astro";
@@ -21,7 +20,6 @@ import { isArticleDetailPage } from "@/utils/url-utils";
 interface Props {
 	class?: string;
 	headings?: MarkdownHeading[];
-	encrypted?: boolean;
 	side?: "left" | "right" | "bottom";
 }
 
@@ -51,7 +49,6 @@ const componentMap = {
 	advertisement: Advertisement,
 	stats: SiteStats,
 	calendar: Calendar,
-	music: Music,
 	siteInfo: SiteInfo,
 };
 
@@ -142,7 +139,6 @@ const getComponentProps = (
 		return {
 			...baseProps,
 			headings: Astro.props.headings || [],
-			encrypted: Astro.props.encrypted || false,
 		};
 	}
 

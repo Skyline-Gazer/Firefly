@@ -31,27 +31,6 @@ export const ru: Translation = {
 	[Key.postList]: "Список постов",
 	[Key.tableOfContents]: "Содержание",
 	[Key.tocEmpty]: "На этой странице нет оглавления",
-	[Key.music]: "Музыка",
-	[Key.musicNoPlaying]: "Ничего не воспроизводится",
-	[Key.musicLyrics]: "Текст песни",
-	[Key.musicVolume]: "Громкость",
-	[Key.musicPlayMode]: "Переключить режим воспроизведения",
-	[Key.musicPrev]: "Предыдущий трек",
-	[Key.musicNext]: "Следующий трек",
-	[Key.musicPlaylist]: "Плейлист",
-	[Key.musicNoLyrics]: "Текст песни отсутствует",
-	[Key.musicLoadingLyrics]: "Загрузка текста песни...",
-	[Key.musicFailedLyrics]: "Ошибка загрузки текста песни",
-	[Key.musicNoSongs]: "Нет песен",
-	[Key.musicError]: "Ошибка плеера",
-	[Key.musicPlay]: "Воспроизвести",
-	[Key.musicPause]: "Пауза",
-	[Key.musicProgress]: "Прогресс воспроизведения",
-	[Key.musicCover]: "Обложка",
-	[Key.musicNoCover]: "Нет обложки",
-	[Key.musicAudioPlayer]: "Аудиоплеер",
-	[Key.musicFloatingLyrics]: "Плавающие субтитры",
-	[Key.musicCloseFloatingLyrics]: "Закрыть плавающие субтитры",
 
 	// Объявление
 	[Key.announcement]: "Объявление",
@@ -61,8 +40,7 @@ export const ru: Translation = {
 	[Key.commentSection]: "Комментарии",
 	[Key.commentSubtitle]: "Поделитесь своими мыслями и обсудите с остальными",
 	[Key.commentNotConfigured]: "Система комментариев не настроена",
-	[Key.guestbookCommentHint]:
-		"Вы еще не включили систему комментариев в файле конфигурации. После включения посетители смогут оставлять сообщения здесь",
+
 	[Key.friends]: "Ссылки",
 	[Key.friendsDescription]:
 		"Вот мои друзья, добро пожаловать посетить и общаться друг с другом",
@@ -85,9 +63,7 @@ export const ru: Translation = {
 	[Key.projectStatusDeveloping]: "В разработке",
 	[Key.projectStatusPublished]: "Опубликовано",
 	[Key.projectStatusArchived]: "В архиве",
-	[Key.guestbook]: "Гостевая книга",
-	[Key.guestbookDescription]:
-		"Добро пожаловать, оставьте свой след здесь, поделитесь своими мыслями и предложениями",
+
 	[Key.untitled]: "Без названия",
 	[Key.uncategorized]: "Без категории",
 	[Key.noTags]: "Нет тегов",
@@ -179,75 +155,6 @@ export const ru: Translation = {
 	[Key.bangumiLastUpdated]: "Дата обновления данных",
 	[Key.bangumiUpdatedAt]: "Время сборки",
 	[Key.bangumiDataStatic]: "Статические данные",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "Мой список визуальных новелл VNDB",
-	[Key.vndbFilterAll]: "Все",
-	[Key.vndbFilterVoted]: "Оценено",
-	[Key.vndbFilterUnvoted]: "Без оценки",
-	[Key.vndbFilterNotes]: "С заметками",
-	[Key.vndbStatusWishlist]: "Хочу сыграть",
-	[Key.vndbStatusPlaying]: "Играю",
-	[Key.vndbStatusFinished]: "Пройдено",
-	[Key.vndbStatusStalled]: "Отложено",
-	[Key.vndbStatusDropped]: "Брошено",
-	[Key.vndbStatusUnknown]: "Неизвестно",
-	[Key.vndbNoData]: "Нет данных",
-	[Key.vndbNoDataDescription]: "В этой категории нет элементов",
-	[Key.vndbEmpty]: "Нет данных",
-	[Key.vndbEmptyReason]:
-		"Возможные причины: ID пользователя не существует, список закрыт, проблемы с сетью или ограничение API",
-	[Key.vndbFetchError]: "Ошибка загрузки данных VNDB",
-	[Key.vndbFetchErrorDesc]:
-		"Не удалось загрузить данные из VNDB API при сборке. Эта страница временно недоступна.",
-	[Key.vndbNotConfigured]: "ID пользователя VNDB не настроен",
-	[Key.vndbNotConfiguredDesc]:
-		"Укажите ID пользователя VNDB в src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Дата обновления данных",
-	[Key.vndbVotes]: "голосов",
-	[Key.vndbLengthVeryShort]: "Очень короткая",
-	[Key.vndbLengthShort]: "Короткая",
-	[Key.vndbLengthMedium]: "Средняя",
-	[Key.vndbLengthLong]: "Длинная",
-	[Key.vndbLengthVeryLong]: "Очень длинная",
-
-	// Отслеживание аниме - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "Мой список Bilibili (аниме и сериалы)",
-	[Key.bilibiliNotConfigured]: "Источник данных Bilibili не настроен",
-	[Key.bilibiliNotConfiguredDesc]:
-		"Настройте bilibili.uid в src/config/siteConfig.ts",
-
-	// Отслеживание аниме - общие компоненты
-	[Key.animeTotal]: "Всего",
-	[Key.animeAverageRating]: "Средний рейтинг",
-	[Key.animeSearch]: "Поиск аниме...",
-	[Key.animeAllTypes]: "Все",
-	[Key.animeTV]: "TV Аниме",
-	[Key.animeMovie]: "Фильм",
-	[Key.animeRatingDesc]: "По рейтингу ↓",
-	[Key.animeRatingAsc]: "По рейтингу ↑",
-	[Key.animeDateDesc]: "Сначала новые",
-	[Key.animeDateAsc]: "Сначала старые",
-	[Key.animeNoResults]: "Аниме не найдено",
-	[Key.animeLastUpdated]: "Дата обновления данных",
-	[Key.animeEpStatus]: "Прогресс",
-	[Key.animeViewDetails]: "Подробнее",
-	[Key.animeBilibiliAvg]: "Bilibili ср.",
-	[Key.animeNoOverview]: "Нет описания",
-	[Key.animeClose]: "Закрыть",
-	[Key.animeSynopsis]: "Описание",
-	[Key.animeWatchNow]: "Смотреть",
-	[Key.animeAllWithCount]: "Все ({count})",
-	[Key.animeTVWithCount]: "ТВ ({count})",
-	[Key.animeMovieWithCount]: "Фильм ({count})",
-	[Key.animeTypeAnime]: "Аниме",
-	[Key.animeTypeMovie]: "Фильм",
-	[Key.animeTypeDocumentary]: "Документальный",
-	[Key.animeTypeChinese]: "Китайское аниме",
-	[Key.animeTypeDrama]: "Сериал",
-	[Key.animeTypeConcert]: "Концерт",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -364,7 +271,6 @@ export const ru: Translation = {
 	[Key.noSeries]: "Пока нет серий",
 
 	// Зашифровано
-	[Key.postEncrypted]: "Эта статья зашифрована",
 
 	// Режим обоев
 	[Key.wallpaperMode]: "Режим обоев",
@@ -381,8 +287,7 @@ export const ru: Translation = {
 	[Key.wallpaperTitle]: "Заголовок главных обоев",
 	[Key.wallpaperCarousel]: "Карусель обоев",
 	[Key.gradientTransition]: "Градиентный переход",
-	[Key.sakuraEffect]: "Эффект сакуры",
-	[Key.effectsSettings]: "Настройки эффектов",
+
 	[Key.overlaySettings]: "Настройки прозрачности",
 	[Key.overlayOpacity]: "Прозрачность обоев",
 	[Key.overlayBlur]: "Размытие фона",
@@ -391,7 +296,6 @@ export const ru: Translation = {
 	// Вкладки панели настроек
 	[Key.settingsTabAppearance]: "Оформление",
 	[Key.settingsTabWallpaper]: "Обои",
-	[Key.settingsTabEffects]: "Эффекты",
 
 	// Стиль карточек
 	[Key.cardSettings]: "Стиль карточек",
@@ -496,8 +400,6 @@ export const ru: Translation = {
 	[Key.passwordPlaceholder]: "Введите пароль",
 	[Key.passwordSubmit]: "Разблокировать",
 	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
-	[Key.passwordProtectedRss]:
-		"Эта статья зашифрована. Пожалуйста, посетите сайт для просмотра.",
 
 	// Фоновый видеоплеер
 	[Key.videoPlay]: "Воспроизвести фоновое видео",

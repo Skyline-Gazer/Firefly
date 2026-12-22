@@ -146,7 +146,7 @@ function renderRandomPosts() {
     var emptyTemplate = document.getElementById('random-posts-empty');
     container.innerHTML = '';
     var candidates = allPosts.filter(function(p) {
-      return !excludeSet[p.id] && !p.password;
+      return !excludeSet[p.id];
     });
 
     // Fisher-Yates shuffle

@@ -22,7 +22,6 @@ interface Props {
 	description: string;
 	draft: boolean;
 	pinned?: boolean;
-	password?: boolean;
 	style: string;
 	loading?: "lazy" | "eager";
 }
@@ -36,7 +35,6 @@ const {
 	image,
 	description,
 	pinned,
-	password,
 	style,
 	loading = "lazy",
 } = Astro.props;
@@ -133,14 +131,6 @@ const minutes = remarkPluginFrontmatter.minutes;
     >
       {title}
 
-      {
-        password && (
-          <Icon
-            name="material-symbols:lock-outline"
-            class="inline text-2xl align-middle -translate-y-px"
-          />
-        )
-      }
     </a>
 
     <!-- metadata -->

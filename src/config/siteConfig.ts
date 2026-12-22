@@ -12,8 +12,6 @@ const pages = resolvePageToggles({
 
 	// 友链页面开关
 	friends: true,
-	// 留言板页面开关，需要配置评论系统
-	guestbook: true,
 
 	// ── 我的 (My) ──────────────────────────────────
 
@@ -21,12 +19,8 @@ const pages = resolvePageToggles({
 	projects: true,
 	// 书签导航页面开关
 	booknav: true,
-	// 哔哩哔哩追番页面开关
-	bilibili: false,
 	// 番组计划页面开关
 	bangumi: false,
-	// VNDB页面开关
-	vndb: false,
 	// MyAnimeList页面开关
 	mal: false,
 
@@ -255,12 +249,6 @@ export const siteConfig: SiteConfig = {
 		},
 	},
 
-	// ── Bilibili配置 ──────────────────────────────────
-	bilibili: {
-		// 你的 Bilibili 用户 UID
-		uid: "38932988",
-	},
-
 	// ── 番组计划bangumi配置 ──────────────────────────────────
 	bangumi: {
 		// Bangumi用户ID
@@ -281,26 +269,6 @@ export const siteConfig: SiteConfig = {
 		// categories: {
 		// 	game: false, // 禁用游戏分类显示
 		// },
-		// NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
-		nsfw: "hide",
-	},
-
-	// ── VNDB配置 ──────────────────────────────────
-	vndb: {
-		// VNDB 用户 ID
-		userId: "u358128",
-		// 数据模式：static=构建时获取，dynamic=客户端实时获取
-		// static 模式在构建时获取数据并静态渲染，部署后数据不更新
-		// dynamic 模式在浏览器中实时请求 API，始终显示最新数据
-		mode: "static",
-		// 构建时下载并压缩封面到 public/vndb-covers，图片由本站服务器提供
-		downloadCovers: false,
-		// VNDB API 地址
-		apiUrl: "https://api.vndb.org/kana",
-		// 条目详情页地址，末尾需要带 /
-		vnBaseUrl: "https://vndb.org/",
-		// 私密列表访问令牌，仅 static 模式下使用；不要把真实令牌提交到公开仓库！
-		apiToken: "",
 		// NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
 		nsfw: "hide",
 	},
@@ -341,7 +309,6 @@ export const siteConfig: SiteConfig = {
 			"*.hdslb.com",
 			"*.bilibili.com",
 			"*.myanimelist.net",
-			"*.vndb.org",
 		],
 	},
 

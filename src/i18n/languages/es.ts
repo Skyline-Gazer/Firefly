@@ -31,27 +31,6 @@ export const es: Translation = {
 	[Key.postList]: "Lista de entradas",
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
-	[Key.music]: "Música",
-	[Key.musicNoPlaying]: "Nada en reproducción",
-	[Key.musicLyrics]: "Letra",
-	[Key.musicVolume]: "Volumen",
-	[Key.musicPlayMode]: "Cambiar modo de reproducción",
-	[Key.musicPrev]: "Anterior",
-	[Key.musicNext]: "Siguiente",
-	[Key.musicPlaylist]: "Lista de reproducción",
-	[Key.musicNoLyrics]: "Letra no disponible",
-	[Key.musicLoadingLyrics]: "Cargando letra...",
-	[Key.musicFailedLyrics]: "No se ha podido cargar la letra",
-	[Key.musicNoSongs]: "No hay canciones",
-	[Key.musicError]: "Error del reproductor",
-	[Key.musicPlay]: "Reproducir",
-	[Key.musicPause]: "Pausar",
-	[Key.musicProgress]: "Progreso de reproducción",
-	[Key.musicCover]: "Portada",
-	[Key.musicNoCover]: "Portada no disponible",
-	[Key.musicAudioPlayer]: "Reproductor de audio",
-	[Key.musicFloatingLyrics]: "Letra flotante",
-	[Key.musicCloseFloatingLyrics]: "Cerrar la letra flotante",
 
 	// Announcement
 	[Key.announcement]: "Anuncio",
@@ -61,8 +40,7 @@ export const es: Translation = {
 	[Key.commentSection]: "Comentarios",
 	[Key.commentSubtitle]: "Comparte tu opinión y conversa con los demás",
 	[Key.commentNotConfigured]: "Sistema de comentarios no configurado",
-	[Key.guestbookCommentHint]:
-		"Aún no has activado el sistema de comentarios en el archivo de configuración. Cuando lo actives, los visitantes podrán dejar mensajes aquí",
+
 	[Key.friends]: "Amigos",
 	[Key.friendsDescription]:
 		"Estos son mis amigos: visita sus sitios y conócelos",
@@ -85,9 +63,7 @@ export const es: Translation = {
 	[Key.projectStatusDeveloping]: "En desarrollo",
 	[Key.projectStatusPublished]: "Publicado",
 	[Key.projectStatusArchived]: "Archivado",
-	[Key.guestbook]: "Libro de visitas",
-	[Key.guestbookDescription]:
-		"Deja aquí tu huella y comparte tus ideas y sugerencias",
+
 	[Key.untitled]: "Sin título",
 	[Key.uncategorized]: "Sin categoría",
 	[Key.noTags]: "Sin etiquetas",
@@ -179,75 +155,6 @@ export const es: Translation = {
 	[Key.bangumiLastUpdated]: "Datos actualizados el",
 	[Key.bangumiUpdatedAt]: "Fecha de compilación",
 	[Key.bangumiDataStatic]: "Datos estáticos",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "Mi lista de novelas visuales en VNDB",
-	[Key.vndbFilterAll]: "Todo",
-	[Key.vndbFilterVoted]: "Con voto",
-	[Key.vndbFilterUnvoted]: "Sin voto",
-	[Key.vndbFilterNotes]: "Con notas",
-	[Key.vndbStatusWishlist]: "Lista de deseos",
-	[Key.vndbStatusPlaying]: "Jugando",
-	[Key.vndbStatusFinished]: "Terminado",
-	[Key.vndbStatusStalled]: "Estancado",
-	[Key.vndbStatusDropped]: "Abandonado",
-	[Key.vndbStatusUnknown]: "Desconocido",
-	[Key.vndbNoData]: "Sin datos",
-	[Key.vndbNoDataDescription]: "No hay elementos en esta categoría",
-	[Key.vndbEmpty]: "Sin datos",
-	[Key.vndbEmptyReason]:
-		"Posibles causas: el ID de usuario no existe, la lista es privada, hay un problema de red o se ha alcanzado el límite de la API",
-	[Key.vndbFetchError]: "Error al obtener los datos de VNDB",
-	[Key.vndbFetchErrorDesc]:
-		"No se han podido obtener los datos de la API de VNDB durante la compilación. Esta página no está disponible temporalmente.",
-	[Key.vndbNotConfigured]: "ID de usuario de VNDB no configurado",
-	[Key.vndbNotConfiguredDesc]:
-		"Configura tu ID de usuario de VNDB en src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Datos actualizados el",
-	[Key.vndbVotes]: "votos",
-	[Key.vndbLengthVeryShort]: "Muy corta",
-	[Key.vndbLengthShort]: "Corta",
-	[Key.vndbLengthMedium]: "Media",
-	[Key.vndbLengthLong]: "Larga",
-	[Key.vndbLengthVeryLong]: "Muy larga",
-
-	// Anime Tracking - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "Lo que sigo en Bilibili (anime y series)",
-	[Key.bilibiliNotConfigured]: "Bilibili no configurado",
-	[Key.bilibiliNotConfiguredDesc]:
-		"Configura bilibili.uid en src/config/siteConfig.ts",
-
-	// Anime Tracking - Shared components
-	[Key.animeTotal]: "Total",
-	[Key.animeAverageRating]: "Nota media",
-	[Key.animeSearch]: "Buscar anime...",
-	[Key.animeAllTypes]: "Todo",
-	[Key.animeTV]: "Anime de TV",
-	[Key.animeMovie]: "Película",
-	[Key.animeRatingDesc]: "Mayor puntuación",
-	[Key.animeRatingAsc]: "Menor puntuación",
-	[Key.animeDateDesc]: "Más recientes",
-	[Key.animeDateAsc]: "Más antiguos",
-	[Key.animeNoResults]: "No se ha encontrado ningún anime",
-	[Key.animeLastUpdated]: "Datos actualizados el",
-	[Key.animeEpStatus]: "Progreso",
-	[Key.animeViewDetails]: "Ver detalles",
-	[Key.animeBilibiliAvg]: "Media en Bilibili",
-	[Key.animeNoOverview]: "Sinopsis no disponible",
-	[Key.animeClose]: "Cerrar",
-	[Key.animeSynopsis]: "Sinopsis",
-	[Key.animeWatchNow]: "Ver ahora",
-	[Key.animeAllWithCount]: "Todo ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "Películas ({count})",
-	[Key.animeTypeAnime]: "Anime",
-	[Key.animeTypeMovie]: "Película",
-	[Key.animeTypeDocumentary]: "Documental",
-	[Key.animeTypeChinese]: "Animación china",
-	[Key.animeTypeDrama]: "Serie de TV",
-	[Key.animeTypeConcert]: "Concierto",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -364,7 +271,6 @@ export const es: Translation = {
 	[Key.noSeries]: "Aún no hay series",
 
 	// Encrypted
-	[Key.postEncrypted]: "Esta entrada está cifrada",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Modo de fondo",
@@ -381,8 +287,7 @@ export const es: Translation = {
 	[Key.wallpaperTitle]: "Título del fondo de inicio",
 	[Key.wallpaperCarousel]: "Carrusel de fondos",
 	[Key.gradientTransition]: "Transición degradada",
-	[Key.sakuraEffect]: "Efecto sakura",
-	[Key.effectsSettings]: "Ajustes de efectos",
+
 	[Key.overlaySettings]: "Ajustes de transparencia",
 	[Key.overlayOpacity]: "Opacidad del fondo",
 	[Key.overlayBlur]: "Desenfoque del fondo",
@@ -391,7 +296,6 @@ export const es: Translation = {
 	// Settings Panel Tabs
 	[Key.settingsTabAppearance]: "Apariencia",
 	[Key.settingsTabWallpaper]: "Fondo",
-	[Key.settingsTabEffects]: "Efectos",
 
 	// Card Style
 	[Key.cardSettings]: "Estilo de tarjetas",
@@ -496,8 +400,6 @@ export const es: Translation = {
 	[Key.passwordPlaceholder]: "Introduce la contraseña",
 	[Key.passwordSubmit]: "Desbloquear",
 	[Key.passwordError]: "Contraseña incorrecta. Inténtalo de nuevo.",
-	[Key.passwordProtectedRss]:
-		"Este artículo está cifrado. Visita el sitio web para verlo.",
 
 	// Background video player
 	[Key.videoPlay]: "Reproducir vídeo de fondo",

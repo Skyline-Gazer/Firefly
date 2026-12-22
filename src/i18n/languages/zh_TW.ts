@@ -31,27 +31,6 @@ export const zh_TW: Translation = {
 	[Key.postList]: "文章列表",
 	[Key.tableOfContents]: "文章目錄",
 	[Key.tocEmpty]: "目前頁面沒有目錄",
-	[Key.music]: "音樂",
-	[Key.musicNoPlaying]: "暫未播放",
-	[Key.musicLyrics]: "歌詞",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "切換播放模式",
-	[Key.musicPrev]: "上一首",
-	[Key.musicNext]: "下一首",
-	[Key.musicPlaylist]: "列表",
-	[Key.musicNoLyrics]: "暫無歌詞",
-	[Key.musicLoadingLyrics]: "正在加載歌詞...",
-	[Key.musicFailedLyrics]: "歌詞加載失敗",
-	[Key.musicNoSongs]: "暫無歌曲",
-	[Key.musicError]: "播放器錯誤",
-	[Key.musicPlay]: "播放",
-	[Key.musicPause]: "暫停",
-	[Key.musicProgress]: "播放進度",
-	[Key.musicCover]: "封面",
-	[Key.musicNoCover]: "暫無封面",
-	[Key.musicAudioPlayer]: "音頻播放器",
-	[Key.musicFloatingLyrics]: "懸浮歌詞",
-	[Key.musicCloseFloatingLyrics]: "關閉懸浮歌詞",
 
 	// 公告欄
 	[Key.announcement]: "公告",
@@ -61,8 +40,7 @@ export const zh_TW: Translation = {
 	[Key.commentSection]: "評論區",
 	[Key.commentSubtitle]: "分享你的想法，與大家交流討論",
 	[Key.commentNotConfigured]: "評論系統暫未配置",
-	[Key.guestbookCommentHint]:
-		"您還未在配置文件中啟用評論系統，啟用後訪客才可在此留言",
+
 	[Key.friends]: "友鏈",
 	[Key.friendsDescription]: "這裡是我的朋友們，歡迎互相訪問交流",
 	[Key.searchFriends]: "搜尋友鏈...",
@@ -83,8 +61,7 @@ export const zh_TW: Translation = {
 	[Key.projectStatusDeveloping]: "開發中",
 	[Key.projectStatusPublished]: "已發佈",
 	[Key.projectStatusArchived]: "已封存",
-	[Key.guestbook]: "留言",
-	[Key.guestbookDescription]: "歡迎在這裡留下你的足跡，分享你的想法和建議",
+
 	[Key.untitled]: "無標題",
 	[Key.uncategorized]: "未分類",
 	[Key.noTags]: "無標籤",
@@ -176,75 +153,6 @@ export const zh_TW: Translation = {
 	[Key.bangumiLastUpdated]: "資料更新日期",
 	[Key.bangumiUpdatedAt]: "構建時間",
 	[Key.bangumiDataStatic]: "靜態數據",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "我的 VNDB 視覺小說列表",
-	[Key.vndbFilterAll]: "全部",
-	[Key.vndbFilterVoted]: "已評分",
-	[Key.vndbFilterUnvoted]: "未評分",
-	[Key.vndbFilterNotes]: "有筆記",
-	[Key.vndbStatusWishlist]: "想玩",
-	[Key.vndbStatusPlaying]: "在玩",
-	[Key.vndbStatusFinished]: "已玩",
-	[Key.vndbStatusStalled]: "擱置",
-	[Key.vndbStatusDropped]: "拋棄",
-	[Key.vndbStatusUnknown]: "未知",
-	[Key.vndbNoData]: "暫無數據",
-	[Key.vndbNoDataDescription]: "該分類下還沒有任何條目",
-	[Key.vndbEmpty]: "暫無數據",
-	[Key.vndbEmptyReason]:
-		"可能的原因：用戶 ID 不存在、列表為私密、網絡連接問題或 API 限制",
-	[Key.vndbFetchError]: "VNDB 資料拉取失敗",
-	[Key.vndbFetchErrorDesc]:
-		"構建時從 VNDB API 獲取資料失敗，該頁面內容暫不可用。",
-	[Key.vndbNotConfigured]: "未配置 VNDB 用戶ID",
-	[Key.vndbNotConfiguredDesc]:
-		"請在 src/config/siteConfig.ts 中配置你的 VNDB 用戶ID",
-	[Key.vndbLastUpdated]: "資料更新日期",
-	[Key.vndbVotes]: "票",
-	[Key.vndbLengthVeryShort]: "極短",
-	[Key.vndbLengthShort]: "短",
-	[Key.vndbLengthMedium]: "中等",
-	[Key.vndbLengthLong]: "長",
-	[Key.vndbLengthVeryLong]: "極長",
-
-	// 追番 - Bilibili
-	[Key.bilibili]: "嗶哩嗶哩",
-	[Key.bilibiliSubtitle]: "我的嗶哩嗶哩追番與追劇列表",
-	[Key.bilibiliNotConfigured]: "未配置嗶哩嗶哩資料來源",
-	[Key.bilibiliNotConfiguredDesc]:
-		"請在 src/config/siteConfig.ts 中配置 bilibili.uid",
-
-	// 追番 - 公共組件
-	[Key.animeTotal]: "總追番",
-	[Key.animeAverageRating]: "平均評分",
-	[Key.animeSearch]: "搜尋番劇...",
-	[Key.animeAllTypes]: "全部",
-	[Key.animeTV]: "TV 動畫",
-	[Key.animeMovie]: "電影",
-	[Key.animeRatingDesc]: "評分最高",
-	[Key.animeRatingAsc]: "評分最低",
-	[Key.animeDateDesc]: "最新發布",
-	[Key.animeDateAsc]: "最早發布",
-	[Key.animeNoResults]: "沒有找到匹配的番劇",
-	[Key.animeLastUpdated]: "資料更新日期",
-	[Key.animeEpStatus]: "進度",
-	[Key.animeViewDetails]: "查看詳情",
-	[Key.animeBilibiliAvg]: "Bilibili 均分",
-	[Key.animeNoOverview]: "暫無簡介",
-	[Key.animeClose]: "關閉",
-	[Key.animeSynopsis]: "劇情簡介",
-	[Key.animeWatchNow]: "立即觀看",
-	[Key.animeAllWithCount]: "全部 ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "電影 ({count})",
-	[Key.animeTypeAnime]: "番劇",
-	[Key.animeTypeMovie]: "電影",
-	[Key.animeTypeDocumentary]: "紀錄片",
-	[Key.animeTypeChinese]: "國創",
-	[Key.animeTypeDrama]: "電視劇",
-	[Key.animeTypeConcert]: "演唱會",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -355,7 +263,6 @@ export const zh_TW: Translation = {
 	[Key.noSeries]: "暫無系列",
 
 	// 加密
-	[Key.postEncrypted]: "本文已加密",
 
 	// 壁紙模式
 	[Key.wallpaperMode]: "壁紙模式",
@@ -372,8 +279,7 @@ export const zh_TW: Translation = {
 	[Key.wallpaperTitle]: "首頁壁紙標題",
 	[Key.wallpaperCarousel]: "壁紙輪播",
 	[Key.gradientTransition]: "漸變過渡",
-	[Key.sakuraEffect]: "櫻花特效",
-	[Key.effectsSettings]: "特效設定",
+
 	[Key.overlaySettings]: "透明設定",
 	[Key.overlayOpacity]: "桌布透明度",
 	[Key.overlayBlur]: "背景模糊度",
@@ -382,7 +288,6 @@ export const zh_TW: Translation = {
 	// 設定面板標籤
 	[Key.settingsTabAppearance]: "外觀",
 	[Key.settingsTabWallpaper]: "壁紙",
-	[Key.settingsTabEffects]: "特效",
 
 	// 卡片樣式
 	[Key.cardSettings]: "卡片樣式",
@@ -485,7 +390,6 @@ export const zh_TW: Translation = {
 	[Key.passwordPlaceholder]: "請輸入密碼",
 	[Key.passwordSubmit]: "解鎖",
 	[Key.passwordError]: "密碼錯誤，請重試。",
-	[Key.passwordProtectedRss]: "本文已加密保護，請訪問網站查看。",
 
 	// 背景影片播放器
 	[Key.videoPlay]: "播放背景影片",

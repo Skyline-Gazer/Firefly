@@ -31,27 +31,6 @@ export const ja: Translation = {
 	[Key.postList]: "投稿リスト",
 	[Key.tableOfContents]: "目次",
 	[Key.tocEmpty]: "このページには目次がありません",
-	[Key.music]: "音楽",
-	[Key.musicNoPlaying]: "再生中なし",
-	[Key.musicLyrics]: "歌詞",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "再生モードを切り替え",
-	[Key.musicPrev]: "前の曲",
-	[Key.musicNext]: "次の曲",
-	[Key.musicPlaylist]: "プレイリスト",
-	[Key.musicNoLyrics]: "歌詞なし",
-	[Key.musicLoadingLyrics]: "歌詞を読み込み中...",
-	[Key.musicFailedLyrics]: "歌詞の読み込みに失敗しました",
-	[Key.musicNoSongs]: "曲なし",
-	[Key.musicError]: "プレーヤーエラー",
-	[Key.musicPlay]: "再生",
-	[Key.musicPause]: "一時停止",
-	[Key.musicProgress]: "再生の進捗",
-	[Key.musicCover]: "カバー",
-	[Key.musicNoCover]: "カバーなし",
-	[Key.musicAudioPlayer]: "オーディオプレーヤー",
-	[Key.musicFloatingLyrics]: "フローティング歌詞",
-	[Key.musicCloseFloatingLyrics]: "フローティング歌詞を閉じる",
 
 	// お知らせ
 	[Key.announcement]: "お知らせ",
@@ -61,8 +40,7 @@ export const ja: Translation = {
 	[Key.commentSection]: "コメント欄",
 	[Key.commentSubtitle]: "あなたの考えを共有し、みんなと議論しましょう",
 	[Key.commentNotConfigured]: "コメントシステムが設定されていません",
-	[Key.guestbookCommentHint]:
-		"設定ファイルでコメントシステムをまだ有効にしていません。有効にすると、訪問者がここにメッセージを残せるようになります",
+
 	[Key.friends]: "友達",
 	[Key.friendsDescription]:
 		"ここは私の友達です、お互いに訪問して交流することを歓迎します",
@@ -84,9 +62,7 @@ export const ja: Translation = {
 	[Key.projectStatusDeveloping]: "開発中",
 	[Key.projectStatusPublished]: "公開済み",
 	[Key.projectStatusArchived]: "アーカイブ",
-	[Key.guestbook]: "ゲストブック",
-	[Key.guestbookDescription]:
-		"ここに足跡を残して、あなたの考えや提案を共有してください",
+
 	[Key.untitled]: "無題",
 	[Key.uncategorized]: "未分類",
 	[Key.noTags]: "タグなし",
@@ -178,75 +154,6 @@ export const ja: Translation = {
 	[Key.bangumiLastUpdated]: "データ更新日",
 	[Key.bangumiUpdatedAt]: "ビルド時間",
 	[Key.bangumiDataStatic]: "静的データ",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "私のビジュアルノベルリスト",
-	[Key.vndbFilterAll]: "すべて",
-	[Key.vndbFilterVoted]: "評価済み",
-	[Key.vndbFilterUnvoted]: "未評価",
-	[Key.vndbFilterNotes]: "ノートあり",
-	[Key.vndbStatusWishlist]: "プレイしたい",
-	[Key.vndbStatusPlaying]: "プレイ中",
-	[Key.vndbStatusFinished]: "プレイ済み",
-	[Key.vndbStatusStalled]: "保留",
-	[Key.vndbStatusDropped]: "中断",
-	[Key.vndbStatusUnknown]: "不明",
-	[Key.vndbNoData]: "データなし",
-	[Key.vndbNoDataDescription]: "このカテゴリに項目がありません",
-	[Key.vndbEmpty]: "データなし",
-	[Key.vndbEmptyReason]:
-		"考えられる理由：ユーザーIDが存在しない、リストが非公開、ネットワーク接続の問題、またはAPI制限",
-	[Key.vndbFetchError]: "VNDB データ取得失敗",
-	[Key.vndbFetchErrorDesc]:
-		"ビルド時に VNDB API からのデータ取得に失敗しました。このページは一時的に利用できません。",
-	[Key.vndbNotConfigured]: "VNDB ユーザーIDが未設定です",
-	[Key.vndbNotConfiguredDesc]:
-		"src/config/siteConfig.ts で VNDB ユーザーIDを設定してください",
-	[Key.vndbLastUpdated]: "データ更新日",
-	[Key.vndbVotes]: "票",
-	[Key.vndbLengthVeryShort]: "非常に短い",
-	[Key.vndbLengthShort]: "短い",
-	[Key.vndbLengthMedium]: "中程度",
-	[Key.vndbLengthLong]: "長い",
-	[Key.vndbLengthVeryLong]: "非常に長い",
-
-	// 追番 - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "私のBilibili追番・追劇リスト",
-	[Key.bilibiliNotConfigured]: "Bilibiliデータソースが未設定",
-	[Key.bilibiliNotConfiguredDesc]:
-		"src/config/siteConfig.ts で bilibili.uid を設定してください",
-
-	// 追番 - 共通コンポーネント
-	[Key.animeTotal]: "合計",
-	[Key.animeAverageRating]: "平均評価",
-	[Key.animeSearch]: "アニメを検索...",
-	[Key.animeAllTypes]: "すべて",
-	[Key.animeTV]: "TV アニメ",
-	[Key.animeMovie]: "映画",
-	[Key.animeRatingDesc]: "評価が高い順",
-	[Key.animeRatingAsc]: "評価が低い順",
-	[Key.animeDateDesc]: "新しい順",
-	[Key.animeDateAsc]: "古い順",
-	[Key.animeNoResults]: "一致するアニメが見つかりません",
-	[Key.animeLastUpdated]: "データ更新日",
-	[Key.animeEpStatus]: "進捗",
-	[Key.animeViewDetails]: "詳細を見る",
-	[Key.animeBilibiliAvg]: "Bilibili 平均",
-	[Key.animeNoOverview]: "あらすじなし",
-	[Key.animeClose]: "閉じる",
-	[Key.animeSynopsis]: "あらすじ",
-	[Key.animeWatchNow]: "今すぐ視聴",
-	[Key.animeAllWithCount]: "すべて ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "映画 ({count})",
-	[Key.animeTypeAnime]: "アニメ",
-	[Key.animeTypeMovie]: "映画",
-	[Key.animeTypeDocumentary]: "ドキュメンタリー",
-	[Key.animeTypeChinese]: "中国アニメ",
-	[Key.animeTypeDrama]: "ドラマ",
-	[Key.animeTypeConcert]: "コンサート",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -360,7 +267,6 @@ export const ja: Translation = {
 	[Key.noSeries]: "シリーズはありません",
 
 	// 暗号化
-	[Key.postEncrypted]: "この記事は暗号化されています",
 
 	// 壁紙モード
 	[Key.wallpaperMode]: "壁紙モード",
@@ -377,8 +283,7 @@ export const ja: Translation = {
 	[Key.wallpaperTitle]: "ホーム壁紙タイトル",
 	[Key.wallpaperCarousel]: "壁紙カルーセル",
 	[Key.gradientTransition]: "グラデーション遷移",
-	[Key.sakuraEffect]: "桜エフェクト",
-	[Key.effectsSettings]: "エフェクト設定",
+
 	[Key.overlaySettings]: "透明設定",
 	[Key.overlayOpacity]: "壁紙の透明度",
 	[Key.overlayBlur]: "背景ぼかし",
@@ -387,7 +292,6 @@ export const ja: Translation = {
 	// 設定パネルタブ
 	[Key.settingsTabAppearance]: "外観",
 	[Key.settingsTabWallpaper]: "壁紙",
-	[Key.settingsTabEffects]: "エフェクト",
 
 	// カードスタイル
 	[Key.cardSettings]: "カードスタイル",
@@ -492,8 +396,6 @@ export const ja: Translation = {
 	[Key.passwordPlaceholder]: "パスワードを入力",
 	[Key.passwordSubmit]: "ロック解除",
 	[Key.passwordError]: "パスワードが間違っています。もう一度お試しください。",
-	[Key.passwordProtectedRss]:
-		"この記事は暗号化されています。ウェブサイトにアクセスしてご覧ください。",
 
 	// 背景動画プレイヤー
 	[Key.videoPlay]: "背景動画を再生",

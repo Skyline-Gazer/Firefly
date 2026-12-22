@@ -11,7 +11,6 @@ interface Props {
 	hasRightComponents: boolean;
 	sidebarClass: string;
 	headings?: MarkdownHeading[];
-	encrypted?: boolean;
 }
 
 const {
@@ -23,7 +22,6 @@ const {
 	hasRightComponents,
 	sidebarClass,
 	headings = [],
-	encrypted = false,
 } = Astro.props;
 
 // 静态容器 id（左侧为 wrapper，右侧为 static，保持原有 id 不变）
@@ -52,7 +50,6 @@ const staticSideBarSide =
 					side={staticSideBarSide}
 					class={sidebarClass}
 					headings={headings}
-					encrypted={encrypted}
 				/>
 			)}
 		</div>

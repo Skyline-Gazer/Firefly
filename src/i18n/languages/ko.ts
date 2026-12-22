@@ -31,27 +31,6 @@ export const ko: Translation = {
 	[Key.postList]: "게시글 목록",
 	[Key.tableOfContents]: "목차",
 	[Key.tocEmpty]: "이 페이지에는 목차가 없습니다",
-	[Key.music]: "음악",
-	[Key.musicNoPlaying]: "재생 중인 곡 없음",
-	[Key.musicLyrics]: "가사",
-	[Key.musicVolume]: "볼륨",
-	[Key.musicPlayMode]: "재생 모드 전환",
-	[Key.musicPrev]: "이전 곡",
-	[Key.musicNext]: "다음 곡",
-	[Key.musicPlaylist]: "재생목록",
-	[Key.musicNoLyrics]: "가사 없음",
-	[Key.musicLoadingLyrics]: "가사 불러오는 중...",
-	[Key.musicFailedLyrics]: "가사를 불러오지 못했습니다",
-	[Key.musicNoSongs]: "곡 없음",
-	[Key.musicError]: "플레이어 오류",
-	[Key.musicPlay]: "재생",
-	[Key.musicPause]: "일시정지",
-	[Key.musicProgress]: "재생 진행률",
-	[Key.musicCover]: "커버",
-	[Key.musicNoCover]: "커버 이미지 없음",
-	[Key.musicAudioPlayer]: "오디오 플레이어",
-	[Key.musicFloatingLyrics]: "플로팅 가사",
-	[Key.musicCloseFloatingLyrics]: "플로팅 가사 닫기",
 
 	// Announcement
 	[Key.announcement]: "공지사항",
@@ -61,8 +40,7 @@ export const ko: Translation = {
 	[Key.commentSection]: "댓글",
 	[Key.commentSubtitle]: "생각을 공유하고 모두와 이야기해 보세요",
 	[Key.commentNotConfigured]: "댓글 시스템이 설정되지 않았습니다",
-	[Key.guestbookCommentHint]:
-		"설정 파일에서 댓글 시스템을 아직 활성화하지 않았습니다. 활성화하면 방문자가 이곳에 메시지를 남길 수 있습니다",
+
 	[Key.friends]: "친구",
 	[Key.friendsDescription]:
 		"여기는 제 친구들입니다. 방문하여 서로 교류해 보세요",
@@ -84,9 +62,7 @@ export const ko: Translation = {
 	[Key.projectStatusDeveloping]: "개발 중",
 	[Key.projectStatusPublished]: "출시됨",
 	[Key.projectStatusArchived]: "보관됨",
-	[Key.guestbook]: "방명록",
-	[Key.guestbookDescription]:
-		"이곳에 흔적을 남기고 생각과 제안을 공유해 주세요",
+
 	[Key.untitled]: "제목 없음",
 	[Key.uncategorized]: "미분류",
 	[Key.noTags]: "태그 없음",
@@ -178,75 +154,6 @@ export const ko: Translation = {
 	[Key.bangumiLastUpdated]: "데이터 업데이트 날짜",
 	[Key.bangumiUpdatedAt]: "빌드 시각",
 	[Key.bangumiDataStatic]: "정적 데이터",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "내 VNDB 비주얼 노벨 목록",
-	[Key.vndbFilterAll]: "전체",
-	[Key.vndbFilterVoted]: "평가함",
-	[Key.vndbFilterUnvoted]: "미평가",
-	[Key.vndbFilterNotes]: "메모 있음",
-	[Key.vndbStatusWishlist]: "플레이하고 싶음",
-	[Key.vndbStatusPlaying]: "플레이 중",
-	[Key.vndbStatusFinished]: "플레이 완료",
-	[Key.vndbStatusStalled]: "보류",
-	[Key.vndbStatusDropped]: "중단",
-	[Key.vndbStatusUnknown]: "알 수 없음",
-	[Key.vndbNoData]: "데이터 없음",
-	[Key.vndbNoDataDescription]: "이 카테고리에는 항목이 없습니다",
-	[Key.vndbEmpty]: "데이터 없음",
-	[Key.vndbEmptyReason]:
-		"가능한 원인: 사용자 ID가 존재하지 않음, 목록이 비공개, 네트워크 연결 문제, 또는 API 호출 제한",
-	[Key.vndbFetchError]: "VNDB 데이터 가져오기 실패",
-	[Key.vndbFetchErrorDesc]:
-		"빌드 중 VNDB API에서 데이터를 가져오지 못했습니다. 이 페이지는 일시적으로 사용할 수 없습니다.",
-	[Key.vndbNotConfigured]: "VNDB 사용자 ID가 설정되지 않았습니다",
-	[Key.vndbNotConfiguredDesc]:
-		"src/config/siteConfig.ts에서 VNDB 사용자 ID를 설정하세요",
-	[Key.vndbLastUpdated]: "데이터 업데이트 날짜",
-	[Key.vndbVotes]: "표",
-	[Key.vndbLengthVeryShort]: "매우 짧음",
-	[Key.vndbLengthShort]: "짧음",
-	[Key.vndbLengthMedium]: "중간",
-	[Key.vndbLengthLong]: "김",
-	[Key.vndbLengthVeryLong]: "매우 김",
-
-	// Anime Tracking - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "저의 Bilibili 시청 목록 (애니메이션 + 드라마)",
-	[Key.bilibiliNotConfigured]: "Bilibili 데이터 소스가 설정되지 않았습니다",
-	[Key.bilibiliNotConfiguredDesc]:
-		"src/config/siteConfig.ts에서 bilibili.uid를 설정하세요",
-
-	// Anime Tracking - Shared components
-	[Key.animeTotal]: "총계",
-	[Key.animeAverageRating]: "평균 평점",
-	[Key.animeSearch]: "애니메이션 검색...",
-	[Key.animeAllTypes]: "전체",
-	[Key.animeTV]: "TV 애니메이션",
-	[Key.animeMovie]: "극장판",
-	[Key.animeRatingDesc]: "평점 높은 순",
-	[Key.animeRatingAsc]: "평점 낮은 순",
-	[Key.animeDateDesc]: "최신순",
-	[Key.animeDateAsc]: "오래된 순",
-	[Key.animeNoResults]: "일치하는 애니메이션이 없습니다",
-	[Key.animeLastUpdated]: "데이터 업데이트 날짜",
-	[Key.animeEpStatus]: "진행 상황",
-	[Key.animeViewDetails]: "상세 보기",
-	[Key.animeBilibiliAvg]: "Bilibili 평균",
-	[Key.animeNoOverview]: "줄거리 정보 없음",
-	[Key.animeClose]: "닫기",
-	[Key.animeSynopsis]: "줄거리",
-	[Key.animeWatchNow]: "지금 시청하기",
-	[Key.animeAllWithCount]: "전체 ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "극장판 ({count})",
-	[Key.animeTypeAnime]: "애니메이션",
-	[Key.animeTypeMovie]: "극장판",
-	[Key.animeTypeDocumentary]: "다큐멘터리",
-	[Key.animeTypeChinese]: "중국 애니메이션",
-	[Key.animeTypeDrama]: "드라마",
-	[Key.animeTypeConcert]: "콘서트",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -361,7 +268,6 @@ export const ko: Translation = {
 	[Key.noSeries]: "시리즈가 없습니다",
 
 	// Encrypted
-	[Key.postEncrypted]: "이 게시글은 암호화되어 있습니다",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "배경화면 모드",
@@ -378,8 +284,7 @@ export const ko: Translation = {
 	[Key.wallpaperTitle]: "홈 배경화면 제목",
 	[Key.wallpaperCarousel]: "배경화면 캐러셀",
 	[Key.gradientTransition]: "그라디언트 전환",
-	[Key.sakuraEffect]: "벚꽃 효과",
-	[Key.effectsSettings]: "효과 설정",
+
 	[Key.overlaySettings]: "투명도 설정",
 	[Key.overlayOpacity]: "배경화면 불투명도",
 	[Key.overlayBlur]: "배경 흐림",
@@ -388,7 +293,6 @@ export const ko: Translation = {
 	// Settings Panel Tabs
 	[Key.settingsTabAppearance]: "외형",
 	[Key.settingsTabWallpaper]: "배경화면",
-	[Key.settingsTabEffects]: "효과",
 
 	// 카드 스타일
 	[Key.cardSettings]: "카드 스타일",
@@ -492,8 +396,6 @@ export const ko: Translation = {
 	[Key.passwordPlaceholder]: "비밀번호 입력",
 	[Key.passwordSubmit]: "잠금 해제",
 	[Key.passwordError]: "비밀번호가 올바르지 않습니다. 다시 시도해 주세요.",
-	[Key.passwordProtectedRss]:
-		"이 글은 암호화되어 있습니다. 웹사이트에서 확인해 주세요.",
 
 	// Background video player
 	[Key.videoPlay]: "배경 영상 재생",

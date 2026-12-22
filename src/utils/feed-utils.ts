@@ -3,8 +3,6 @@ import type { CollectionEntry } from "astro:content";
 import { render } from "astro:content";
 import { getContainerRenderer as getMDXRenderer } from "@astrojs/mdx/container-renderer";
 import { getContainerRenderer as getSvelteRenderer } from "@astrojs/svelte/container-renderer";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
 import { url } from "@utils/url-utils";
 import { experimental_AstroContainer as AstroContainer } from "astro/container";
 import sanitizeHtml from "sanitize-html";
@@ -20,9 +18,8 @@ export type FeedEntry = {
 	published: Date;
 	updated: Date;
 	description: string;
-	/** 已 sanitize 的 HTML 正文，或加密文章提示文案 */
+	/** 已 sanitize 的 HTML 正文 */
 	content: string;
-	isPasswordProtected: boolean;
 };
 
 /**
@@ -87,7 +84,7 @@ export function toAbsoluteUrl(site: URL, path: string): string {
 /**
  * 渲染全部文章正文为 feed 条目。
  *
- * 复用 AstroContainer + 渲染器（MDX/Svelte），密码文章跳过渲染改用提示文案。
+ * 复用 AstroContainer + 渲染器（MDX/Svelte）。
  * 保持「先剥离 XML 非法字符、后 sanitize」的顺序，确保 RSS 输出与旧版逐字节一致。
  */
 export async function renderFeedEntries(
@@ -104,7 +101,7 @@ export async function renderFeedEntries(
 	for (const post of posts) {
 		const link = url(`/posts/${post.id}/`);
 		const updated = post.data.updated ?? post.data.published;
-		const base: Omit<FeedEntry, "content" | "isPasswordProtected"> = {
+		const base: Omit<FeedEntry, "content"> = {
 			post,
 			title: post.data.title,
 			link,
@@ -112,17 +109,9 @@ export async function renderFeedEntries(
 			updated,
 			description: post.data.description || "",
 		};
-		if (post.data.password) {
-			entries.push({
-				...base,
-				content: includeContent ? i18n(I18nKey.passwordProtectedRss) : "",
-				isPasswordProtected: true,
-			});
-			continue;
-		}
 		// 摘要模式跳过正文渲染，仅保留描述，避免昂贵的 AstroContainer 开销
 		if (!includeContent) {
-			entries.push({ ...base, content: "", isPasswordProtected: false });
+			entries.push({ ...base, content: "" });
 			continue;
 		}
 		const { Content } = await render(post);
@@ -135,7 +124,6 @@ export async function renderFeedEntries(
 					allowedTags: sanitizeHtml.defaults.allowedTags.concat(["img"]),
 				}),
 			),
-			isPasswordProtected: false,
 		});
 	}
 	return entries;

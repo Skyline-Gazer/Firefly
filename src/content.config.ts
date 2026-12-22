@@ -19,8 +19,6 @@ type PostData = {
 	licenseName: string;
 	licenseUrl: string;
 	comment: boolean;
-	password: string;
-	passwordHint: string;
 	series: string;
 	seriesOrder?: number;
 	prevTitle: string;
@@ -71,8 +69,9 @@ const postsCollection: ContentCollection<PostData> = defineCollection({
 		licenseName: z.string().optional().default(""),
 		licenseUrl: z.string().optional().default(""),
 		comment: z.boolean().optional().default(true),
-		password: z.string().optional().default(""),
-		passwordHint: z.string().optional().default(""),
+		// Reject legacy protected posts before they can reach HTML, search or feeds.
+		password: z.never().optional(),
+		passwordHint: z.never().optional(),
 		series: z.string().optional().default(""),
 		seriesOrder: z.number().optional(),
 

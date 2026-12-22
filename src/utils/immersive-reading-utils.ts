@@ -196,7 +196,7 @@ function updateImmersiveReadingVisibility(): void {
 	IR.btn.classList.remove("hide");
 }
 
-/** 初始化沉浸阅读：绑定 DOM、更新按钮可见性、注册 Swup/resize/Esc/解密监听（幂等） */
+/** 初始化沉浸阅读：绑定 DOM、更新按钮可见性、注册 Swup/resize/Esc 监听（幂等） */
 export function initImmersiveReading(): void {
 	IR.btn = document.getElementById("immersive-reading-btn");
 	IR.tocBtn = document.getElementById("immersive-toc-toggle-btn");
@@ -237,20 +237,6 @@ export function initImmersiveReading(): void {
 			if (e.key === "Escape") exitImmersiveReading();
 		});
 
-		// 密码解密后重建沉浸目录
-		document.addEventListener("password:decrypted", () => {
-			setTimeout(() => {
-				if (!IR.isImmersive) return;
-				IR.manager?.cleanup();
-				IR.manager = new TOCManager({
-					contentId: "immersive-toc-content",
-					indicatorId: "immersive-toc-indicator",
-					maxLevel: 3,
-					scrollOffset: 80,
-				});
-				IR.manager.attach();
-			}, 200);
-		});
 	}
 }
 
