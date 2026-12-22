@@ -29,27 +29,6 @@ enum I18nKey {
 	tocEmpty = "tocEmpty",
 	music = "music",
 
-	// 动态
-	dynamic = "dynamic",
-	latestDynamics = "latestDynamics",
-	moreDynamics = "moreDynamics",
-	dynamicDescription = "dynamicDescription",
-	dynamicEmpty = "dynamicEmpty",
-	dynamicSearch = "dynamicSearch",
-	dynamicNoResults = "dynamicNoResults",
-	dynamicLoading = "dynamicLoading",
-	dynamicAllYears = "dynamicAllYears",
-	dynamicLoadMore = "dynamicLoadMore",
-	dynamicBackToList = "dynamicBackToList",
-	dynamicProfile = "dynamicProfile",
-	dynamicPermalink = "dynamicPermalink",
-	dynamicCollapseGallery = "dynamicCollapseGallery",
-	dynamicViewOriginal = "dynamicViewOriginal",
-	dynamicPreviousImage = "dynamicPreviousImage",
-	dynamicNextImage = "dynamicNextImage",
-	dynamicViewImage = "dynamicViewImage",
-	dynamicSelectImage = "dynamicSelectImage",
-
 	// 公告栏
 	announcement = "announcement",
 	announcementClose = "announcementClose",
@@ -384,7 +363,6 @@ enum I18nKey {
 	wallpaperSettings = "wallpaperSettings",
 	wallpaperTitle = "wallpaperTitle",
 	wallpaperCarousel = "wallpaperCarousel",
-	wavesAnimation = "wavesAnimation",
 	gradientTransition = "gradientTransition",
 	sakuraEffect = "sakuraEffect",
 	effectsSettings = "effectsSettings",
@@ -430,7 +408,6 @@ enum I18nKey {
 	// 站点统计
 	siteStats = "siteStats",
 	siteStatsPostCount = "siteStatsPostCount",
-	siteStatsDynamicCount = "siteStatsDynamicCount",
 	siteStatsCategoryCount = "siteStatsCategoryCount",
 	siteStatsTagCount = "siteStatsTagCount",
 	siteStatsTotalWords = "siteStatsTotalWords",

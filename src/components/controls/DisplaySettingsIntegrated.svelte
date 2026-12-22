@@ -19,7 +19,6 @@ import {
 	getDefaultOverlayCardOpacity,
 	getDefaultOverlayOpacity,
 	getDefaultSakuraEnabled,
-	getDefaultWavesEnabled,
 	getHue,
 	getStoredBannerCarouselEnabled,
 	getStoredBannerTitleEnabled,
@@ -32,7 +31,6 @@ import {
 	getStoredOverlayOpacity,
 	getStoredSakuraEnabled,
 	getStoredWallpaperMode,
-	getStoredWavesEnabled,
 	setBannerCarouselEnabled,
 	setBannerTitleEnabled,
 	setCardBorderEnabled,
@@ -45,7 +43,6 @@ import {
 	setOverlayOpacity,
 	setSakuraEnabled,
 	setWallpaperMode,
-	setWavesEnabled,
 } from "@utils/setting-utils";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
@@ -94,8 +91,6 @@ let isMobileViewport = $state(
 	typeof window !== "undefined" ? window.innerWidth < 1024 : false,
 );
 let isSwitching = $state(false);
-let wavesEnabled = $state(true);
-const defaultWavesEnabled = getDefaultWavesEnabled();
 let gradientEnabled = $state(true);
 const defaultGradientEnabled = getDefaultGradientEnabled();
 let bannerTitleEnabled = $state(true);
@@ -125,7 +120,6 @@ let effectiveDefaultLayout = $derived(
 	isMobileWidth ? mobileDefaultLayout : defaultLayout,
 );
 const showThemeColor = displaySettingsConfig.themeColorSwitchable;
-const isWavesSwitchable = displaySettingsConfig.wavesSwitchable;
 const isGradientSwitchable = displaySettingsConfig.gradientSwitchable;
 // 检查是否启用横幅标题配置（功能开关，非用户切换开关）
 const isBannerTitleEnabled =
@@ -140,7 +134,6 @@ const isCardFollowThemeSwitchable =
 	displaySettingsConfig.cardFollowThemeSwitchable;
 // 是否有任何横幅设置可显示（后续添加新设置时在此处添加条件）
 const hasBannerSettings =
-	isWavesSwitchable ||
 	isGradientSwitchable ||
 	isBannerTitleSwitchable ||
 	isBannerCarouselSwitchable;
@@ -181,7 +174,6 @@ let overlaySettingsIsDefault = $derived(
 let bannerSettingsIsDefault = $derived(
 	(!isBannerTitleSwitchable ||
 		bannerTitleEnabled === defaultBannerTitleEnabled) &&
-		(!isWavesSwitchable || wavesEnabled === defaultWavesEnabled) &&
 		(!isGradientSwitchable || gradientEnabled === defaultGradientEnabled) &&
 		(!isBannerCarouselSwitchable ||
 			bannerCarouselEnabled === defaultBannerCarouselEnabled),
@@ -351,11 +343,6 @@ function resetLayout() {
 	window.dispatchEvent(event);
 }
 
-function resetWavesEnabled() {
-	wavesEnabled = defaultWavesEnabled;
-	setWavesEnabled(defaultWavesEnabled);
-}
-
 function resetGradientEnabled() {
 	gradientEnabled = defaultGradientEnabled;
 	setGradientEnabled(defaultGradientEnabled);
@@ -368,10 +355,6 @@ function resetBannerSettings() {
 	) {
 		bannerTitleEnabled = defaultBannerTitleEnabled;
 		setBannerTitleEnabled(defaultBannerTitleEnabled);
-	}
-	if (isWavesSwitchable && wavesEnabled !== defaultWavesEnabled) {
-		wavesEnabled = defaultWavesEnabled;
-		setWavesEnabled(defaultWavesEnabled);
 	}
 	if (isGradientSwitchable && gradientEnabled !== defaultGradientEnabled) {
 		gradientEnabled = defaultGradientEnabled;
@@ -404,11 +387,6 @@ function resetOverlaySettings() {
 	}
 
 	requestAnimationFrame(refreshAllRangeProgress);
-}
-
-function toggleWavesEnabled() {
-	wavesEnabled = !wavesEnabled;
-	setWavesEnabled(wavesEnabled);
 }
 
 function toggleGradientEnabled() {
@@ -534,9 +512,6 @@ onMount(() => {
 
 	// 从localStorage读取保存的全屏壁纸布局
 	fullscreenLayout = getStoredFullscreenLayout();
-
-	// 从localStorage读取水波纹动画状态
-	wavesEnabled = getStoredWavesEnabled();
 
 	// 从localStorage读取渐变过渡状态
 	gradientEnabled = getStoredGradientEnabled();
@@ -983,24 +958,6 @@ $effect(() => {
 						<div class="absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
 							 class:left-0.5={!bannerCarouselEnabled}
 							 class:left-5={bannerCarouselEnabled}></div>
-					</div>
-				</button>
-				{/if}
-				<!-- Waves Animation Switch（横幅模式和 classic 全屏模式） -->
-				{#if isWavesSwitchable && (wallpaperMode === WALLPAPER_BANNER || (wallpaperMode === WALLPAPER_FULLSCREEN && fullscreenLayout === "classic"))}
-				<button
-					class="w-full btn-regular rounded-md py-2 px-3 flex items-center gap-3 text-left active:scale-95 transition-all relative overflow-hidden"
-					class:bg-(--btn-regular-bg-hover)={wavesEnabled}
-					onclick={toggleWavesEnabled}
-				>
-					<Icon icon="material-symbols:airwave-rounded" class="text-[1.25rem] shrink-0"></Icon>
-					<span class="text-sm flex-1">{i18n(I18nKey.wavesAnimation)}</span>
-					<div class="w-10 h-5 rounded-full transition-all duration-200 relative"
-						 class:bg-(--primary)={wavesEnabled}
-						 class:bg-(--btn-regular-bg-active)={!wavesEnabled}>
-						<div class="absolute top-0.5 w-4 h-4 bg-white rounded-full shadow transition-all duration-200"
-							 class:left-0.5={!wavesEnabled}
-							 class:left-5={wavesEnabled}></div>
 					</div>
 				</button>
 				{/if}

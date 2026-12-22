@@ -29,12 +29,6 @@ type PostData = {
 	nextSlug: string;
 };
 
-type DynamicData = {
-	published: Date;
-	pinned: boolean;
-	location: string;
-};
-
 type ProjectLink = {
 	label: string;
 	icon: string;
@@ -96,15 +90,6 @@ const specCollection: ContentCollection<Record<string, never>> =
 		schema: z.object({}),
 	});
 
-const dynamicCollection: ContentCollection<DynamicData> = defineCollection({
-	loader: glob({ pattern: "**/*.md", base: "./src/content/dynamic" }),
-	schema: z.object({
-		published: z.date(),
-		pinned: z.boolean().optional().default(false),
-		location: z.string().optional().default(""),
-	}),
-});
-
 const projectsCollection: ContentCollection<ProjectData> = defineCollection({
 	loader: glob({ pattern: "**/*.{md,mdx}", base: "./src/content/projects" }),
 	schema: z.object({
@@ -131,12 +116,10 @@ const projectsCollection: ContentCollection<ProjectData> = defineCollection({
 });
 
 export const collections: {
-	dynamic: typeof dynamicCollection;
 	posts: typeof postsCollection;
 	spec: typeof specCollection;
 	projects: typeof projectsCollection;
 } = {
-	dynamic: dynamicCollection,
 	posts: postsCollection,
 	spec: specCollection,
 	projects: projectsCollection,
