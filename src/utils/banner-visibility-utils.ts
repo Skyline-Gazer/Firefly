@@ -26,9 +26,6 @@ export interface BannerVisibilityState {
 	isWallpaperSwitchable: boolean;
 	isBackgroundEnabled: boolean;
 	hasWallpaper: boolean;
-	wavesEnabledOnDesktop: boolean | undefined;
-	wavesEnabledOnMobile: boolean | undefined;
-	shouldRenderWaves: boolean;
 	gradientEnabledOnDesktop: boolean;
 	gradientEnabledOnMobile: boolean;
 	shouldRenderGradient: boolean;
@@ -72,7 +69,7 @@ export function getBannerDescriptionWidth(
 }
 
 /**
- * 计算横幅 / 渐变 / 水波纹的启用状态与各类 show-* 标志（SSR，纯配置读）。
+ * 计算横幅 / 渐变的启用状态与各类 show-* 标志（SSR，纯配置读）。
  * 从 MainGridLayout.astro 的 frontmatter 迁出，逐字保留原逻辑。
  */
 export function getBannerVisibilityState(
@@ -93,15 +90,6 @@ export function getBannerVisibilityState(
 	const isWallpaperSwitchable = displaySettingsConfig.wallpaperModeSwitchable;
 	const isBackgroundEnabled =
 		backgroundWallpaper.mode !== "none" || isWallpaperSwitchable;
-
-	const wavesConfig = backgroundWallpaper.common?.waves?.enable;
-	const wavesSwitchable = displaySettingsConfig.wavesSwitchable;
-	const wavesEnabledOnDesktop =
-		typeof wavesConfig === "object" ? wavesConfig.desktop : wavesConfig;
-	const wavesEnabledOnMobile =
-		typeof wavesConfig === "object" ? wavesConfig.mobile : wavesConfig;
-	const shouldRenderWaves =
-		wavesEnabledOnDesktop || wavesEnabledOnMobile || wavesSwitchable;
 
 	const gradientConfig = backgroundWallpaper.common?.gradient?.enable;
 	const gradientSwitchable = displaySettingsConfig.gradientSwitchable;
@@ -176,9 +164,6 @@ export function getBannerVisibilityState(
 			isBannerMode ||
 			isFullscreenMode ||
 			isOverlayMode,
-		wavesEnabledOnDesktop,
-		wavesEnabledOnMobile,
-		shouldRenderWaves,
 		gradientEnabledOnDesktop,
 		gradientEnabledOnMobile,
 		shouldRenderGradient,

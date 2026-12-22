@@ -2,7 +2,7 @@
 @import './layout-styles.css';
 @import './navbar.css';
 @import './banner-title.css';
-@import './waves.css';
+@import './wallpaper-gradient.css';
 @import './transition.css';
 @import './custom-scrollbar.css';
 @import './tags.css';
@@ -189,14 +189,6 @@ html {
     .is-theme-transitioning:not(.use-view-transition) .widget,
     .is-theme-transitioning:not(.use-view-transition) .float-panel {
         contain: layout style paint !important;
-    }
-    
-    /* 水波纹效果精确同步处理 - 仅在非 View Transitions 模式下 */
-    .is-theme-transitioning:not(.use-view-transition) svg use {
-        /* 禁用过渡但保持动画 */
-        transition: none;
-        /* 强制立即继承页面背景色 */
-        fill: currentColor;
     }
     
     /* 导航栏主题切换保护 - 仅在非 View Transitions 模式下禁用过渡 */

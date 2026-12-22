@@ -37,9 +37,6 @@ export type DisplaySettingsConfig = {
 	// 全屏壁纸布局切换开关（classic / hero）
 	fullscreenLayoutSwitchable: boolean;
 
-	// 水波纹动画开关
-	wavesSwitchable: boolean;
-
 	// 渐变过渡效果开关
 	gradientSwitchable: boolean;
 
