@@ -29,10 +29,7 @@ export type {
 	CommentConfig,
 	CoverImageConfig,
 	DisplaySettingsConfig,
-	DynamicConfig,
 	ExpressiveCodeConfig,
-	GalleryAlbum,
-	GalleryConfig,
 	LicenseConfig,
 	MermaidConfig,
 	NavBarConfig,
@@ -62,16 +59,13 @@ export { booknavConfig, booknavPageConfig } from "./booknavConfig"; // 书签导
 export { commentConfig } from "./commentConfig"; // 评论系统配置
 export { coverImageConfig } from "./coverImageConfig"; // 封面图配置
 export { displaySettingsConfig } from "./displaySettingsConfig"; // 显示设置面板开关配置
-export { dynamicConfig } from "./dynamicConfig"; // 动态页面配置
 export { expressiveCodeConfig } from "./expressiveCodeConfig"; // 代码高亮配置
 export { fontConfig, fontsList } from "./fontConfig"; // 字体配置
 export { friendsPageConfig, getEnabledFriends } from "./friendsConfig"; // 友链配置
-export { galleryConfig } from "./galleryConfig"; // 相册配置
 export { licenseConfig } from "./licenseConfig"; // 许可证配置
 // 组件配置
 export { mermaidConfig } from "./mermaidConfig"; // Mermaid 图表配置
 export { navBarConfig, navBarSearchConfig } from "./navBarConfig"; // 导航栏配置与搜索配置
-export { live2dWidgetConfig, spineModelConfig } from "./pioConfig"; // 看板娘配置
 export { plantumlConfig } from "./plantumlConfig"; // PlantUML 图表配置
 export { profileConfig } from "./profileConfig"; // 用户资料配置
 // 布局配置

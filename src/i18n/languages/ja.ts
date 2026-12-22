@@ -32,26 +32,6 @@ export const ja: Translation = {
 	[Key.tableOfContents]: "目次",
 	[Key.tocEmpty]: "このページには目次がありません",
 
-	[Key.dynamic]: "つぶやき",
-	[Key.latestDynamics]: "最新の投稿",
-	[Key.moreDynamics]: "もっと見る",
-	[Key.dynamicDescription]: "日々の短い思いや出来事を記録します。",
-	[Key.dynamicEmpty]: "まだ投稿がありません",
-	[Key.dynamicSearch]: "投稿を検索...",
-	[Key.dynamicNoResults]: "一致する投稿がありません",
-	[Key.dynamicLoading]: "投稿を読み込んでいます",
-	[Key.dynamicAllYears]: "すべての年",
-	[Key.dynamicLoadMore]: "さらに読み込む",
-	[Key.dynamicBackToList]: "投稿一覧へ戻る",
-	[Key.dynamicProfile]: "{name}のプロフィールを見る",
-	[Key.dynamicPermalink]: "この投稿への固定リンク",
-	[Key.dynamicCollapseGallery]: "閉じる",
-	[Key.dynamicViewOriginal]: "拡大表示",
-	[Key.dynamicPreviousImage]: "前の画像",
-	[Key.dynamicNextImage]: "次の画像",
-	[Key.dynamicViewImage]: "画像 {index} を表示",
-	[Key.dynamicSelectImage]: "画像 {index} に切り替え",
-
 	// お知らせ
 	[Key.announcement]: "お知らせ",
 	[Key.announcementClose]: "閉じる",
@@ -302,7 +282,6 @@ export const ja: Translation = {
 	[Key.wallpaperSettings]: "壁紙設定",
 	[Key.wallpaperTitle]: "ホーム壁紙タイトル",
 	[Key.wallpaperCarousel]: "壁紙カルーセル",
-	[Key.wavesAnimation]: "波アニメーション",
 	[Key.gradientTransition]: "グラデーション遷移",
 
 	[Key.overlaySettings]: "透明設定",
@@ -349,7 +328,6 @@ export const ja: Translation = {
 	// サイト統計
 	[Key.siteStats]: "サイト統計",
 	[Key.siteStatsPostCount]: "記事",
-	[Key.siteStatsDynamicCount]: "投稿",
 	[Key.siteStatsCategoryCount]: "カテゴリー",
 	[Key.siteStatsTagCount]: "タグ",
 	[Key.siteStatsTotalWords]: "総文字数",
@@ -409,16 +387,6 @@ export const ja: Translation = {
 	[Key.codeCollapsibleShowLess]: "折りたたむ",
 	[Key.codeCollapsibleExpanded]: "コードブロックが展開されました",
 	[Key.codeCollapsibleCollapsed]: "コードブロックが折りたたまれました",
-
-	// ギャラリーページ
-	[Key.gallery]: "ギャラリー",
-	[Key.galleryDescription]: "人生の美しい瞬間を記録する",
-	[Key.galleryPhotos]: "枚の写真",
-	[Key.galleryAlbums]: "冊のアルバム",
-	[Key.galleryNoAlbums]: "アルバムがありません",
-	[Key.galleryBackToAlbums]: "アルバム一覧に戻る",
-	[Key.galleryEnterAlbum]: "アルバムを見る",
-	[Key.searchAlbums]: "アルバムを検索...",
 
 	// パスワード保護
 	[Key.passwordProtected]: "パスワード保護",

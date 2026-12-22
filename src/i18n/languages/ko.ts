@@ -32,26 +32,6 @@ export const ko: Translation = {
 	[Key.tableOfContents]: "목차",
 	[Key.tocEmpty]: "이 페이지에는 목차가 없습니다",
 
-	[Key.dynamic]: "일상",
-	[Key.latestDynamics]: "최신 일상",
-	[Key.moreDynamics]: "더 많은 일상",
-	[Key.dynamicDescription]: "짧은 생각과 일상을 기록합니다.",
-	[Key.dynamicEmpty]: "아직 게시된 일상이 없습니다",
-	[Key.dynamicSearch]: "일상 검색...",
-	[Key.dynamicNoResults]: "일치하는 일상이 없습니다",
-	[Key.dynamicLoading]: "일상을 불러오는 중",
-	[Key.dynamicAllYears]: "모든 연도",
-	[Key.dynamicLoadMore]: "더 보기",
-	[Key.dynamicBackToList]: "일상 목록으로",
-	[Key.dynamicProfile]: "{name}님의 프로필 보기",
-	[Key.dynamicPermalink]: "이 일상의 고유 링크",
-	[Key.dynamicCollapseGallery]: "접기",
-	[Key.dynamicViewOriginal]: "크게 보기",
-	[Key.dynamicPreviousImage]: "이전 이미지",
-	[Key.dynamicNextImage]: "다음 이미지",
-	[Key.dynamicViewImage]: "이미지 {index} 보기",
-	[Key.dynamicSelectImage]: "이미지 {index} 선택",
-
 	// Announcement
 	[Key.announcement]: "공지사항",
 	[Key.announcementClose]: "닫기",
@@ -303,7 +283,6 @@ export const ko: Translation = {
 	[Key.wallpaperSettings]: "배경화면 설정",
 	[Key.wallpaperTitle]: "홈 배경화면 제목",
 	[Key.wallpaperCarousel]: "배경화면 캐러셀",
-	[Key.wavesAnimation]: "파도 애니메이션",
 	[Key.gradientTransition]: "그라디언트 전환",
 
 	[Key.overlaySettings]: "투명도 설정",
@@ -349,7 +328,6 @@ export const ko: Translation = {
 	// Site Statistics
 	[Key.siteStats]: "사이트 통계",
 	[Key.siteStatsPostCount]: "게시글",
-	[Key.siteStatsDynamicCount]: "일상",
 	[Key.siteStatsCategoryCount]: "카테고리",
 	[Key.siteStatsTagCount]: "태그",
 	[Key.siteStatsTotalWords]: "총 단어 수",
@@ -409,16 +387,6 @@ export const ko: Translation = {
 	[Key.codeCollapsibleShowLess]: "간략히 보기",
 	[Key.codeCollapsibleExpanded]: "코드 블록 펼쳐짐",
 	[Key.codeCollapsibleCollapsed]: "코드 블록 접힘",
-
-	// Gallery Page
-	[Key.gallery]: "갤러리",
-	[Key.galleryDescription]: "삶의 아름다운 순간을 담다",
-	[Key.galleryPhotos]: "장",
-	[Key.galleryAlbums]: "앨범",
-	[Key.galleryNoAlbums]: "아직 앨범이 없습니다",
-	[Key.galleryBackToAlbums]: "앨범으로 돌아가기",
-	[Key.galleryEnterAlbum]: "앨범 보기",
-	[Key.searchAlbums]: "앨범 검색...",
 
 	// Password Protection
 	[Key.passwordProtected]: "비밀번호로 보호됨",

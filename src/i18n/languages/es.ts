@@ -32,26 +32,6 @@ export const es: Translation = {
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
 
-	[Key.dynamic]: "Momentos",
-	[Key.latestDynamics]: "Últimos momentos",
-	[Key.moreDynamics]: "Más momentos",
-	[Key.dynamicDescription]: "Reflexiones breves y momentos del día a día.",
-	[Key.dynamicEmpty]: "Aún no se ha publicado ningún momento",
-	[Key.dynamicSearch]: "Buscar momentos...",
-	[Key.dynamicNoResults]: "No se han encontrado momentos",
-	[Key.dynamicLoading]: "Cargando momentos",
-	[Key.dynamicAllYears]: "Todos los años",
-	[Key.dynamicLoadMore]: "Cargar más",
-	[Key.dynamicBackToList]: "Volver a los momentos",
-	[Key.dynamicProfile]: "Ver el perfil de {name}",
-	[Key.dynamicPermalink]: "Enlace permanente a este momento",
-	[Key.dynamicCollapseGallery]: "Contraer",
-	[Key.dynamicViewOriginal]: "Ver a tamaño completo",
-	[Key.dynamicPreviousImage]: "Imagen anterior",
-	[Key.dynamicNextImage]: "Imagen siguiente",
-	[Key.dynamicViewImage]: "Ver imagen {index}",
-	[Key.dynamicSelectImage]: "Seleccionar imagen {index}",
-
 	// Announcement
 	[Key.announcement]: "Anuncio",
 	[Key.announcementClose]: "Cerrar",
@@ -306,7 +286,6 @@ export const es: Translation = {
 	[Key.wallpaperSettings]: "Ajustes del fondo",
 	[Key.wallpaperTitle]: "Título del fondo de inicio",
 	[Key.wallpaperCarousel]: "Carrusel de fondos",
-	[Key.wavesAnimation]: "Animación de olas",
 	[Key.gradientTransition]: "Transición degradada",
 
 	[Key.overlaySettings]: "Ajustes de transparencia",
@@ -353,7 +332,6 @@ export const es: Translation = {
 	// Site Statistics
 	[Key.siteStats]: "Estadísticas del sitio",
 	[Key.siteStatsPostCount]: "Entradas",
-	[Key.siteStatsDynamicCount]: "Momentos",
 	[Key.siteStatsCategoryCount]: "Categorías",
 	[Key.siteStatsTagCount]: "Etiquetas",
 	[Key.siteStatsTotalWords]: "Total de palabras",
@@ -413,16 +391,6 @@ export const es: Translation = {
 	[Key.codeCollapsibleShowLess]: "Mostrar menos",
 	[Key.codeCollapsibleExpanded]: "Bloque de código desplegado",
 	[Key.codeCollapsibleCollapsed]: "Bloque de código contraído",
-
-	// Gallery Page
-	[Key.gallery]: "Galería",
-	[Key.galleryDescription]: "Capturando los momentos bonitos de la vida",
-	[Key.galleryPhotos]: "fotos",
-	[Key.galleryAlbums]: "álbumes",
-	[Key.galleryNoAlbums]: "Aún no hay álbumes",
-	[Key.galleryBackToAlbums]: "Volver a los álbumes",
-	[Key.galleryEnterAlbum]: "Abrir álbum",
-	[Key.searchAlbums]: "Buscar álbumes...",
 
 	// Password Protection
 	[Key.passwordProtected]: "Protegido con contraseña",

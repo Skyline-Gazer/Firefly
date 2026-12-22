@@ -32,26 +32,6 @@ export const ru: Translation = {
 	[Key.tableOfContents]: "Содержание",
 	[Key.tocEmpty]: "На этой странице нет оглавления",
 
-	[Key.dynamic]: "Моменты",
-	[Key.latestDynamics]: "Последние публикации",
-	[Key.moreDynamics]: "Больше публикаций",
-	[Key.dynamicDescription]: "Короткие мысли и моменты повседневной жизни.",
-	[Key.dynamicEmpty]: "Пока нет публикаций",
-	[Key.dynamicSearch]: "Поиск публикаций...",
-	[Key.dynamicNoResults]: "Подходящие публикации не найдены",
-	[Key.dynamicLoading]: "Загрузка публикаций",
-	[Key.dynamicAllYears]: "Все годы",
-	[Key.dynamicLoadMore]: "Загрузить ещё",
-	[Key.dynamicBackToList]: "Назад к публикациям",
-	[Key.dynamicProfile]: "Открыть профиль {name}",
-	[Key.dynamicPermalink]: "Постоянная ссылка на публикацию",
-	[Key.dynamicCollapseGallery]: "Свернуть",
-	[Key.dynamicViewOriginal]: "Открыть оригинал",
-	[Key.dynamicPreviousImage]: "Предыдущее изображение",
-	[Key.dynamicNextImage]: "Следующее изображение",
-	[Key.dynamicViewImage]: "Открыть изображение {index}",
-	[Key.dynamicSelectImage]: "Выбрать изображение {index}",
-
 	// Объявление
 	[Key.announcement]: "Объявление",
 	[Key.announcementClose]: "Закрыть",
@@ -306,7 +286,6 @@ export const ru: Translation = {
 	[Key.wallpaperSettings]: "Настройки обоев",
 	[Key.wallpaperTitle]: "Заголовок главных обоев",
 	[Key.wallpaperCarousel]: "Карусель обоев",
-	[Key.wavesAnimation]: "Анимация волн",
 	[Key.gradientTransition]: "Градиентный переход",
 
 	[Key.overlaySettings]: "Настройки прозрачности",
@@ -353,7 +332,6 @@ export const ru: Translation = {
 	// Статистика сайта
 	[Key.siteStats]: "Статистика сайта",
 	[Key.siteStatsPostCount]: "Статьи",
-	[Key.siteStatsDynamicCount]: "Публикации",
 	[Key.siteStatsCategoryCount]: "Категории",
 	[Key.siteStatsTagCount]: "Теги",
 	[Key.siteStatsTotalWords]: "Всего слов",
@@ -413,16 +391,6 @@ export const ru: Translation = {
 	[Key.codeCollapsibleShowLess]: "Свернуть",
 	[Key.codeCollapsibleExpanded]: "Блок кода развернут",
 	[Key.codeCollapsibleCollapsed]: "Блок кода свернут",
-
-	// Страница галереи
-	[Key.gallery]: "Галерея",
-	[Key.galleryDescription]: "Запечатлеть прекрасные моменты жизни",
-	[Key.galleryPhotos]: "фото",
-	[Key.galleryAlbums]: "альбомов",
-	[Key.galleryNoAlbums]: "Пока нет альбомов",
-	[Key.galleryBackToAlbums]: "Вернуться к альбомам",
-	[Key.galleryEnterAlbum]: "Открыть альбом",
-	[Key.searchAlbums]: "Поиск альбомов...",
 
 	// Защита паролем
 	[Key.passwordProtected]: "Защищено паролем",

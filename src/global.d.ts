@@ -1,4 +1,3 @@
-import type { WavesManagerLike } from "./types/waves";
 
 declare global {
 	interface HTMLElementTagNameMap {
@@ -10,10 +9,7 @@ declare global {
 	interface Window {
 		// biome-ignore lint/suspicious/noExplicitAny: External library
 		swup: any;
-		spineModelInitialized?: boolean;
 		floatingTOCListenersInitialized?: boolean;
-		// biome-ignore lint/suspicious/noExplicitAny: External library
-		spinePlayerInstance?: any;
 		pagefind: {
 			search: (query: string) => Promise<{
 				results: Array<{
@@ -24,10 +20,6 @@ declare global {
 		/** 按需加载 pagefind.js，由 Navbar.astro 的内联脚本挂载；幂等 */
 		__loadPagefind?: () => Promise<void>;
 		__pagefindLoading?: Promise<void>;
-		/** 水波纹特效管理器(主线程 Canvas 2D 实现) */
-		wavesManager?: WavesManagerLike;
-		/** 水波纹特效初始化守卫,确保只初始化一次(Swup 切页重跑脚本时复用) */
-		wavesInitialized?: boolean;
 		/** 布局初始化守卫,确保 Swup 切页重跑模块脚本时只执行一次 */
 		__fireflyLayoutInit?: boolean;
 		/** 分类栏监听器守卫,确保只注册一次 */

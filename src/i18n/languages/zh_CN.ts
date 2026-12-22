@@ -32,26 +32,6 @@ export const zh_CN: Translation = {
 	[Key.tableOfContents]: "文章目录",
 	[Key.tocEmpty]: "当前页面没有目录",
 
-	[Key.dynamic]: "动态",
-	[Key.latestDynamics]: "最新动态",
-	[Key.moreDynamics]: "更多动态",
-	[Key.dynamicDescription]: "随手记下此刻的想法与日常。",
-	[Key.dynamicEmpty]: "还没有发布动态",
-	[Key.dynamicSearch]: "搜索动态...",
-	[Key.dynamicNoResults]: "没有找到匹配的动态",
-	[Key.dynamicLoading]: "正在加载动态",
-	[Key.dynamicAllYears]: "全部年份",
-	[Key.dynamicLoadMore]: "加载更多",
-	[Key.dynamicBackToList]: "返回动态列表",
-	[Key.dynamicProfile]: "查看 {name} 的资料",
-	[Key.dynamicPermalink]: "此动态的固定链接",
-	[Key.dynamicCollapseGallery]: "收起",
-	[Key.dynamicViewOriginal]: "查看大图",
-	[Key.dynamicPreviousImage]: "上一张图片",
-	[Key.dynamicNextImage]: "下一张图片",
-	[Key.dynamicViewImage]: "查看图片 {index}",
-	[Key.dynamicSelectImage]: "切换到图片 {index}",
-
 	// 公告栏
 	[Key.announcement]: "公告",
 	[Key.announcementClose]: "关闭",
@@ -222,7 +202,7 @@ export const zh_CN: Translation = {
 	// RSS页面
 	[Key.rss]: "RSS 订阅",
 	[Key.rssDescription]: "订阅获取最新更新",
-	[Key.rssSubtitle]: "通过 RSS 订阅，第一时间获取最新文章和动态",
+	[Key.rssSubtitle]: "通过 RSS 订阅，第一时间获取最新文章",
 	[Key.rssLink]: "RSS 链接",
 	[Key.rssCopyToReader]: "复制链接到你的 RSS 阅读器",
 	[Key.rssCopyLink]: "复制链接",
@@ -241,7 +221,7 @@ export const zh_CN: Translation = {
 	// Atom 页面
 	[Key.atom]: "Atom 订阅",
 	[Key.atomDescription]: "订阅获取最新更新",
-	[Key.atomSubtitle]: "通过 Atom 订阅，第一时间获取最新文章和动态",
+	[Key.atomSubtitle]: "通过 Atom 订阅，第一时间获取最新文章",
 	[Key.atomLink]: "Atom 链接",
 	[Key.atomCopyToReader]: "复制链接到你的 Atom 阅读器",
 	[Key.atomCopied]: "Atom 链接已复制到剪贴板！",
@@ -296,7 +276,6 @@ export const zh_CN: Translation = {
 	[Key.wallpaperSettings]: "壁纸设置",
 	[Key.wallpaperTitle]: "首页壁纸标题",
 	[Key.wallpaperCarousel]: "壁纸轮播",
-	[Key.wavesAnimation]: "水波纹动画",
 	[Key.gradientTransition]: "渐变过渡",
 
 	[Key.overlaySettings]: "透明设置",
@@ -342,7 +321,6 @@ export const zh_CN: Translation = {
 	// 站点统计
 	[Key.siteStats]: "站点统计",
 	[Key.siteStatsPostCount]: "文章",
-	[Key.siteStatsDynamicCount]: "动态",
 	[Key.siteStatsCategoryCount]: "分类",
 	[Key.siteStatsTagCount]: "标签",
 	[Key.siteStatsTotalWords]: "总字数",
@@ -402,16 +380,6 @@ export const zh_CN: Translation = {
 	[Key.codeCollapsibleShowLess]: "收起",
 	[Key.codeCollapsibleExpanded]: "代码块已展开",
 	[Key.codeCollapsibleCollapsed]: "代码块已折叠",
-
-	// 相册页面
-	[Key.gallery]: "相册",
-	[Key.galleryDescription]: "记录生活中的美好瞬间",
-	[Key.galleryPhotos]: "张照片",
-	[Key.galleryAlbums]: "本相册",
-	[Key.galleryNoAlbums]: "暂无相册",
-	[Key.galleryBackToAlbums]: "返回相册列表",
-	[Key.galleryEnterAlbum]: "进入相册",
-	[Key.searchAlbums]: "搜索相簿...",
 
 	// 密码保护
 	[Key.passwordProtected]: "密码保护",

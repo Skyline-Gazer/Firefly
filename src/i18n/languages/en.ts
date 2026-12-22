@@ -32,26 +32,6 @@ export const en: Translation = {
 	[Key.tableOfContents]: "Table of Contents",
 	[Key.tocEmpty]: "No table of contents on this page",
 
-	[Key.dynamic]: "Moments",
-	[Key.latestDynamics]: "Latest Moments",
-	[Key.moreDynamics]: "More moments",
-	[Key.dynamicDescription]: "Short thoughts and everyday moments.",
-	[Key.dynamicEmpty]: "No moments have been posted yet",
-	[Key.dynamicSearch]: "Search moments...",
-	[Key.dynamicNoResults]: "No matching moments found",
-	[Key.dynamicLoading]: "Loading moments",
-	[Key.dynamicAllYears]: "All years",
-	[Key.dynamicLoadMore]: "Load more",
-	[Key.dynamicBackToList]: "Back to moments",
-	[Key.dynamicProfile]: "View {name}'s profile",
-	[Key.dynamicPermalink]: "Permalink to this moment",
-	[Key.dynamicCollapseGallery]: "Collapse",
-	[Key.dynamicViewOriginal]: "View full size",
-	[Key.dynamicPreviousImage]: "Previous image",
-	[Key.dynamicNextImage]: "Next image",
-	[Key.dynamicViewImage]: "View image {index}",
-	[Key.dynamicSelectImage]: "Select image {index}",
-
 	// Announcement
 	[Key.announcement]: "Announcement",
 	[Key.announcementClose]: "Close",
@@ -305,7 +285,6 @@ export const en: Translation = {
 	[Key.wallpaperSettings]: "Wallpaper Settings",
 	[Key.wallpaperTitle]: "Home Wallpaper Title",
 	[Key.wallpaperCarousel]: "Wallpaper Carousel",
-	[Key.wavesAnimation]: "Waves Animation",
 	[Key.gradientTransition]: "Gradient Transition",
 
 	[Key.overlaySettings]: "Transparency Settings",
@@ -352,7 +331,6 @@ export const en: Translation = {
 	// Site Statistics
 	[Key.siteStats]: "Site Statistics",
 	[Key.siteStatsPostCount]: "Posts",
-	[Key.siteStatsDynamicCount]: "Moments",
 	[Key.siteStatsCategoryCount]: "Categories",
 	[Key.siteStatsTagCount]: "Tags",
 	[Key.siteStatsTotalWords]: "Total Words",
@@ -412,16 +390,6 @@ export const en: Translation = {
 	[Key.codeCollapsibleShowLess]: "Show less",
 	[Key.codeCollapsibleExpanded]: "Code block expanded",
 	[Key.codeCollapsibleCollapsed]: "Code block collapsed",
-
-	// Gallery Page
-	[Key.gallery]: "Gallery",
-	[Key.galleryDescription]: "Capturing beautiful moments in life",
-	[Key.galleryPhotos]: "photos",
-	[Key.galleryAlbums]: "albums",
-	[Key.galleryNoAlbums]: "No albums yet",
-	[Key.galleryBackToAlbums]: "Back to albums",
-	[Key.galleryEnterAlbum]: "Enter album",
-	[Key.searchAlbums]: "Search albums...",
 
 	// Password Protection
 	[Key.passwordProtected]: "Password Protected",

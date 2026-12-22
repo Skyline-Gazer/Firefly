@@ -32,26 +32,6 @@ export const zh_TW: Translation = {
 	[Key.tableOfContents]: "文章目錄",
 	[Key.tocEmpty]: "目前頁面沒有目錄",
 
-	[Key.dynamic]: "動態",
-	[Key.latestDynamics]: "最新動態",
-	[Key.moreDynamics]: "更多動態",
-	[Key.dynamicDescription]: "隨手記下此刻的想法與日常。",
-	[Key.dynamicEmpty]: "還沒有發佈動態",
-	[Key.dynamicSearch]: "搜尋動態...",
-	[Key.dynamicNoResults]: "沒有找到符合的動態",
-	[Key.dynamicLoading]: "正在載入動態",
-	[Key.dynamicAllYears]: "全部年份",
-	[Key.dynamicLoadMore]: "載入更多",
-	[Key.dynamicBackToList]: "返回動態列表",
-	[Key.dynamicProfile]: "查看 {name} 的資料",
-	[Key.dynamicPermalink]: "此動態的固定連結",
-	[Key.dynamicCollapseGallery]: "收起",
-	[Key.dynamicViewOriginal]: "查看大圖",
-	[Key.dynamicPreviousImage]: "上一張圖片",
-	[Key.dynamicNextImage]: "下一張圖片",
-	[Key.dynamicViewImage]: "查看圖片 {index}",
-	[Key.dynamicSelectImage]: "切換到圖片 {index}",
-
 	// 公告欄
 	[Key.announcement]: "公告",
 	[Key.announcementClose]: "關閉",
@@ -224,7 +204,7 @@ export const zh_TW: Translation = {
 	// RSS頁面
 	[Key.rss]: "RSS 訂閱",
 	[Key.rssDescription]: "訂閱獲取最新更新",
-	[Key.rssSubtitle]: "通過 RSS 訂閱，第一時間獲取最新文章和動態",
+	[Key.rssSubtitle]: "通過 RSS 訂閱，第一時間獲取最新文章",
 	[Key.rssLink]: "RSS 鏈接",
 	[Key.rssCopyToReader]: "複製鏈接到你的 RSS 閱讀器",
 	[Key.rssCopyLink]: "複製鏈接",
@@ -243,7 +223,7 @@ export const zh_TW: Translation = {
 	// Atom 頁面
 	[Key.atom]: "Atom 訂閱",
 	[Key.atomDescription]: "訂閱獲取最新更新",
-	[Key.atomSubtitle]: "透過 Atom 訂閱，第一時間獲取最新文章和動態",
+	[Key.atomSubtitle]: "透過 Atom 訂閱，第一時間獲取最新文章",
 	[Key.atomLink]: "Atom 連結",
 	[Key.atomCopyToReader]: "複製連結到你的 Atom 閱讀器",
 	[Key.atomCopied]: "Atom 連結已複製到剪貼簿！",
@@ -298,7 +278,6 @@ export const zh_TW: Translation = {
 	[Key.wallpaperSettings]: "壁紙設置",
 	[Key.wallpaperTitle]: "首頁壁紙標題",
 	[Key.wallpaperCarousel]: "壁紙輪播",
-	[Key.wavesAnimation]: "水波紋動畫",
 	[Key.gradientTransition]: "漸變過渡",
 
 	[Key.overlaySettings]: "透明設定",
@@ -344,7 +323,6 @@ export const zh_TW: Translation = {
 	// 站點統計
 	[Key.siteStats]: "站點統計",
 	[Key.siteStatsPostCount]: "文章",
-	[Key.siteStatsDynamicCount]: "動態",
 	[Key.siteStatsCategoryCount]: "分類",
 	[Key.siteStatsTagCount]: "標籤",
 	[Key.siteStatsTotalWords]: "總字數",
@@ -404,16 +382,6 @@ export const zh_TW: Translation = {
 	[Key.codeCollapsibleShowLess]: "收起",
 	[Key.codeCollapsibleExpanded]: "代碼區塊已展開",
 	[Key.codeCollapsibleCollapsed]: "代碼區塊已折疊",
-
-	// 相簿頁面
-	[Key.gallery]: "相簿",
-	[Key.galleryDescription]: "記錄生活中的美好瞬間",
-	[Key.galleryPhotos]: "張照片",
-	[Key.galleryAlbums]: "本相簿",
-	[Key.galleryNoAlbums]: "暫無相簿",
-	[Key.galleryBackToAlbums]: "返回相簿列表",
-	[Key.galleryEnterAlbum]: "進入相簿",
-	[Key.searchAlbums]: "搜尋相簿...",
 
 	// 密碼保護
 	[Key.passwordProtected]: "密碼保護",
