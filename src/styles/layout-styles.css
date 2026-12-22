@@ -314,7 +314,7 @@ html[data-wallpaper-mode="overlay"] #wallpaper-wrapper {
  * 运行时模式驱动的隐藏/定位（data-wallpaper-mode 解析期同步设置，早于 rAF 加类）
  * config banner + 运行时 none/overlay 时，SSR 渲染的横幅内容需首帧隐藏/纠正
  * ============================================ */
-/* none（纯色）模式：整个壁纸 wrapper（含横幅标题/水波纹）首帧即隐藏 */
+/* none（纯色）模式：整个壁纸 wrapper（含横幅标题）首帧即隐藏 */
 html[data-wallpaper-mode="none"] #wallpaper-wrapper {
     display: none !important;
 }
@@ -443,12 +443,11 @@ body.is-home #wallpaper-wrapper.wallpaper-fullscreen img[class*="object-cover"] 
     display: flex !important;
 }
 
-/* 非首页全屏壁纸模式：与 overlay 一致，隐藏首屏标题/遮罩/水波纹/渐变/滚动指示器（内容在最上面） */
+/* 非首页全屏壁纸模式：与 overlay 一致，隐藏首屏标题/遮罩/渐变/滚动指示器（内容在最上面） */
 body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .banner-home-text-overlay,
 body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .banner-page-title-overlay,
 body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .banner-post-meta-overlay,
 body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen #banner-dim-container,
-body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen #header-waves,
 body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen #wallpaper-gradient,
 body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .scroll-down-indicator {
     display: none !important;
@@ -459,9 +458,7 @@ body:not(.is-home) #wallpaper-wrapper.wallpaper-fullscreen .scroll-down-indicato
     display: none !important;
 }
 
-/* Fullscreen 模式不需要水波纹和渐变过渡 */
-#wallpaper-wrapper.wallpaper-fullscreen .waves,
-#wallpaper-wrapper.wallpaper-fullscreen #header-waves,
+/* Fullscreen 模式不需要渐变过渡 */
 #wallpaper-wrapper.wallpaper-fullscreen #wallpaper-gradient {
     display: none !important;
 }

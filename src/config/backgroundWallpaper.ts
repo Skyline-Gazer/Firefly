@@ -124,16 +124,7 @@ export const backgroundWallpaper: BackgroundWallpaperConfig = {
 			// 过渡效果: 'fade' 渐变 | 'zoom' 缩放 | 'slide' 滑动 | 'kenburns' 旋转木马
 			transitionEffect: "zoom",
 		},
-		// 水波纹动画效果配置，开启会影响页面性能，增加内存占用，请根据自己的喜好开启
-		waves: {
-			enable: {
-				// 桌面端是否启用水波纹动画效果
-				desktop: true,
-				// 移动端是否启用水波纹动画效果
-				mobile: true,
-			},
-		},
-		// 渐变过渡效果配置，当水波纹关闭时自动启用，提供壁纸底部到背景色的平滑过渡
+		// 渐变过渡效果配置，提供壁纸底部到背景色的平滑过渡
 		gradient: {
 			enable: {
 				// 桌面端是否启用渐变过渡

@@ -1,0 +1,38 @@
+/* 保留壁纸模式的遮罩和渐变规则，避免首帧闪烁。 */
+#wallpaper-wrapper.wallpaper-overlay #banner-dim-container {
+    display: none !important;
+}
+
+html[data-wallpaper-mode="none"] #wallpaper-wrapper #banner-dim-container {
+    display: none !important;
+}
+
+html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="hero"] body:not(.is-home) #wallpaper-wrapper #banner-dim-container {
+    display: none !important;
+}
+html[data-wallpaper-mode="fullscreen"][data-fullscreen-layout="hero"] #wallpaper-wrapper #wallpaper-gradient,
+html[data-wallpaper-mode="overlay"] #wallpaper-wrapper #wallpaper-gradient,
+html[data-wallpaper-mode="overlay"] #wallpaper-wrapper #banner-dim-container {
+    display: none !important;
+}
+
+html[data-gradient-enabled="false"] #wallpaper-wrapper #wallpaper-gradient {
+    display: none !important;
+}
+
+html[data-gradient-enabled="true"] #wallpaper-gradient {
+    display: block !important;
+}
+
+#wallpaper-gradient {
+    z-index: 12;
+    transition: opacity 0.3s ease;
+}
+
+#wallpaper-wrapper.wallpaper-overlay #wallpaper-gradient {
+    display: none !important;
+}
+
+html[data-wallpaper-mode="none"] #wallpaper-wrapper #wallpaper-gradient {
+    display: none !important;
+}

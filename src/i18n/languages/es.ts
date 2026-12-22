@@ -399,7 +399,6 @@ export const es: Translation = {
 	[Key.wallpaperSettings]: "Ajustes del fondo",
 	[Key.wallpaperTitle]: "Título del fondo de inicio",
 	[Key.wallpaperCarousel]: "Carrusel de fondos",
-	[Key.wavesAnimation]: "Animación de olas",
 	[Key.gradientTransition]: "Transición degradada",
 	[Key.sakuraEffect]: "Efecto sakura",
 	[Key.effectsSettings]: "Ajustes de efectos",
