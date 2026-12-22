@@ -62,9 +62,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 项目
 			LinkPresets.Projects,
 
-			// 相册
-			LinkPresets.Gallery,
-
 			// 书签导航
 			LinkPresets.Booknav,
 
@@ -193,12 +190,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		url: "/projects/",
 		icon: "material-symbols:rocket-launch",
 		pageKey: "projects",
-	},
-	Gallery: {
-		name: "相册",
-		url: "/gallery/",
-		icon: "material-symbols:photo-library",
-		pageKey: "gallery",
 	},
 	Booknav: {
 		name: "书签导航",

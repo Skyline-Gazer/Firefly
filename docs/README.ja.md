@@ -190,7 +190,6 @@ src/
 │   ├── fontConfig.ts             # フォント設定
 │   ├── FooterConfig.html           # フッター設定
 │   ├── friendsConfig.ts          # 友人リンク設定
-│   ├── galleryConfig.ts          # ギャラリー設定
 │   ├── licenseConfig.ts          # ライセンス設定
 │   ├── musicConfig.ts            # 音楽プレーヤー設定
 │   ├── navBarConfig.ts           # ナビゲーションバー設定

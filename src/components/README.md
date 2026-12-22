@@ -125,10 +125,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `BangumiSection.svelte` - 番组分类展示组件
 - `Card.svelte` - 番组卡片组件
 
-**pages/gallery/** - 相册页面组件
-- `AlbumCard.astro` - 相册卡片组件
-- `PhotoCard.astro` - 照片卡片组件
-
 ### 💬 comment/ - 评论系统组件
 
 第三方评论系统集成组件。
