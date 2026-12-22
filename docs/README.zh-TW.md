@@ -187,7 +187,6 @@ src/
 │   ├── commentConfig.ts          # 留言系統配置
 │   ├── coverImageConfig.ts       # 封面圖配置
 │   ├── displaySettingsConfig.ts  # 設置面板配置
-│   ├── dynamicConfig.ts          # 動態頁面配置
 │   ├── effectsConfig.ts          # 動畫特效配置（櫻花等）
 │   ├── expressiveCodeConfig.ts   # 程式碼高亮配置
 │   ├── fontConfig.ts             # 字型配置
@@ -222,28 +221,6 @@ pinned: false    # 置頂
 comment: true    # 是否允許留言
 ---
 ```
-## 動態
-
-動態檔案存放於 `src/content/dynamic/`，每個 Markdown 檔案代表一則動態。可使用快捷命令建立：
-
-```bash
-pnpm new-d 今天天氣真不錯
-```
-
-`pnpm new-dynamic <content>` 是功能相同的完整命令。
-
-```yaml
----
-published: 2026-07-15 16:15:29
-pinned: true  # 置頂
-location: China # 位置
----
-
-動態內容支援 Markdown 語法。
-```
-
-也支援對接 [Memos](https://www.usememos.com/) 作為資料來源，在 `src/config/dynamicConfig.ts` 中設定 `memos` 選項即可即時取得 Memos 動態，支援置頂同步和圖片附件展示。詳見[動態檔案](https://docs-firefly.cuteleaf.cn/zh/guide/dynamic.html)。
-
 ## 🧩 Markdown 擴充語法
 
 除了 Astro 預設支援的 [GitHub Flavored Markdown](https://github.github.com/gfm/) 之外，還包含了一些額外的 Markdown 功能：
@@ -264,8 +241,6 @@ location: China # 位置
 | `pnpm check`               | 檢查程式碼中的錯誤                     |
 | `pnpm format`              | 使用 Biome 格式化您的程式碼            |
 | `pnpm new-post <filename>` | 建立新文章                             |
-| `pnpm new-d <content>`     | 建立一則動態                           |
-| `pnpm new-dynamic <content>` | 建立一則動態（完整命令）             |
 | `pnpm astro ...`           | 執行 `astro add`, `astro check` 等指令 |
 | `pnpm astro --help`        | 顯示 Astro CLI 說明                    |
 
