@@ -34,12 +34,6 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "guestbook",
 	},
 	{
-		labelKey: I18nKey.dynamic,
-		path: "/dynamic/",
-		descKey: I18nKey.dynamicDescription,
-		pageKey: "dynamic",
-	},
-	{
 		labelKey: I18nKey.projects,
 		path: "/projects/",
 		descKey: I18nKey.projectsDescription,

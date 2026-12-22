@@ -184,7 +184,6 @@ src/
 │   ├── commentConfig.ts          # コメントシステム設定
 │   ├── coverImageConfig.ts       # カバー画像設定
 │   ├── displaySettingsConfig.ts  # パネル構成の設定
-│   ├── dynamicConfig.ts          # モーメントページ設定
 │   ├── effectsConfig.ts          # アニメーションエフェクト設定（桜など）
 │   ├── expressiveCodeConfig.ts   # コードハイライト設定
 │   ├── fontConfig.ts             # フォント設定
@@ -218,28 +217,6 @@ comment: true    # コメントを有効化
 ---
 ```
 
-## モーメント
-
-モーメントは `src/content/dynamic/` に保存され、1つの Markdown ファイルが1件のモーメントに対応します。次のコマンドで作成できます：
-
-```bash
-pnpm new-d 今日はとても良い天気です
-```
-
-`pnpm new-dynamic <content>` も同じ機能の完全なコマンドです。
-
-```yaml
----
-published: 2026-07-15 16:15:29
-pinned: true  # 記事を固定
-location: China # 場所
----
-
-本文では Markdown を使用できます。
-```
-
-[Memos](https://www.usememos.com/) をデータソースとして接続することもできます。`src/config/dynamicConfig.ts` の `memos` オプションを設定すると、ピン留めの同期や画像添付ファイルの表示に対応したリアルタイムデータ取得が可能です。詳細は[モーメントドキュメント](https://docs-firefly.cuteleaf.cn/en/guide/dynamic.html)をご参照ください。
-
 ## 🧩 Markdown拡張
 
 Astro がデフォルトで対応している[GitHub Flavored Markdown](https://github.github.com/gfm/)に加えて、いくつかの追加の Markdown 機能があります：
@@ -261,8 +238,6 @@ Astro がデフォルトで対応している[GitHub Flavored Markdown](https://
 | `pnpm check`               | コード内のエラーをチェック                      |
 | `pnpm format`              | Biome を使用してコードをフォーマット            |
 | `pnpm new-post <filename>` | 新しい記事を作成                                |
-| `pnpm new-d <content>`     | 新しいモーメントを作成                          |
-| `pnpm new-dynamic <content>` | 新しいモーメントを作成（完全なコマンド）      |
 | `pnpm astro ...`           | `astro add`、`astro check` などのコマンドを実行 |
 | `pnpm astro --help`        | Astro CLI ヘルプを表示                          |
 
