@@ -3,8 +3,6 @@ dist/
 playwright-report/
 test-results/
 
-# generated vndb covers
-public/vndb-covers/
 
 # generated types
 .astro/

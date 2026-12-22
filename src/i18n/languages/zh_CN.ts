@@ -31,7 +31,7 @@ export const zh_CN: Translation = {
 	[Key.postList]: "文章列表",
 	[Key.tableOfContents]: "文章目录",
 	[Key.tocEmpty]: "当前页面没有目录",
-	[Key.music]: "音乐",
+
 	[Key.dynamic]: "动态",
 	[Key.latestDynamics]: "最新动态",
 	[Key.moreDynamics]: "更多动态",
@@ -51,26 +51,6 @@ export const zh_CN: Translation = {
 	[Key.dynamicNextImage]: "下一张图片",
 	[Key.dynamicViewImage]: "查看图片 {index}",
 	[Key.dynamicSelectImage]: "切换到图片 {index}",
-	[Key.musicNoPlaying]: "暂未播放",
-	[Key.musicLyrics]: "歌词",
-	[Key.musicVolume]: "音量",
-	[Key.musicPlayMode]: "切换播放模式",
-	[Key.musicPrev]: "上一首",
-	[Key.musicNext]: "下一首",
-	[Key.musicPlaylist]: "列表",
-	[Key.musicNoLyrics]: "暂无歌词",
-	[Key.musicLoadingLyrics]: "正在加载歌词...",
-	[Key.musicFailedLyrics]: "歌词加载失败",
-	[Key.musicNoSongs]: "暂无歌曲",
-	[Key.musicError]: "播放器错误",
-	[Key.musicPlay]: "播放",
-	[Key.musicPause]: "暂停",
-	[Key.musicProgress]: "播放进度",
-	[Key.musicCover]: "封面",
-	[Key.musicNoCover]: "暂无封面",
-	[Key.musicAudioPlayer]: "音频播放器",
-	[Key.musicFloatingLyrics]: "悬浮歌词",
-	[Key.musicCloseFloatingLyrics]: "关闭悬浮歌词",
 
 	// 公告栏
 	[Key.announcement]: "公告",
@@ -80,8 +60,7 @@ export const zh_CN: Translation = {
 	[Key.commentSection]: "评论区",
 	[Key.commentSubtitle]: "分享你的想法，与大家交流讨论",
 	[Key.commentNotConfigured]: "评论系统暂未配置",
-	[Key.guestbookCommentHint]:
-		"您还未在配置文件中启用评论系统，启用后访客才可在此留言",
+
 	[Key.friends]: "友链",
 	[Key.friendsDescription]: "这里是我的朋友们，欢迎互相访问交流",
 	[Key.searchFriends]: "搜索友链...",
@@ -102,8 +81,7 @@ export const zh_CN: Translation = {
 	[Key.projectStatusDeveloping]: "开发中",
 	[Key.projectStatusPublished]: "已发布",
 	[Key.projectStatusArchived]: "已归档",
-	[Key.guestbook]: "留言",
-	[Key.guestbookDescription]: "欢迎在这里留下你的足迹，分享你的想法和建议",
+
 	[Key.untitled]: "无标题",
 	[Key.uncategorized]: "未分类",
 	[Key.noTags]: "无标签",
@@ -193,75 +171,6 @@ export const zh_CN: Translation = {
 	[Key.bangumiLastUpdated]: "数据更新日期",
 	[Key.bangumiUpdatedAt]: "构建时间",
 	[Key.bangumiDataStatic]: "静态数据",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "我的 VNDB 视觉小说列表",
-	[Key.vndbFilterAll]: "全部",
-	[Key.vndbFilterVoted]: "已评分",
-	[Key.vndbFilterUnvoted]: "未评分",
-	[Key.vndbFilterNotes]: "有笔记",
-	[Key.vndbStatusWishlist]: "想玩",
-	[Key.vndbStatusPlaying]: "在玩",
-	[Key.vndbStatusFinished]: "已玩",
-	[Key.vndbStatusStalled]: "搁置",
-	[Key.vndbStatusDropped]: "抛弃",
-	[Key.vndbStatusUnknown]: "未知",
-	[Key.vndbNoData]: "暂无数据",
-	[Key.vndbNoDataDescription]: "该分类下还没有任何条目",
-	[Key.vndbEmpty]: "暂无数据",
-	[Key.vndbEmptyReason]:
-		"可能的原因：用户 ID 不存在、列表为私密、网络连接问题或 API 限制",
-	[Key.vndbFetchError]: "VNDB 数据拉取失败",
-	[Key.vndbFetchErrorDesc]:
-		"构建时从 VNDB API 获取数据失败，该页面内容暂不可用。",
-	[Key.vndbNotConfigured]: "未配置 VNDB 用户ID",
-	[Key.vndbNotConfiguredDesc]:
-		"请在 src/config/siteConfig.ts 中配置你的 VNDB 用户ID",
-	[Key.vndbLastUpdated]: "数据更新日期",
-	[Key.vndbVotes]: "票",
-	[Key.vndbLengthVeryShort]: "极短",
-	[Key.vndbLengthShort]: "短",
-	[Key.vndbLengthMedium]: "中等",
-	[Key.vndbLengthLong]: "长",
-	[Key.vndbLengthVeryLong]: "极长",
-
-	// 追番 - Bilibili
-	[Key.bilibili]: "哔哩哔哩",
-	[Key.bilibiliSubtitle]: "我的哔哩哔哩追番与追剧列表",
-	[Key.bilibiliNotConfigured]: "未配置哔哩哔哩数据源",
-	[Key.bilibiliNotConfiguredDesc]:
-		"请在 src/config/siteConfig.ts 中配置 bilibili.uid",
-
-	// 追番 - 公共组件
-	[Key.animeTotal]: "总追番",
-	[Key.animeAverageRating]: "平均评分",
-	[Key.animeSearch]: "搜索番剧...",
-	[Key.animeAllTypes]: "全部",
-	[Key.animeTV]: "TV 动画",
-	[Key.animeMovie]: "电影",
-	[Key.animeRatingDesc]: "评分最高",
-	[Key.animeRatingAsc]: "评分最低",
-	[Key.animeDateDesc]: "最新发布",
-	[Key.animeDateAsc]: "最早发布",
-	[Key.animeNoResults]: "没有找到匹配的番剧",
-	[Key.animeLastUpdated]: "数据更新日期",
-	[Key.animeEpStatus]: "进度",
-	[Key.animeViewDetails]: "查看详情",
-	[Key.animeBilibiliAvg]: "Bilibili 均分",
-	[Key.animeNoOverview]: "暂无简介",
-	[Key.animeClose]: "关闭",
-	[Key.animeSynopsis]: "剧情简介",
-	[Key.animeWatchNow]: "立即观看",
-	[Key.animeAllWithCount]: "全部 ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "电影 ({count})",
-	[Key.animeTypeAnime]: "番剧",
-	[Key.animeTypeMovie]: "电影",
-	[Key.animeTypeDocumentary]: "纪录片",
-	[Key.animeTypeChinese]: "国创",
-	[Key.animeTypeDrama]: "电视剧",
-	[Key.animeTypeConcert]: "演唱会",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -372,7 +281,6 @@ export const zh_CN: Translation = {
 	[Key.noSeries]: "暂无系列",
 
 	// 加密
-	[Key.postEncrypted]: "本文已加密",
 
 	// 壁纸模式
 	[Key.wallpaperMode]: "壁纸模式",
@@ -390,8 +298,7 @@ export const zh_CN: Translation = {
 	[Key.wallpaperCarousel]: "壁纸轮播",
 	[Key.wavesAnimation]: "水波纹动画",
 	[Key.gradientTransition]: "渐变过渡",
-	[Key.sakuraEffect]: "樱花特效",
-	[Key.effectsSettings]: "特效设置",
+
 	[Key.overlaySettings]: "透明设置",
 	[Key.overlayOpacity]: "壁纸透明度",
 	[Key.overlayBlur]: "背景模糊度",
@@ -400,7 +307,6 @@ export const zh_CN: Translation = {
 	// 设置面板标签
 	[Key.settingsTabAppearance]: "外观",
 	[Key.settingsTabWallpaper]: "壁纸",
-	[Key.settingsTabEffects]: "特效",
 
 	// 卡片样式
 	[Key.cardSettings]: "卡片样式",
@@ -514,7 +420,6 @@ export const zh_CN: Translation = {
 	[Key.passwordPlaceholder]: "请输入密码",
 	[Key.passwordSubmit]: "解锁",
 	[Key.passwordError]: "密码错误，请重试。",
-	[Key.passwordProtectedRss]: "本文已加密保护，请访问网站查看。",
 
 	// 背景视频播放器
 	[Key.videoPlay]: "播放背景视频",

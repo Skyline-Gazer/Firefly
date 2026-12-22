@@ -9,7 +9,6 @@ import { computeTocItems } from "@/utils/toc-shared";
 
 interface Props {
 	headings: MarkdownHeading[];
-	encrypted?: boolean;
 	class?: string;
 	style?: string;
 	widgetConfig?: WidgetComponentConfig;
@@ -17,7 +16,6 @@ interface Props {
 
 const {
 	headings = [],
-	encrypted = false,
 	class: className,
 	style,
 	widgetConfig,
@@ -25,8 +23,7 @@ const {
 
 const showTitle = widgetConfig?.showTitle !== false;
 
-// 加密文章不在服务端渲染目录（避免标题泄露），交由客户端解密后生成
-const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
+const items = computeTocItems(headings, { maxLevel: 3 });
 ---
 
 <WidgetLayout
@@ -41,7 +38,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
       class="toc-content"
       id="sidebar-toc-content"
     >
-      {!encrypted && items.length > 0 && (
+      {items.length > 0 && (
         <>
           {items.map((item) => (
             <a
@@ -68,12 +65,11 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
           <div id="sidebar-active-indicator" class="toc-active-indicator" style="opacity: 0;"></div>
         </>
       )}
-      {!encrypted && items.length === 0 && (
+      {items.length === 0 && (
         <div class="text-center py-8 text-gray-500 dark:text-gray-400">
           <p>{i18n(I18nKey.tocEmpty)}</p>
         </div>
       )}
-      {/* 加密文章：留空，客户端解密后由 TOCManager 填充 */}
     </div>
   </div>
 </WidgetLayout>
@@ -97,7 +93,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
 
   // 侧栏目录在 #right-sidebar-static 内，不是 swup 容器：站内导航后其 DOM 不被替换。
   // attach() 内部会校验现有锚点是否属于当前正文——新鲜则直接附着（首屏 SSR），
-  // 过时或缺失（导航后/加密解密后）则自动回退 DOM 遍历重建，无需在此区分场景。
+  // 过时或缺失（导航后）则自动回退 DOM 遍历重建，无需在此区分场景。
   function initSidebarTOC() {
     const tocContent = document.getElementById("sidebar-toc-content");
     if (!tocContent) return;
@@ -157,9 +153,5 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
       window.tocInternalNavigation = false;
     });
 
-    // 密码解密后重新初始化 TOC（需 DOM 遍历重建）
-    document.addEventListener("password:decrypted", () => {
-      setTimeout(initSidebarTOC, 200);
-    });
   }
 </script>

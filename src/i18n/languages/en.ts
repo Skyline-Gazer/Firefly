@@ -31,7 +31,7 @@ export const en: Translation = {
 	[Key.postList]: "Post List",
 	[Key.tableOfContents]: "Table of Contents",
 	[Key.tocEmpty]: "No table of contents on this page",
-	[Key.music]: "Music",
+
 	[Key.dynamic]: "Moments",
 	[Key.latestDynamics]: "Latest Moments",
 	[Key.moreDynamics]: "More moments",
@@ -51,26 +51,6 @@ export const en: Translation = {
 	[Key.dynamicNextImage]: "Next image",
 	[Key.dynamicViewImage]: "View image {index}",
 	[Key.dynamicSelectImage]: "Select image {index}",
-	[Key.musicNoPlaying]: "No playing",
-	[Key.musicLyrics]: "Lyrics",
-	[Key.musicVolume]: "Volume",
-	[Key.musicPlayMode]: "Switch Play Mode",
-	[Key.musicPrev]: "Previous",
-	[Key.musicNext]: "Next",
-	[Key.musicPlaylist]: "Playlist",
-	[Key.musicNoLyrics]: "No lyrics available",
-	[Key.musicLoadingLyrics]: "Loading lyrics...",
-	[Key.musicFailedLyrics]: "Failed to load lyrics",
-	[Key.musicNoSongs]: "No songs",
-	[Key.musicError]: "Player Error",
-	[Key.musicPlay]: "Play",
-	[Key.musicPause]: "Pause",
-	[Key.musicProgress]: "Playback Progress",
-	[Key.musicCover]: "Cover",
-	[Key.musicNoCover]: "No cover available",
-	[Key.musicAudioPlayer]: "Audio Player",
-	[Key.musicFloatingLyrics]: "Floating Lyrics",
-	[Key.musicCloseFloatingLyrics]: "Close floating lyrics",
 
 	// Announcement
 	[Key.announcement]: "Announcement",
@@ -80,8 +60,7 @@ export const en: Translation = {
 	[Key.commentSection]: "Comments",
 	[Key.commentSubtitle]: "Share your thoughts and discuss with everyone",
 	[Key.commentNotConfigured]: "Comment system not configured",
-	[Key.guestbookCommentHint]:
-		"You have not enabled the comment system in the configuration file yet. After enabling it, visitors will be able to leave messages here",
+
 	[Key.friends]: "Friends",
 	[Key.friendsDescription]:
 		"Here are my friends, welcome to visit and communicate with each other",
@@ -104,9 +83,7 @@ export const en: Translation = {
 	[Key.projectStatusDeveloping]: "In Development",
 	[Key.projectStatusPublished]: "Published",
 	[Key.projectStatusArchived]: "Archived",
-	[Key.guestbook]: "Guestbook",
-	[Key.guestbookDescription]:
-		"Welcome to leave your mark here, share your thoughts and suggestions",
+
 	[Key.untitled]: "Untitled",
 	[Key.uncategorized]: "Uncategorized",
 	[Key.noTags]: "No Tags",
@@ -198,75 +175,6 @@ export const en: Translation = {
 	[Key.bangumiLastUpdated]: "Data updated on",
 	[Key.bangumiUpdatedAt]: "Build time",
 	[Key.bangumiDataStatic]: "Static data",
-
-	// VNDB
-	[Key.vndb]: "VNDB",
-	[Key.vndbSubtitle]: "My visual novel list from VNDB",
-	[Key.vndbFilterAll]: "All",
-	[Key.vndbFilterVoted]: "Voted",
-	[Key.vndbFilterUnvoted]: "Unvoted",
-	[Key.vndbFilterNotes]: "With notes",
-	[Key.vndbStatusWishlist]: "Wishlist",
-	[Key.vndbStatusPlaying]: "Playing",
-	[Key.vndbStatusFinished]: "Finished",
-	[Key.vndbStatusStalled]: "Stalled",
-	[Key.vndbStatusDropped]: "Dropped",
-	[Key.vndbStatusUnknown]: "Unknown",
-	[Key.vndbNoData]: "No Data",
-	[Key.vndbNoDataDescription]: "No items in this category",
-	[Key.vndbEmpty]: "No Data",
-	[Key.vndbEmptyReason]:
-		"Possible reasons: user ID does not exist, list is private, network issue, or API limit",
-	[Key.vndbFetchError]: "VNDB Data Fetch Failed",
-	[Key.vndbFetchErrorDesc]:
-		"Failed to fetch data from VNDB API during build. This page is temporarily unavailable.",
-	[Key.vndbNotConfigured]: "VNDB User ID Not Configured",
-	[Key.vndbNotConfiguredDesc]:
-		"Please configure your VNDB user ID in src/config/siteConfig.ts",
-	[Key.vndbLastUpdated]: "Data updated on",
-	[Key.vndbVotes]: "votes",
-	[Key.vndbLengthVeryShort]: "Very short",
-	[Key.vndbLengthShort]: "Short",
-	[Key.vndbLengthMedium]: "Medium",
-	[Key.vndbLengthLong]: "Long",
-	[Key.vndbLengthVeryLong]: "Very long",
-
-	// Anime Tracking - Bilibili
-	[Key.bilibili]: "Bilibili",
-	[Key.bilibiliSubtitle]: "My Bilibili follow list (anime + drama)",
-	[Key.bilibiliNotConfigured]: "Bilibili not configured",
-	[Key.bilibiliNotConfiguredDesc]:
-		"Configure bilibili.uid in src/config/siteConfig.ts",
-
-	// Anime Tracking - Shared components
-	[Key.animeTotal]: "Total",
-	[Key.animeAverageRating]: "Avg Rating",
-	[Key.animeSearch]: "Search anime...",
-	[Key.animeAllTypes]: "All",
-	[Key.animeTV]: "TV Anime",
-	[Key.animeMovie]: "Movie",
-	[Key.animeRatingDesc]: "Highest Rating",
-	[Key.animeRatingAsc]: "Lowest Rating",
-	[Key.animeDateDesc]: "Newest",
-	[Key.animeDateAsc]: "Oldest",
-	[Key.animeNoResults]: "No matching anime found",
-	[Key.animeLastUpdated]: "Data updated on",
-	[Key.animeEpStatus]: "Progress",
-	[Key.animeViewDetails]: "View Details",
-	[Key.animeBilibiliAvg]: "Bilibili Avg",
-	[Key.animeNoOverview]: "No synopsis available",
-	[Key.animeClose]: "Close",
-	[Key.animeSynopsis]: "Synopsis",
-	[Key.animeWatchNow]: "Watch Now",
-	[Key.animeAllWithCount]: "All ({count})",
-	[Key.animeTVWithCount]: "TV ({count})",
-	[Key.animeMovieWithCount]: "Movie ({count})",
-	[Key.animeTypeAnime]: "Anime",
-	[Key.animeTypeMovie]: "Movie",
-	[Key.animeTypeDocumentary]: "Documentary",
-	[Key.animeTypeChinese]: "Chinese Animation",
-	[Key.animeTypeDrama]: "Drama",
-	[Key.animeTypeConcert]: "Concert",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -382,7 +290,6 @@ export const en: Translation = {
 	[Key.noSeries]: "No series yet",
 
 	// Encrypted
-	[Key.postEncrypted]: "This post is encrypted",
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Wallpaper Mode",
@@ -400,8 +307,7 @@ export const en: Translation = {
 	[Key.wallpaperCarousel]: "Wallpaper Carousel",
 	[Key.wavesAnimation]: "Waves Animation",
 	[Key.gradientTransition]: "Gradient Transition",
-	[Key.sakuraEffect]: "Sakura Effect",
-	[Key.effectsSettings]: "Effects Settings",
+
 	[Key.overlaySettings]: "Transparency Settings",
 	[Key.overlayOpacity]: "Wallpaper Opacity",
 	[Key.overlayBlur]: "Background Blur",
@@ -410,7 +316,6 @@ export const en: Translation = {
 	// Settings Panel Tabs
 	[Key.settingsTabAppearance]: "Appearance",
 	[Key.settingsTabWallpaper]: "Wallpaper",
-	[Key.settingsTabEffects]: "Effects",
 
 	// Card Style
 	[Key.cardSettings]: "Card Style",
@@ -526,8 +431,6 @@ export const en: Translation = {
 	[Key.passwordPlaceholder]: "Enter password",
 	[Key.passwordSubmit]: "Unlock",
 	[Key.passwordError]: "Incorrect password, please try again.",
-	[Key.passwordProtectedRss]:
-		"This article is encrypted. Please visit the website to view it.",
 
 	// Background video player
 	[Key.videoPlay]: "Play background video",

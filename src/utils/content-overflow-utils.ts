@@ -61,13 +61,10 @@ export function scheduleContentOverflowEnhancements(): void {
 	}, 100);
 }
 
-/** 注册页面加载 / 密码解密后的重新扫描监听（从 Layout.astro 迁出） */
+/** 注册页面加载后的重新扫描监听（从 Layout.astro 迁出） */
 export function registerContentOverflowListeners(): void {
 	document.addEventListener(
 		"astro:page-load",
 		scheduleContentOverflowEnhancements,
 	);
-	document.addEventListener("password:decrypted", () => {
-		setTimeout(scheduleContentOverflowEnhancements, 200);
-	});
 }

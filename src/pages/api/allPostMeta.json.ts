@@ -12,7 +12,6 @@ export async function GET(): Promise<Response> {
 			published: post.data.published.getTime(),
 			publishedDate: formatDateToYYYYMMDD(post.data.published),
 			category: post.data.category || "",
-			password: !!post.data.password,
 		}))
 		// 日历按纯日期排序，忽略置顶
 		.sort((a, b) => b.published - a.published);

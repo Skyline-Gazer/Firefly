@@ -89,12 +89,9 @@ export type SiteConfig = {
 		booknav: boolean; // 书签导航页面开关
 		friends: boolean; // 友链页面开关
 		sponsor: boolean; // 打赏页面开关
-		guestbook: boolean; // 留言板页面开关
 		bangumi: boolean;
-		vndb: boolean;
 		mal: boolean; // MyAnimeList 页面开关
 		gallery: boolean; // 相册页面开关
-		bilibili: boolean; // 哔哩哔哩追番页面开关
 		dynamic: boolean; // 动态页面开关
 		projects: boolean; // 项目展示页开关
 	};
@@ -192,17 +189,6 @@ export type SiteConfig = {
 		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
 	};
 
-	// VNDB 配置
-	vndb?: {
-		userId?: string; // VNDB 用户 ID，例如 "u2"
-		mode?: "static" | "dynamic"; // 数据模式：static=构建时获取，dynamic=客户端实时获取
-		downloadCovers?: boolean; // 构建时下载并压缩 VNDB 封面到本地
-		apiUrl?: string; // VNDB API 地址
-		vnBaseUrl?: string; // VNDB 条目详情页地址，末尾需要带 /
-		apiToken?: string; // 私密列表访问令牌，仅 static 模式下使用
-		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
-	};
-
 	// MyAnimeList 配置
 	mal?: {
 		username?: string; // MyAnimeList 用户名，列表需为公开状态
@@ -211,11 +197,6 @@ export type SiteConfig = {
 		animeBaseUrl?: string; // 动画条目详情页地址，末尾需要带 /
 		mangaBaseUrl?: string; // 漫画条目详情页地址，末尾需要带 /
 		nsfw?: NsfwMode; // NSFW 处理："off" 不过滤 | "blur" 仅模糊封面 | "hide" 隐藏条目
-	};
-
-	// Bilibili 配置
-	bilibili?: {
-		uid?: string; // Bilibili 用户 UID
 	};
 
 	// 分页配置

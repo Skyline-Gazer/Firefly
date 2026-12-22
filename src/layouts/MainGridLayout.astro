@@ -37,7 +37,6 @@ interface Props {
 	ogImageAlt?: string;
 	postCategory?: string;
 	headings?: MarkdownHeading[];
-	encrypted?: boolean;
 	bannerPostMeta?: {
 		title: string;
 		description?: string;
@@ -63,7 +62,6 @@ const {
 	ogImageAlt,
 	postCategory,
 	headings = [],
-	encrypted = false,
 	bannerPostMeta,
 	heading,
 } = Astro.props;
@@ -121,7 +119,6 @@ const {
                 hasRightComponents={hasRightComponents}
                 sidebarClass={sidebarClass}
                 headings={headings}
-                encrypted={encrypted}
             />
                     
             {/* 主内容区包装器 - 包含静态栏位和swup容器，作为单个grid item */}
@@ -144,7 +141,7 @@ const {
                 {/* 移动端底部组件：<768px 时 #main-grid 是 display:block，必须排在页脚之前 */}
                 {sidebarLayoutConfig.mobileBottomComponents && sidebarLayoutConfig.mobileBottomComponents.length > 0 && (
                     <div id="mobile-bottom-sidebar" class="block md:hidden mt-4">
-                        <SideBar side="bottom" headings={headings} encrypted={encrypted}></SideBar>
+                        <SideBar side="bottom" headings={headings}></SideBar>
                     </div>
                 )}
             </div>
@@ -158,7 +155,6 @@ const {
                 hasRightComponents={hasRightComponents}
                 sidebarClass={sidebarClass}
                 headings={headings}
-                encrypted={encrypted}
             />
 
         </div>
@@ -172,7 +168,7 @@ const {
     </div>
 </div>
 
-<FloatingControls headings={headings} encrypted={encrypted} />
+<FloatingControls headings={headings} />
 
 <!-- 移动端导航抽屉：渲染为 <body> 直系子元素，脱离导航栏的 transform 包含块才能铺满视口 -->
 <NavMenuPanel links={resolveNavMenuLinks()} />

@@ -1,7 +1,6 @@
 import type { UserSubjectCollection } from "@/types/bangumi";
 import type { MalListItem } from "@/types/mal";
 import type { NsfwMode } from "@/types/nsfw";
-import type { VndbUlistEntry } from "@/types/vndb";
 
 // 三个库共用的 NSFW 违禁词，按需增删。
 // 各库标签 / genre 命名不同，但常见 NSFW 用语大多重叠，集中一处便于维护。
@@ -21,16 +20,6 @@ const NSFW_KEYWORDS = [
 	"成人向け",
 	"エロ",
 ];
-
-export function isVndbNsfw(item: VndbUlistEntry): boolean {
-	const img = item.vn?.image;
-	// VNDB 以自带图片评分为权威信号，共用词表作为标签补充
-	return (
-		(img?.sexual ?? 0) > 1 ||
-		(img?.violence ?? 0) > 1 ||
-		(item.vn?.tags ?? []).some((t) => NSFW_KEYWORDS.includes(t.name))
-	);
-}
 
 export function isMalNsfw(item: MalListItem): boolean {
 	return (item.node?.genres ?? []).some((g) => NSFW_KEYWORDS.includes(g.name));

@@ -75,8 +75,8 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `Pagination.astro` - 静态路由分页（Astro 原生）
 
 **列表与筛选组件**
-- `FilterControls.svelte` - 筛选控制组件（胶囊筛选按钮，bangumi/vndb/mal 共用）
-- `TabNav.svelte` - 标签导航组件（支持 URL hash 深链，bangumi/vndb/mal/bilibili 共用）
+- `FilterControls.svelte` - 筛选控制组件（胶囊筛选按钮，bangumi/mal 共用）
+- `TabNav.svelte` - 标签导航组件（支持 URL hash 深链，bangumi/mal 共用）
 - `GridSkeleton.svelte` - 媒体网格加载骨架
 
 ### 🧩 widget/ - 小部件
@@ -87,7 +87,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `Announcement.astro` - 公告组件
 - `Calendar.astro` - 日历组件
 - `Categories.astro` - 分类组件
-- `Music.astro` - 音乐播放器小部件
 - `Profile.astro` - 个人信息/社交链接小部件
 - `SidebarTOC.astro` - 侧边栏目录组件
 - `SiteInfo.astro` - 站点信息组件
@@ -103,15 +102,10 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `FancyboxManager.astro` - Fancybox 图片查看器管理
 - `FontSetup.astro` - 字体加载和管理（基于 Astro Font API）
 - `KatexManager.astro` - Katex 数学公式渲染管理
-- `MusicManager.astro` - 全局音乐播放管理器（单例，管理唯一 audio 元素和播放状态，通过 CustomEvent 同步所有 MusicPlayer 视图实例）
 
 **功能组件**
 - `EncryptedContent.astro` - 加密内容组件
-- `EncryptedPost.astro` - 加密文章组件
-- `FloatingLyrics.astro` - 底部居中悬浮歌词
 - `Live2DWidget.astro` - Live2D 看板娘组件
-- `MusicPlayer.astro` - 音乐播放器 UI 视图控制器（纯 UI，委托 MusicManager 进行播放控制）
-- `SakuraEffect.astro` - 樱花飘落特效
 - `SpineModel.astro` - Spine 看板娘组件
 
 ### 📃 pages/ - 页面特定组件

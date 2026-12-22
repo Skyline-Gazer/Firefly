@@ -250,19 +250,10 @@ export default defineConfig({
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {
 					return false;
 				}
-				if (pathname === "/guestbook/" && !siteConfig.pages.guestbook) {
-					return false;
-				}
 				if (pathname === "/booknav/" && !siteConfig.pages.booknav) {
 					return false;
 				}
-				if (pathname === "/bilibili/" && !siteConfig.pages.bilibili) {
-					return false;
-				}
 				if (pathname === "/bangumi/" && !siteConfig.pages.bangumi) {
-					return false;
-				}
-				if (pathname === "/vndb/" && !siteConfig.pages.vndb) {
 					return false;
 				}
 				if (pathname === "/myanimelist/" && !siteConfig.pages.mal) {

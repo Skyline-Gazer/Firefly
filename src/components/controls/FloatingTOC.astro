@@ -9,13 +9,11 @@ import { computeTocItems } from "@/utils/toc-shared";
 
 interface Props {
 	headings: MarkdownHeading[];
-	encrypted?: boolean;
 }
 
-const { headings = [], encrypted = false } = Astro.props;
+const { headings = [] } = Astro.props;
 
-// 加密文章不在服务端渲染目录（避免标题泄露），交由客户端解密后生成
-const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
+const items = computeTocItems(headings, { maxLevel: 3 });
 
 // 悬浮目录的显隐判断已改为直接量 DOM，见下方 script
 const hideSidebarOnPostPage =
@@ -45,7 +43,7 @@ const hideSidebarOnPostPage =
         id="floating-toc-content"
         style="width: 100%; max-width: 100%;"
         >
-        {!encrypted && items.length > 0 && (
+        {items.length > 0 && (
           <>
             {items.map((item) => (
               <a
@@ -72,12 +70,11 @@ const hideSidebarOnPostPage =
             <div id="floating-active-indicator" class="toc-active-indicator" style="opacity: 0;"></div>
           </>
         )}
-        {!encrypted && items.length === 0 && (
+        {items.length === 0 && (
           <div class="text-center py-8 text-gray-500 dark:text-gray-400">
             <p>{i18n(I18nKey.tocEmpty)}</p>
           </div>
         )}
-        {/* 加密文章：留空，客户端解密后由 TOCManager 填充 */}
         </div>
     </div>
   </div>
@@ -304,7 +301,7 @@ const hideSidebarOnPostPage =
       });
 
       // attach() 自校正：SSR 锚点与当前正文一致则直接附着；
-      // 缺失或过时（加密未解密/异常情况）则自动回退 DOM 遍历重建。
+      // 缺失或过时（异常情况）则自动回退 DOM 遍历重建。
       window.FloatingTOC.manager.attach();
 
       // 设置点击事件 - 标记为 TOC 内部导航
@@ -351,11 +348,6 @@ const hideSidebarOnPostPage =
     // 监听布局模式切换（通过自定义事件）
     window.addEventListener('layoutChange', () => {
       updateFloatingTOCVisibility();
-    });
-
-    // 密码解密后重新初始化 TOC
-    document.addEventListener("password:decrypted", () => {
-      setTimeout(initFloatingTOC, 200);
     });
 
     // 监听窗口大小变化

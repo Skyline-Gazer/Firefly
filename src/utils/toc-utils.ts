@@ -370,7 +370,7 @@ export class TOCManager {
 
 	/**
 	 * 重建目录（DOM 遍历生成列表）+ 绑定交互。
-	 * 用于 fallback：加密文章解密后、空 SSR、或站内导航后侧栏 DOM 变旧时。
+	 * 用于 fallback：空 SSR、或站内导航后侧栏 DOM 变旧时。
 	 */
 	public render(): void {
 		this.updateTOCContent();
@@ -405,7 +405,7 @@ export class TOCManager {
 
 		const anchors = Array.from(tocContent.querySelectorAll<HTMLElement>("a"));
 
-		// 没有锚点（加密未解密/空）或锚点是上一篇的 → 重建
+		// 没有锚点（空）或锚点是上一篇的 → 重建
 		if (anchors.length === 0 || !this.anchorsMatchCurrentContent(anchors)) {
 			this.render();
 			return;

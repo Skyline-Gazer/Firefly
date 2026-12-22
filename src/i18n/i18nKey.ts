@@ -27,7 +27,6 @@ enum I18nKey {
 	postList = "postList",
 	tableOfContents = "tableOfContents",
 	tocEmpty = "tocEmpty",
-	music = "music",
 
 	// 动态
 	dynamic = "dynamic",
@@ -58,7 +57,6 @@ enum I18nKey {
 	commentSection = "commentSection",
 	commentSubtitle = "commentSubtitle",
 	commentNotConfigured = "commentNotConfigured",
-	guestbookCommentHint = "guestbookCommentHint",
 
 	untitled = "untitled",
 	uncategorized = "uncategorized",
@@ -72,28 +70,6 @@ enum I18nKey {
 	postsCount = "postsCount",
 	tagsCount = "tagsCount",
 	noData = "noData",
-
-	// Music Widget
-	musicNoPlaying = "musicNoPlaying",
-	musicLyrics = "musicLyrics",
-	musicVolume = "musicVolume",
-	musicPlayMode = "musicPlayMode",
-	musicPrev = "musicPrev",
-	musicNext = "musicNext",
-	musicPlaylist = "musicPlaylist",
-	musicNoLyrics = "musicNoLyrics",
-	musicLoadingLyrics = "musicLoadingLyrics",
-	musicFailedLyrics = "musicFailedLyrics",
-	musicNoSongs = "musicNoSongs",
-	musicError = "musicError",
-	musicPlay = "musicPlay",
-	musicPause = "musicPause",
-	musicProgress = "musicProgress",
-	musicCover = "musicCover",
-	musicNoCover = "musicNoCover",
-	musicAudioPlayer = "musicAudioPlayer",
-	musicFloatingLyrics = "musicFloatingLyrics",
-	musicCloseFloatingLyrics = "musicCloseFloatingLyrics",
 
 	themeColor = "themeColor",
 
@@ -114,8 +90,6 @@ enum I18nKey {
 	friendsDescription = "friendsDescription",
 	searchFriends = "searchFriends",
 	friendsEmpty = "friendsEmpty",
-	guestbook = "guestbook",
-	guestbookDescription = "guestbookDescription",
 	bangumi = "bangumi",
 
 	// 书签导航
@@ -197,71 +171,6 @@ enum I18nKey {
 	bangumiLastUpdated = "bangumiLastUpdated",
 	bangumiUpdatedAt = "bangumiUpdatedAt",
 	bangumiDataStatic = "bangumiDataStatic",
-
-	// VNDB
-	vndb = "vndb",
-	vndbSubtitle = "vndbSubtitle",
-	vndbFilterAll = "vndbFilterAll",
-	vndbFilterVoted = "vndbFilterVoted",
-	vndbFilterUnvoted = "vndbFilterUnvoted",
-	vndbFilterNotes = "vndbFilterNotes",
-	vndbStatusWishlist = "vndbStatusWishlist",
-	vndbStatusPlaying = "vndbStatusPlaying",
-	vndbStatusFinished = "vndbStatusFinished",
-	vndbStatusStalled = "vndbStatusStalled",
-	vndbStatusDropped = "vndbStatusDropped",
-	vndbStatusUnknown = "vndbStatusUnknown",
-	vndbNoData = "vndbNoData",
-	vndbNoDataDescription = "vndbNoDataDescription",
-	vndbEmpty = "vndbEmpty",
-	vndbEmptyReason = "vndbEmptyReason",
-	vndbFetchError = "vndbFetchError",
-	vndbFetchErrorDesc = "vndbFetchErrorDesc",
-	vndbNotConfigured = "vndbNotConfigured",
-	vndbNotConfiguredDesc = "vndbNotConfiguredDesc",
-	vndbLastUpdated = "vndbLastUpdated",
-	vndbVotes = "vndbVotes",
-	vndbLengthVeryShort = "vndbLengthVeryShort",
-	vndbLengthShort = "vndbLengthShort",
-	vndbLengthMedium = "vndbLengthMedium",
-	vndbLengthLong = "vndbLengthLong",
-	vndbLengthVeryLong = "vndbLengthVeryLong",
-
-	// 追番 - Bilibili
-	bilibili = "bilibili",
-	bilibiliSubtitle = "bilibiliSubtitle",
-	bilibiliNotConfigured = "bilibiliNotConfigured",
-	bilibiliNotConfiguredDesc = "bilibiliNotConfiguredDesc",
-
-	// 追番 - 公共组件
-	animeTotal = "animeTotal",
-	animeAverageRating = "animeAverageRating",
-	animeSearch = "animeSearch",
-	animeAllTypes = "animeAllTypes",
-	animeTV = "animeTV",
-	animeMovie = "animeMovie",
-	animeRatingDesc = "animeRatingDesc",
-	animeRatingAsc = "animeRatingAsc",
-	animeDateDesc = "animeDateDesc",
-	animeDateAsc = "animeDateAsc",
-	animeNoResults = "animeNoResults",
-	animeLastUpdated = "animeLastUpdated",
-	animeEpStatus = "animeEpStatus",
-	animeViewDetails = "animeViewDetails",
-	animeBilibiliAvg = "animeBilibiliAvg",
-	animeNoOverview = "animeNoOverview",
-	animeClose = "animeClose",
-	animeSynopsis = "animeSynopsis",
-	animeWatchNow = "animeWatchNow",
-	animeAllWithCount = "animeAllWithCount",
-	animeTVWithCount = "animeTVWithCount",
-	animeMovieWithCount = "animeMovieWithCount",
-	animeTypeAnime = "animeTypeAnime",
-	animeTypeMovie = "animeTypeMovie",
-	animeTypeDocumentary = "animeTypeDocumentary",
-	animeTypeChinese = "animeTypeChinese",
-	animeTypeDrama = "animeTypeDrama",
-	animeTypeConcert = "animeTypeConcert",
 
 	// MyAnimeList
 	mal = "mal",
@@ -367,9 +276,6 @@ enum I18nKey {
 	seriesThisArticle = "seriesThisArticle",
 	noSeries = "noSeries",
 
-	// 加密
-	postEncrypted = "postEncrypted",
-
 	// 壁纸模式
 	wallpaperMode = "wallpaperMode",
 	wallpaperBannerMode = "wallpaperBannerMode",
@@ -386,8 +292,6 @@ enum I18nKey {
 	wallpaperCarousel = "wallpaperCarousel",
 	wavesAnimation = "wavesAnimation",
 	gradientTransition = "gradientTransition",
-	sakuraEffect = "sakuraEffect",
-	effectsSettings = "effectsSettings",
 	overlaySettings = "overlaySettings",
 	overlayOpacity = "overlayOpacity",
 	overlayBlur = "overlayBlur",
@@ -396,7 +300,6 @@ enum I18nKey {
 	// 设置面板标签
 	settingsTabAppearance = "settingsTabAppearance",
 	settingsTabWallpaper = "settingsTabWallpaper",
-	settingsTabEffects = "settingsTabEffects",
 
 	// 卡片样式
 	cardSettings = "cardSettings",
@@ -508,7 +411,6 @@ enum I18nKey {
 	passwordPlaceholder = "passwordPlaceholder",
 	passwordSubmit = "passwordSubmit",
 	passwordError = "passwordError",
-	passwordProtectedRss = "passwordProtectedRss",
 
 	// 背景视频播放器
 	videoPlay = "videoPlay",

@@ -9,18 +9,16 @@ import { computeTocItems } from "@/utils/toc-shared";
 
 interface Props {
 	headings?: MarkdownHeading[];
-	encrypted?: boolean;
 }
 
-const { headings = [], encrypted = false } = Astro.props;
+const { headings = [] } = Astro.props;
 
 // 沉浸阅读配置（挂在 siteConfig.post.immersiveReading）
 const immersiveConfig = siteConfig.post.immersiveReading;
 const tocEnabled = immersiveConfig?.tocEnabled ?? true;
 const tocPosition = immersiveConfig?.tocPosition ?? "left";
 
-// 加密文章不在服务端渲染目录（避免标题泄露），交由客户端解密后生成
-const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
+const items = computeTocItems(headings, { maxLevel: 3 });
 ---
 
 {
@@ -55,7 +53,7 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
             id="immersive-toc-content"
             style="width: 100%; max-width: 100%;"
           >
-            {!encrypted && items.length > 0 && (
+            {items.length > 0 && (
               <>
                 {items.map((item) => (
                   <a
@@ -90,12 +88,11 @@ const items = encrypted ? [] : computeTocItems(headings, { maxLevel: 3 });
                 ></div>
               </>
             )}
-            {!encrypted && items.length === 0 && (
+            {items.length === 0 && (
               <div class="text-center py-8 text-gray-500 dark:text-gray-400">
                 <p>{i18n(I18nKey.tocEmpty)}</p>
               </div>
             )}
-            {/* 加密文章：留空，客户端解密后由 TOCManager 填充 */}
           </div>
         </div>
       </div>

@@ -10,20 +10,19 @@ import ImmersiveTOC from "./ImmersiveTOC.astro";
 
 interface Props {
 	headings?: MarkdownHeading[];
-	encrypted?: boolean;
 }
 
-const { headings, encrypted } = Astro.props;
+const { headings } = Astro.props;
 const immersiveReadingEnabled =
 	siteConfig.post.immersiveReading?.enable !== false;
 ---
 
 <div class="floating-controls-container">
-  <FloatingTOC headings={headings ?? []} encrypted={encrypted} />
+  <FloatingTOC headings={headings ?? []} />
   {immersiveReadingEnabled && (
     <>
       <ImmersiveReading />
-      <ImmersiveTOC headings={headings ?? []} encrypted={encrypted} />
+      <ImmersiveTOC headings={headings ?? []} />
     </>
   )}
   <BackToComment />

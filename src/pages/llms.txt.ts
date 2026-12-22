@@ -28,12 +28,6 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "friends",
 	},
 	{
-		labelKey: I18nKey.guestbook,
-		path: "/guestbook/",
-		descKey: I18nKey.guestbookDescription,
-		pageKey: "guestbook",
-	},
-	{
 		labelKey: I18nKey.dynamic,
 		path: "/dynamic/",
 		descKey: I18nKey.dynamicDescription,
@@ -58,22 +52,10 @@ const KEY_PAGES: KeyPage[] = [
 		pageKey: "booknav",
 	},
 	{
-		labelKey: I18nKey.bilibili,
-		path: "/bilibili/",
-		descKey: I18nKey.bilibiliSubtitle,
-		pageKey: "bilibili",
-	},
-	{
 		labelKey: I18nKey.bangumi,
 		path: "/bangumi/",
 		descKey: I18nKey.bangumiSubtitle,
 		pageKey: "bangumi",
-	},
-	{
-		labelKey: I18nKey.vndb,
-		path: "/vndb/",
-		descKey: I18nKey.vndbSubtitle,
-		pageKey: "vndb",
 	},
 	{
 		labelKey: I18nKey.mal,

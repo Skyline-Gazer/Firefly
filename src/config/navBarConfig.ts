@@ -44,9 +44,6 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 		children: [
 			// 友链
 			LinkPresets.Friends,
-
-			// 留言
-			LinkPresets.Guestbook,
 		],
 	});
 
@@ -68,14 +65,8 @@ const getDynamicNavBarConfig = (): NavBarConfig => {
 			// 书签导航
 			LinkPresets.Booknav,
 
-			// 哔哩哔哩追番
-			LinkPresets.Bilibili,
-
 			// 番组计划
 			LinkPresets.Bangumi,
-
-			// VNDB
-			LinkPresets.VNDB,
 
 			// MyAnimeList
 			LinkPresets.MAL,
@@ -176,12 +167,6 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:link-2-rounded",
 		pageKey: "friends",
 	},
-	Guestbook: {
-		name: "留言",
-		url: "/guestbook/",
-		icon: "material-symbols:chat",
-		pageKey: "guestbook",
-	},
 	Dynamic: {
 		name: "动态",
 		url: "/dynamic/",
@@ -206,23 +191,11 @@ export const LinkPresets: Record<string, NavBarLink> = {
 		icon: "material-symbols:bookmarks",
 		pageKey: "booknav",
 	},
-	Bilibili: {
-		name: "哔哩哔哩",
-		url: "/bilibili/",
-		icon: "fa7-brands:bilibili",
-		pageKey: "bilibili",
-	},
 	Bangumi: {
 		name: "番组计划",
 		url: "/bangumi/",
 		icon: "material-symbols:movie",
 		pageKey: "bangumi",
-	},
-	VNDB: {
-		name: "VNDB",
-		url: "/vndb/",
-		icon: "material-symbols:chrome-reader-mode-rounded",
-		pageKey: "vndb",
 	},
 	MAL: {
 		name: "AnimeList",

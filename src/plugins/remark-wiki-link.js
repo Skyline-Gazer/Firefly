@@ -379,8 +379,6 @@ function createWikiLinkCard(parsed, context) {
 		(typeof meta.data.title === "string" && meta.data.title
 			? meta.data.title
 			: resolvedPath);
-	const encrypted =
-		typeof meta.data.password === "string" && meta.data.password.length > 0;
 	const description =
 		typeof meta.data.description === "string"
 			? meta.data.description.trim()
@@ -419,7 +417,7 @@ function createWikiLinkCard(parsed, context) {
 	const info = [
 		createElement(
 			"div",
-			{ class: `wlc-title${encrypted ? " wlc-encrypted" : ""}` },
+			{ class: "wlc-title" },
 			[createText(title)],
 		),
 	];
