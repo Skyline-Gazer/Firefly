@@ -162,8 +162,15 @@ const detailItems: {
 ---
 
 {footer ? (
-  <dl aria-label={i18n(I18nKey.siteInfo)} class="my-2.5 flex flex-wrap justify-center gap-x-2 gap-y-1">
-    {[{ label: i18n(I18nKey.siteInfoBuildPlatform), value: buildPlatform }, ...detailItems].map((item, index) => (
+  <dl class="my-2.5 flex flex-wrap justify-center gap-x-2 gap-y-1">
+    {[
+      { label: i18n(I18nKey.siteInfoBuildPlatform), value: buildPlatform },
+      { label: "Firefly", value: `v${blogVersion}` },
+      { label: i18n(I18nKey.siteInfoAstroVersion), value: `v${astroVersion}` },
+      { label: i18n(I18nKey.siteInfoNodeVersion), value: nodeVersion },
+      { label: i18n(I18nKey.siteInfoPnpmVersion), value: pnpmVersion },
+      { label: i18n(I18nKey.siteInfoBuildTime), value: buildTime },
+    ].map((item, index) => (
       <div class="inline-flex min-w-0 items-baseline gap-x-1">
         <dt class="shrink-0">{index > 0 && <span aria-hidden="true" class="me-1">/</span>} {item.label}</dt>
         <dd class="min-w-0 [overflow-wrap:anywhere]">{item.value}</dd>

@@ -12,13 +12,12 @@ import {
 } from "@/utils/content-utils";
 
 interface Props {
-	footer?: boolean;
 	class?: string;
 	style?: string;
 	widgetConfig?: WidgetComponentConfig;
 }
 
-const { class: className, style, widgetConfig, footer = false } = Astro.props;
+const { class: className, style, widgetConfig } = Astro.props;
 
 const showTitle = widgetConfig?.showTitle !== false;
 
@@ -112,19 +111,6 @@ const stats = [
 ];
 ---
 
-{footer ? (
-  <dl aria-label={i18n(I18nKey.siteStats)} class="my-2.5 flex flex-wrap justify-center gap-x-2 gap-y-1">
-    {stats.map((stat, index) => (
-      <div class="inline-flex items-baseline gap-x-1">
-        <dt>{index > 0 && <span aria-hidden="true" class="me-1">/</span>} {stat.label}</dt>
-        <dd class="tabular-nums">
-          <span data-stat-id={stat.id}>{stat.formatted ? formatNumber(stat.value) : stat.value}</span>
-          {stat.suffix && <span class="ms-1">{stat.suffix}</span>}
-        </dd>
-      </div>
-    ))}
-  </dl>
-) : (
 <WidgetLayout name={i18n(I18nKey.siteStats)} showTitle={showTitle} id="site-stats" class={className} style={style}>
   <div class="flex flex-col gap-2">
     {stats.map((stat) => (
@@ -154,7 +140,6 @@ const stats = [
     ))}
   </div>
 </WidgetLayout>
-)}
 
 <script is:inline define:vars={{ siteStartDate, lastPostDate, todayText }}>
   function updateDynamicStats() {
