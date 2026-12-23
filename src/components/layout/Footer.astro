@@ -40,26 +40,30 @@ try {
 	>
 	</div>
 
-	<div class="text-50 text-sm text-center px-4 flex flex-col items-center gap-y-1.5">
-		{customFooterHtml && <div set:html={customFooterHtml} />}
-		<div class="flex items-center justify-center flex-wrap gap-x-2 gap-y-1">
-			<span>© <span id="copyright-year">{currentYear}</span> {siteConfig.title}</span>
-			{[["RSS", "rss.xml"], ["Atom", "atom.xml"], ["Sitemap", "sitemap-index.xml"]].map(([label, path]) => (
-				<span class="inline-flex items-center gap-x-2">
-					<span aria-hidden="true">·</span>
-					<a class="transition link text-(--primary) font-medium" target="_blank" href={url(path)}>{label}</a>
-				</span>
-			))}
-			{Number.isFinite(start) && (
-				<span class="inline-flex items-center gap-x-2">
-					<span aria-hidden="true">·</span>
-					<span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
-					<span class="sr-only">{i18n(I18nKey.siteStatsRunningDays)}</span>
-					<span data-uptime-start={start} data-format={dayFormat} title={dayFormat.replace("{days}", String(days))}>{days}d</span>
-				</span>
-			)}
+	<div class="transition flex flex-col items-center justify-center px-6">
+		<div class="transition text-50 text-sm text-center wrap">
+			<div class="mb-2">
+				{customFooterHtml && <div set:html={customFooterHtml} />}
+			</div>
+			<div class="mx-0.5 my-2.5 flex gap-x-2 gap-y-2.5 justify-center flex-wrap">
+				<span>© <span id="copyright-year">{currentYear}</span> {siteConfig.title}</span>
+				{[["RSS", "rss.xml"], ["Atom", "atom.xml"], ["Sitemap", "sitemap-index.xml"]].map(([label, path]) => (
+					<span class="inline-flex items-center gap-x-2">
+						<span aria-hidden="true">·</span>
+						<a class="transition link text-(--primary) font-medium" target="_blank" href={url(path)}>{label}</a>
+					</span>
+				))}
+				{Number.isFinite(start) && (
+					<span class="inline-flex items-center gap-x-2">
+						<span aria-hidden="true">·</span>
+						<span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+						<span class="sr-only">{i18n(I18nKey.siteStatsRunningDays)}</span>
+						<span data-uptime-start={start} data-format={dayFormat} title={dayFormat.replace("{days}", String(days))}>{days}d</span>
+					</span>
+				)}
+			</div>
+			<SiteInfo footer />
 		</div>
-		<SiteInfo footer />
 	</div>
 </footer>
 
