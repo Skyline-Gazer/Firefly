@@ -362,13 +362,6 @@ export const zh_CN: Translation = {
 	[Key.passwordSubmit]: "解锁",
 	[Key.passwordError]: "密码错误，请重试。",
 
-	// 背景视频播放器
-	[Key.videoPlay]: "播放背景视频",
-	[Key.videoPause]: "暂停背景视频",
-	[Key.videoPrev]: "上一个视频",
-	[Key.videoNext]: "下一个视频",
-	[Key.videoLoadError]: "视频加载失败",
-
 	// 沉浸阅读
 	[Key.immersiveReading]: "沉浸阅读",
 	[Key.enterImmersiveReading]: "进入沉浸阅读",

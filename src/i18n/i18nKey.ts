@@ -351,13 +351,6 @@ enum I18nKey {
 	passwordSubmit = "passwordSubmit",
 	passwordError = "passwordError",
 
-	// 背景视频播放器
-	videoPlay = "videoPlay",
-	videoPause = "videoPause",
-	videoPrev = "videoPrev",
-	videoNext = "videoNext",
-	videoLoadError = "videoLoadError",
-
 	// 沉浸阅读 (immersive reading)
 	immersiveReading = "immersiveReading",
 	enterImmersiveReading = "enterImmersiveReading",

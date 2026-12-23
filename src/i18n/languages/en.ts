@@ -372,13 +372,6 @@ export const en: Translation = {
 	[Key.passwordSubmit]: "Unlock",
 	[Key.passwordError]: "Incorrect password, please try again.",
 
-	// Background video player
-	[Key.videoPlay]: "Play background video",
-	[Key.videoPause]: "Pause background video",
-	[Key.videoPrev]: "Previous video",
-	[Key.videoNext]: "Next video",
-	[Key.videoLoadError]: "Video failed to load",
-
 	// Immersive Reading
 	[Key.immersiveReading]: "Immersive Reading",
 	[Key.enterImmersiveReading]: "Enter Immersive Reading",

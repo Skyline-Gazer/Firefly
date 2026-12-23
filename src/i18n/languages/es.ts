@@ -373,13 +373,6 @@ export const es: Translation = {
 	[Key.passwordSubmit]: "Desbloquear",
 	[Key.passwordError]: "Contraseña incorrecta. Inténtalo de nuevo.",
 
-	// Background video player
-	[Key.videoPlay]: "Reproducir vídeo de fondo",
-	[Key.videoPause]: "Pausar vídeo de fondo",
-	[Key.videoPrev]: "Vídeo anterior",
-	[Key.videoNext]: "Vídeo siguiente",
-	[Key.videoLoadError]: "No se ha podido cargar el vídeo",
-
 	// Immersive Reading
 	[Key.immersiveReading]: "Lectura inmersiva",
 	[Key.enterImmersiveReading]: "Activar lectura inmersiva",
