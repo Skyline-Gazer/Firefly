@@ -9,7 +9,8 @@ import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import type { WidgetComponentConfig } from "@/types/config";
 import { detectBuildPlatform } from "@/utils/build-platform";
-import { formatDateI18nWithTime } from "@/utils/date-utils";
+import { url } from "@/utils/url-utils";
+import { formatDateTimeToYYYYMMDDHHmm, formatDateI18nWithTime } from "@/utils/date-utils";
 
 interface Props {
 	footer?: boolean;
@@ -53,7 +54,9 @@ if (pnpmMatch) {
 }
 
 // 构建时间
-const buildTime = formatDateI18nWithTime(new Date());
+const builtAt = new Date();
+const buildTime = formatDateI18nWithTime(builtAt);
+const [date, clock] = formatDateTimeToYYYYMMDDHHmm(builtAt).split(" ");
 
 // 构建平台检测（使用 ci-info 自动识别 CI 环境）
 const unknownBuildPlatform =
@@ -162,44 +165,32 @@ const detailItems: {
 ---
 
 {footer ? (
-  <>
-    <dl class="my-2.5 flex flex-wrap justify-center gap-x-2 gap-y-1">
-      {[
-        { label: i18n(I18nKey.siteInfoBuildPlatform), value: buildPlatform },
-        { label: i18n(I18nKey.siteInfoNodeVersion), value: nodeVersion },
-        { label: i18n(I18nKey.siteInfoPnpmVersion), value: pnpmVersion },
-        { label: i18n(I18nKey.siteInfoBuildTime), value: buildTime },
-      ].map((item, index) => (
-        <div class="inline-flex min-w-0 items-baseline gap-x-1">
-          <dt class="shrink-0">{index > 0 && <span aria-hidden="true" class="me-1">/</span>} {item.label}</dt>
-          <dd class="min-w-0 [overflow-wrap:anywhere]">{item.value}</dd>
-        </div>
-      ))}
-    </dl>
-    <!--
-      注意：请勿随意修改或删除 "Powered by Astro & Firefly" 部分，这是对开源项目的尊重和支持。
-      需要增加底部内容时，直接编辑 src/config/FooterConfig.html 即可，不需要修改 Footer.astro。
-      ------
-      Attention: Please do not modify or delete the "Powered by Astro & Firefly" section at will, 
-      as this is a sign of respect and support for open-source projects.
-      When you need to add the bottom content, 
-      you can directly edit src/config/FooterConfig.html without modifying Footer.astro.
-    -->
-    <div class="mx-0.5 my-2.5 flex gap-x-2 gap-y-2.5 justify-center flex-wrap">
-      <span>Powered by</span>
-      <a
-        class="transition link text-(--primary) font-medium"
-        target="_blank"
-        href="https://astro.build">Astro{astroVersion !== "unknown" && ` v${astroVersion}`}</a
-      >
-      <span aria-hidden="true">&</span>
-      <a
-        class="transition link text-(--primary) font-medium"
-        target="_blank"
-        href="https://github.com/CuteLeaf/Firefly">Firefly{blogVersion !== "unknown" && ` v${blogVersion}`}</a
-      >
-    </div>
-  </>
+	<div class="flex flex-wrap items-center justify-center gap-x-2 gap-y-1 text-xs">
+		<span class="inline-flex items-center gap-x-2">
+			<a class="link text-(--primary) inline-flex items-center gap-1" target="_blank" href="https://astro.build">
+				<Icon name="simple-icons:astro" aria-hidden="true" /> Astro
+				{astroVersion !== "unknown" && <span class="font-mono">{astroVersion}</span>}
+			</a>
+			<span aria-hidden="true">×</span>
+			<a class="link text-(--primary) inline-flex items-center gap-1" target="_blank" href="https://github.com/CuteLeaf/Firefly">
+				<img src={url("favicon/firefly-32.png")} width="14" height="14" alt="" /> Firefly
+				{blogVersion !== "unknown" && <span class="font-mono">{blogVersion}</span>}
+			</a>
+		</span>
+		<span class="inline-flex items-center gap-x-2">
+			<span aria-hidden="true">·</span>
+			<button type="button" class="build-trigger" aria-describedby="footer-build-info">
+				{buildPlatform === "Vercel" && <Icon name="simple-icons:vercel" aria-hidden="true" />}
+				{buildPlatform}
+				<span aria-hidden="true">·</span>
+				<time datetime={builtAt.toISOString()}>{date.replaceAll("-", ".")}</time>
+				<span id="footer-build-info" role="tooltip">
+					{i18n(I18nKey.siteInfoBuildTime)} {clock}<br />
+					<span class="font-mono">Node {nodeVersion} · pnpm {pnpmVersion}</span>
+				</span>
+			</button>
+		</span>
+	</div>
 ) : (
 <WidgetLayout
   name={i18n(I18nKey.siteInfo)}
@@ -331,4 +322,53 @@ const detailItems: {
   if (!customElements.get("site-info-collapse")) {
     customElements.define("site-info-collapse", SiteInfoCollapse);
   }
+</script>
+
+<style>
+	.build-trigger {
+		position: relative;
+		display: inline-flex;
+		align-items: center;
+		gap: .45rem;
+		cursor: help;
+		min-height: 1.5rem;
+	}
+	#footer-build-info {
+		display: none;
+		position: absolute;
+		inset-inline-end: 0;
+		bottom: 100%;
+		z-index: 10;
+		width: max-content;
+		max-width: 80vw;
+		padding: .5rem .75rem;
+		border-radius: .5rem;
+		color: white;
+		background: #222b32;
+		line-height: 1.6;
+	}
+	.build-trigger:is(:hover, :focus):not([data-dismissed]) #footer-build-info {
+		display: block;
+	}
+</style>
+<script>
+	document.addEventListener("click", (event) => {
+		const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>(".build-trigger");
+		if (button) {
+			delete button.dataset.dismissed;
+			button.focus({ preventScroll: true });
+		}
+	});
+	document.addEventListener("keydown", (event) => {
+		if (event.key !== "Escape") return;
+		const button = document.querySelector<HTMLButtonElement>(".build-trigger:is(:focus, :hover)");
+		if (button) button.dataset.dismissed = "";
+	});
+	for (const type of ["focusin", "pointerover"]) {
+		document.addEventListener(type, (event) => {
+			if (event.target instanceof HTMLElement && event.target.matches(".build-trigger")) {
+				delete event.target.dataset.dismissed;
+			}
+		});
+	}
 </script>
