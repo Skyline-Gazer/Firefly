@@ -373,13 +373,6 @@ export const ru: Translation = {
 	[Key.passwordSubmit]: "Разблокировать",
 	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
 
-	// Фоновый видеоплеер
-	[Key.videoPlay]: "Воспроизвести фоновое видео",
-	[Key.videoPause]: "Пауза фонового видео",
-	[Key.videoPrev]: "Предыдущее видео",
-	[Key.videoNext]: "Следующее видео",
-	[Key.videoLoadError]: "Не удалось загрузить видео",
-
 	// Чтение без отвлечений
 	[Key.immersiveReading]: "Чтение без отвлечений",
 	[Key.enterImmersiveReading]: "Войти в режим чтения",

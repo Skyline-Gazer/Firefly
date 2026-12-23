@@ -370,13 +370,6 @@ export const ko: Translation = {
 	[Key.passwordSubmit]: "잠금 해제",
 	[Key.passwordError]: "비밀번호가 올바르지 않습니다. 다시 시도해 주세요.",
 
-	// Background video player
-	[Key.videoPlay]: "배경 영상 재생",
-	[Key.videoPause]: "배경 영상 일시정지",
-	[Key.videoPrev]: "이전 영상",
-	[Key.videoNext]: "다음 영상",
-	[Key.videoLoadError]: "영상을 불러오지 못했습니다",
-
 	// 몰입형 읽기
 	[Key.immersiveReading]: "몰입형 읽기",
 	[Key.enterImmersiveReading]: "몰입형 읽기 시작",

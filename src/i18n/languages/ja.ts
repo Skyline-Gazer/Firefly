@@ -370,13 +370,6 @@ export const ja: Translation = {
 	[Key.passwordSubmit]: "ロック解除",
 	[Key.passwordError]: "パスワードが間違っています。もう一度お試しください。",
 
-	// 背景動画プレイヤー
-	[Key.videoPlay]: "背景動画を再生",
-	[Key.videoPause]: "背景動画を一時停止",
-	[Key.videoPrev]: "前の動画",
-	[Key.videoNext]: "次の動画",
-	[Key.videoLoadError]: "動画の読み込みに失敗しました",
-
 	// 没入型リーディング
 	[Key.immersiveReading]: "没入型リーディング",
 	[Key.enterImmersiveReading]: "没入型リーディングに入る",
