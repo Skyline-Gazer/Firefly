@@ -46,12 +46,6 @@ export const en: Translation = {
 		"Here are my friends, welcome to visit and communicate with each other",
 	[Key.searchFriends]: "Search friends...",
 	[Key.friendsEmpty]: "No friends yet.",
-	[Key.booknav]: "Bookmark Nav",
-	[Key.booknavDescription]:
-		"A curated collection of useful sites, organized by category.",
-	[Key.searchBooknav]: "Search bookmarks...",
-	[Key.booknavEmpty]: "No bookmarks yet.",
-
 	// Project showcase
 	[Key.projects]: "Projects",
 	[Key.projectsDescription]: "Here are the projects I've built",
@@ -354,28 +348,6 @@ export const en: Translation = {
 	[Key.siteInfoDomain]: "Domain",
 	[Key.siteInfoLicense]: "License",
 
-	// Calendar Component
-	[Key.calendarSunday]: "Sun",
-	[Key.calendarMonday]: "Mon",
-	[Key.calendarTuesday]: "Tue",
-	[Key.calendarWednesday]: "Wed",
-	[Key.calendarThursday]: "Thu",
-	[Key.calendarFriday]: "Fri",
-	[Key.calendarSaturday]: "Sat",
-	[Key.calendarJanuary]: "Jan",
-	[Key.calendarFebruary]: "Feb",
-	[Key.calendarMarch]: "Mar",
-	[Key.calendarApril]: "Apr",
-	[Key.calendarMay]: "May",
-	[Key.calendarJune]: "Jun",
-	[Key.calendarJuly]: "Jul",
-	[Key.calendarAugust]: "Aug",
-	[Key.calendarSeptember]: "Sep",
-	[Key.calendarOctober]: "Oct",
-	[Key.calendarNovember]: "Nov",
-	[Key.calendarDecember]: "Dec",
-	[Key.calendar]: "Site Calendar",
-	[Key.calendarHeatmapWeek]: "Week {week} of {month}, {count} posts",
 	[Key.advertisement]: "Advertisement",
 
 	[Key.shareArticle]: "Share",

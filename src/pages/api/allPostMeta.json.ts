@@ -13,7 +13,7 @@ export async function GET(): Promise<Response> {
 			publishedDate: formatDateToYYYYMMDD(post.data.published),
 			category: post.data.category || "",
 		}))
-		// 日历按纯日期排序，忽略置顶
+		// 按发布日期倒序排列，忽略置顶
 		.sort((a, b) => b.published - a.published);
 
 	return new Response(JSON.stringify(allPostsData));

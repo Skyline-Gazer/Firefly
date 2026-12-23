@@ -7,7 +7,6 @@ export type WidgetComponentType =
 	| "sidebarToc"
 	| "advertisement"
 	| "stats"
-	| "calendar"
 	| "siteInfo";
 
 export type WidgetComponentConfig = {
@@ -34,7 +33,6 @@ export type MobileBottomComponentConfig = {
 // 组件通用专属配置
 export type WidgetSpecificConfig = {
 	collapseThreshold?: number; // 折叠阈值
-	calendar?: CalendarConfig; // 日历组件专用配置
 	ad?: AdConfig; // 广告组件专用配置
 	siteInfo?: SiteInfoConfig; // 站点信息组件专用配置
 };
@@ -42,12 +40,6 @@ export type WidgetSpecificConfig = {
 // 站点信息组件专用配置
 export type SiteInfoConfig = {
 	unknownBuildPlatform?: string; // 未识别的构建平台显示文本，默认 "Unknown CI"
-};
-
-// 日历组件专用配置
-export type CalendarConfig = {
-	// 是否显示年度文章热力图
-	showHeatmap: boolean;
 };
 
 // 广告栏配置

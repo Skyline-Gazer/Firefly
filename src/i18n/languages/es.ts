@@ -46,12 +46,6 @@ export const es: Translation = {
 		"Estos son mis amigos: visita sus sitios y conócelos",
 	[Key.searchFriends]: "Buscar amigos...",
 	[Key.friendsEmpty]: "Aún no hay amigos.",
-	[Key.booknav]: "Marcadores",
-	[Key.booknavDescription]:
-		"Una selección de sitios útiles, organizados por categorías.",
-	[Key.searchBooknav]: "Buscar marcadores...",
-	[Key.booknavEmpty]: "Aún no hay marcadores.",
-
 	// Project showcase
 	[Key.projects]: "Proyectos",
 	[Key.projectsDescription]: "Estos son los proyectos que he creado",
@@ -355,28 +349,6 @@ export const es: Translation = {
 	[Key.siteInfoDomain]: "Dominio",
 	[Key.siteInfoLicense]: "Licencia",
 
-	// Calendar Component
-	[Key.calendarSunday]: "Dom",
-	[Key.calendarMonday]: "Lun",
-	[Key.calendarTuesday]: "Mar",
-	[Key.calendarWednesday]: "Mié",
-	[Key.calendarThursday]: "Jue",
-	[Key.calendarFriday]: "Vie",
-	[Key.calendarSaturday]: "Sáb",
-	[Key.calendarJanuary]: "Ene",
-	[Key.calendarFebruary]: "Feb",
-	[Key.calendarMarch]: "Mar",
-	[Key.calendarApril]: "Abr",
-	[Key.calendarMay]: "May",
-	[Key.calendarJune]: "Jun",
-	[Key.calendarJuly]: "Jul",
-	[Key.calendarAugust]: "Ago",
-	[Key.calendarSeptember]: "Sep",
-	[Key.calendarOctober]: "Oct",
-	[Key.calendarNovember]: "Nov",
-	[Key.calendarDecember]: "Dic",
-	[Key.calendar]: "Calendario del sitio",
-	[Key.calendarHeatmapWeek]: "Semana {week} del mes {month}: {count} entradas",
 	[Key.advertisement]: "Publicidad",
 
 	[Key.shareArticle]: "Compartir",
