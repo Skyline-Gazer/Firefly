@@ -1,6 +1,8 @@
 ---
 import fs from "node:fs";
 import path from "node:path";
+import SiteInfo from "@/components/widget/SiteInfo.astro";
+import SiteStats from "@/components/widget/SiteStats.astro";
 import { profileConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
@@ -30,11 +32,13 @@ try {
      pointer-events-auto 用于覆盖首页 banner 下父级的 pointer-events: none，两者勿删 -->
 <footer class="site-footer pointer-events-auto pb-4 md:pb-6">
 	<div
-		class="transition border-t border-black/10 dark:border-white/15 mt-10 mb-5 border-dashed mx-32"
+		class="transition border-t border-black/10 dark:border-white/15 mt-10 mb-5 border-dashed mx-6 md:mx-32"
 	>
 	</div>
 
 	<div class="transition flex flex-col items-center justify-center px-6">
+		<SiteStats footer />
+		<SiteInfo footer />
 		<div class="transition text-50 text-sm text-center wrap">
 			<div class="mb-2">
 				{customFooterHtml && <div set:html={customFooterHtml} />}

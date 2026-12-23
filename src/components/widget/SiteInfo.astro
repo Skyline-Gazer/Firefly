@@ -12,12 +12,13 @@ import { detectBuildPlatform } from "@/utils/build-platform";
 import { formatDateI18nWithTime } from "@/utils/date-utils";
 
 interface Props {
+	footer?: boolean;
 	class?: string;
 	style?: string;
 	widgetConfig?: WidgetComponentConfig;
 }
 
-const { class: className, style, widgetConfig } = Astro.props;
+const { class: className, style, widgetConfig, footer = false } = Astro.props;
 
 const showTitle = widgetConfig?.showTitle !== false;
 
@@ -160,6 +161,24 @@ const detailItems: {
 ];
 ---
 
+{footer ? (
+  <div class="mt-3 w-full max-w-2xl text-center text-sm text-75">
+    {licenseConfig.enable && <span>{licenseName}</span>}
+    <details class="mt-1">
+      <summary class="mx-auto w-fit cursor-pointer text-(--primary) hover:underline">
+        {i18n(I18nKey.siteInfo)}
+      </summary>
+      <dl class="my-3 grid gap-3 rounded-xl bg-black/5 p-4 text-start sm:grid-cols-2 dark:bg-white/5">
+        {[{ label: i18n(I18nKey.siteInfoBuildPlatform), value: buildPlatform }, ...detailItems].map((item) => (
+          <div class="min-w-0">
+            <dt class="text-xs text-50">{item.label}</dt>
+            <dd class="mt-1 font-medium [overflow-wrap:anywhere]">{item.value}</dd>
+          </div>
+        ))}
+      </dl>
+    </details>
+  </div>
+) : (
 <WidgetLayout
   name={i18n(I18nKey.siteInfo)}
   showTitle={showTitle}
@@ -251,6 +270,7 @@ const detailItems: {
     </site-info-collapse>
   </div>
 </WidgetLayout>
+)}
 
 <style>
   site-info-collapse .collapsed {
