@@ -3,6 +3,16 @@ import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
 export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 壁纸模式："banner" 横幅壁纸，"fullscreen" 全屏壁纸，"overlay" 覆盖透明，"none" 纯色背景无壁纸
 	mode: "banner",
+	credit: {
+		enable: true,
+		fullscreen: true,
+		// 键与 src 中的完整路径或 URL 一致。作者必填，作品名和来源链接可省略。
+		items: {
+			// "assets/images/DesktopWallpaper/d1.avif": {
+			// 	author: "作者名", title: "作品名", url: "https://example.org/artwork",
+			// },
+		},
+	},
 	/**
 	 * 背景图片配置
 	 * 图片路径支持三种格式：

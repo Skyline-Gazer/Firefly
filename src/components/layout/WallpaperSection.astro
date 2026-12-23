@@ -1,4 +1,5 @@
 ---
+import WallpaperCredit from "./WallpaperCredit.astro";
 import ImageWrapper from "@/components/common/ImageWrapper.astro";
 import ScrollDownIndicator from "@/components/controls/ScrollDownIndicator.astro";
 import BannerHomeTextOverlay from "@/components/layout/BannerHomeTextOverlay.astro";
@@ -186,6 +187,10 @@ const wallpaperPosition = state.isFullscreenMode
     </div>
     )}
 
+    {backgroundWallpaper.credit?.enable && (
+        <WallpaperCredit images={backgroundImages} credit={backgroundWallpaper.credit} />
+    )}
+
     <!-- 壁纸轮播脚本（基于 CSS transition） -->
     {state.hasMultipleImages && (
     <script is:inline data-swup-ignore-script>
@@ -289,7 +294,15 @@ const wallpaperPosition = state.isFullscreenMode
                 return 0;
             }
 
+            var credits = document.querySelectorAll('#wallpaper-wrapper [data-wallpaper-credit]');
+            function syncCredit(index) {
+                credits.forEach(function (item) {
+                    item.hidden = Number(item.dataset.wallpaperCredit) !== index;
+                });
+            }
+
             function applySlideChange(slides, nextIndex) {
+                syncCredit(nextIndex);
                 // Slide 效果需要 prev-waiting 辅助类
                 if (effect === 'slide') {
                     for (var i = 0; i < slides.length; i++) {
@@ -412,6 +425,7 @@ const wallpaperPosition = state.isFullscreenMode
             // 随机首张：只有被抽中的这一张会真的下载，其余仍留在 <template> 里
             var slides = getVisibleSlides();
             var startIdx = slides.length > 1 ? Math.floor(Math.random() * slides.length) : 0;
+            syncCredit(startIdx);
             var firstSlide = slides[startIdx];
             // .slide-item 自带 1000ms 的 opacity 过渡，首张不该吃它（它是 LCP 元素）。
             // 必须在下面加 active 之前就关掉，否则过渡已经启动了。
@@ -441,6 +455,7 @@ const wallpaperPosition = state.isFullscreenMode
                     }
                     if (!hasActive) s[0].classList.add('active');
                     var idx = getCurrentIndex(s);
+                    syncCredit(idx);
                     materialize(s[idx], false);
                     if (isCarouselEnabled()) materializeAhead(s, idx);
                 };
