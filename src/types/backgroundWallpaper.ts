@@ -2,6 +2,11 @@ export type FullscreenWallpaperLayout = "classic" | "hero";
 
 export type BackgroundWallpaperConfig = {
 	mode: "banner" | "fullscreen" | "overlay" | "none"; // 壁纸模式：banner横幅模式、fullscreen全屏壁纸、overlay全屏透明覆盖模式或none纯色背景
+	credit?: {
+		enable: boolean;
+		fullscreen?: boolean;
+		items: Record<string, { author: string; title?: string; url?: string }>;
+	};
 	src:
 		| string
 		| string[]

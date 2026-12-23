@@ -3,6 +3,26 @@ import type { BackgroundWallpaperConfig } from "@/types/backgroundWallpaper";
 export const backgroundWallpaper: BackgroundWallpaperConfig = {
 	// 壁纸模式："banner" 横幅壁纸，"fullscreen" 全屏壁纸，"overlay" 覆盖透明，"none" 纯色背景无壁纸
 	mode: "banner",
+	credit: {
+		enable: true,
+		fullscreen: true,
+		// 键与 src 中的完整路径或 URL 一致。作者必填，作品名和来源链接可省略。
+		// 预览占位，发布前替换为实际署名或清空。
+		items: {
+			"assets/images/DesktopWallpaper/d1.avif": { author: "Placeholder", title: "Desktop Wallpaper 01", url: "https://example.com/" },
+			"assets/images/MobileWallpaper/m1.avif": { author: "Placeholder", title: "Mobile Wallpaper 01", url: "https://example.com/" },
+			"assets/images/DesktopWallpaper/d2.avif": { author: "Placeholder", title: "Desktop Wallpaper 02", url: "https://example.com/" },
+			"assets/images/MobileWallpaper/m2.avif": { author: "Placeholder", title: "Mobile Wallpaper 02", url: "https://example.com/" },
+			"assets/images/DesktopWallpaper/d3.avif": { author: "Placeholder", title: "Desktop Wallpaper 03", url: "https://example.com/" },
+			"assets/images/DesktopWallpaper/d4.avif": { author: "Placeholder", title: "Desktop Wallpaper 04", url: "https://example.com/" },
+			"assets/images/DesktopWallpaper/d5.avif": { author: "Placeholder", title: "Desktop Wallpaper 05", url: "https://example.com/" },
+			"assets/images/DesktopWallpaper/d6.avif": { author: "Placeholder", title: "Desktop Wallpaper 06", url: "https://example.com/" },
+			"assets/images/MobileWallpaper/m3.avif": { author: "Placeholder", title: "Mobile Wallpaper 03", url: "https://example.com/" },
+			"assets/images/MobileWallpaper/m4.avif": { author: "Placeholder", title: "Mobile Wallpaper 04", url: "https://example.com/" },
+			"assets/images/MobileWallpaper/m5.avif": { author: "Placeholder", title: "Mobile Wallpaper 05", url: "https://example.com/" },
+			"assets/images/MobileWallpaper/m6.avif": { author: "Placeholder", title: "Mobile Wallpaper 06", url: "https://example.com/" },
+		},
+	},
 	/**
 	 * 背景图片配置
 	 * 图片路径支持三种格式：
