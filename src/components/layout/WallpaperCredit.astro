@@ -29,6 +29,11 @@ const entries = (["mobile", "desktop"] as const).flatMap((device) =>
 				{href ? (
 					<a class="credit-badge" href={href} target="_blank" rel="noopener noreferrer">
 						<span>©</span><span class="truncate">{label}</span>
+						<svg class="credit-external" aria-hidden="true" viewBox="0 0 24 24"
+							fill="none" stroke="currentColor" stroke-width="2"
+							stroke-linecap="round" stroke-linejoin="round">
+							<path d="M14 3h7v7M21 3 10 14M10 5H5a2 2 0 0 0-2 2v12a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-5" />
+						</svg>
 					</a>
 				) : (
 					<span class="credit-badge"><span>©</span><span class="truncate">{label}</span></span>
@@ -55,7 +60,7 @@ const entries = (["mobile", "desktop"] as const).flatMap((device) =>
 	.credit-badge {
 		display: flex;
 		align-items: center;
-		gap: .35rem;
+		width: max-content;
 		max-width: min(24rem, 80vw);
 		padding: .42rem .8rem;
 		border-radius: 999px;
@@ -64,8 +69,25 @@ const entries = (["mobile", "desktop"] as const).flatMap((device) =>
 		color: rgb(255 255 255 / 94%);
 		font: 500 12px/1.5 system-ui, sans-serif;
 	}
-	.credit-badge > span:first-child { font-size: 16px; line-height: 1; }
+	.credit-badge > span:first-child { margin-right: .35rem; font-size: 16px; line-height: 1; }
 	a.credit-badge { pointer-events: auto; transition: background-color .2s; }
 	a.credit-badge:hover, a.credit-badge:focus-visible { background: rgb(0 0 0 / 78%); }
 	a.credit-badge:focus-visible { outline: 2px solid white; outline-offset: 3px; }
+	.credit-external {
+		flex: none;
+		width: 0;
+		height: 14px;
+		margin-left: 0;
+		color: #7dc4ff;
+		opacity: 0;
+		transition: width .2s ease, margin-left .2s ease, opacity .15s ease;
+	}
+	a.credit-badge:is(:hover, :focus-visible) .credit-external {
+		width: 14px;
+		margin-left: 8px;
+		opacity: 1;
+	}
+	@media (prefers-reduced-motion: reduce) {
+		a.credit-badge, .credit-external { transition: none; }
+	}
 </style>
