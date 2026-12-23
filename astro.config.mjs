@@ -347,7 +347,7 @@ export default defineConfig({
 		}),
 	},
 	vite: {
-		define: { "import.meta.env.PUBLIC_SHIGURE_COMMIT": JSON.stringify(getCommitSha()) },
+		define: { "import.meta.env.PUBLIC_SHIGURE_COMMIT": JSON.stringify(getCommitSha().slice(0, 7)) },
 		plugins: [tailwindcss()],
 		server: {
 			watch: {

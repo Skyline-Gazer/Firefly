@@ -176,11 +176,7 @@ const detailItems: {
 				<img src={url("favicon/firefly-32.png")} width="14" height="14" alt="" /> Shigure
 				{blogVersion !== "unknown" && <span class="font-mono">{blogVersion}</span>}
 			</a>
-			{commit && (
-				<a class="link font-mono text-(--primary)" href={`https://github.com/Skyline-Gazer/Shigure/commit/${commit}`} target="_blank" rel="noopener noreferrer">
-					@ {commit.slice(0, 7)}
-				</a>
-			)}
+			{commit && <span class="font-mono">@ {commit}</span>}
 		</span>
 		<span class="inline-flex items-center gap-x-2">
 			<span aria-hidden="true" class="opacity-50">/</span>
