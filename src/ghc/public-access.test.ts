@@ -42,4 +42,30 @@ describe("isAccessDeniedStatus", () => {
 			isAccessDeniedStatus(404, { kind: "repo", owner: "o", repo: "r" }),
 		).toBe(true);
 	});
+
+	it("treats 404 contents as access denied (no stale after delete)", () => {
+		expect(
+			isAccessDeniedStatus(404, {
+				kind: "contents",
+				owner: "o",
+				repo: "r",
+				path: "gone.txt",
+				ref: "main",
+			}),
+		).toBe(true);
+	});
+});
+
+describe("canServeStaleFallback contents", () => {
+	const contents = {
+		kind: "contents" as const,
+		owner: "o",
+		repo: "r",
+		path: "f.txt",
+		ref: "main",
+	};
+
+	it("never serves stale when repo turned private (403)", () => {
+		expect(canServeStaleFallback(403, contents)).toBe(false);
+	});
 });

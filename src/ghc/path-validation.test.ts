@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { validateRepoPath } from "./path-validation";
+import { isLikelyBinaryText, validateRepoPath } from "./path-validation";
 
 describe("validateRepoPath", () => {
 	it("accepts normal paths", () => {
@@ -12,5 +12,15 @@ describe("validateRepoPath", () => {
 
 	it("rejects encoded traversal", () => {
 		expect(validateRepoPath("..%2fetc/passwd").ok).toBe(false);
+	});
+});
+
+describe("isLikelyBinaryText", () => {
+	it("detects null bytes", () => {
+		expect(isLikelyBinaryText("hello\u0000world")).toBe(true);
+	});
+
+	it("allows normal source text", () => {
+		expect(isLikelyBinaryText('export const x = "ok";\n')).toBe(false);
 	});
 });

@@ -46,6 +46,14 @@
     }
   }
 
+  function removeCache(key: string): void {
+    try {
+      localStorage.removeItem(PREFIX + key);
+    } catch {
+      /* ignore */
+    }
+  }
+
   async function fetchGhc<T>(id: string): Promise<T | null> {
     const res = await fetch(`/ghc/i/${id}`, {
       credentials: "same-origin",
@@ -71,10 +79,7 @@
     };
 
     const cached = readCache<ContentsPayload>(contentsId);
-    if (cached) {
-      apply(cached);
-      return;
-    }
+    if (cached) apply(cached);
 
     card.classList.add("fetch-waiting");
     fetchGhc<ContentsPayload>(contentsId)
@@ -83,10 +88,14 @@
           writeCache(contentsId, contents);
           apply(contents);
         } else {
+          removeCache(contentsId);
           card.classList.add("fetch-error");
         }
       })
-      .catch(() => card.classList.add("fetch-error"))
+      .catch(() => {
+        removeCache(contentsId);
+        card.classList.add("fetch-error");
+      })
       .finally(() => card.classList.remove("fetch-waiting"));
   }
 

@@ -37,11 +37,20 @@ function sliceLines(
 	return lines.slice(startLine - 1, endLine).join("\n");
 }
 
+type BundleFetchResult =
+	| { status: "ok"; snapshot: FileSnapshot }
+	| { status: "gone" }
+	| { status: "transient" };
+
 async function fetchBundleSnapshot(
 	route: GhcRoute & { kind: "contents" },
-): Promise<FileSnapshot | null> {
+): Promise<BundleFetchResult> {
 	const pub = await fetchPublicRepoJson(route.owner, route.repo);
-	if (!pub.ok) return null;
+	if (!pub.ok) {
+		return isBuildAccessFailure(pub.status)
+			? { status: "gone" }
+			: { status: "transient" };
+	}
 
 	const headers = githubHeaders();
 	const commitsUrl = new URL(
@@ -55,13 +64,16 @@ async function fetchBundleSnapshot(
 		headers,
 		signal: AbortSignal.timeout(8000),
 	});
-	if (!commitsRes.ok) return null;
+	if (!commitsRes.ok) {
+		if (isBuildAccessFailure(commitsRes.status)) return { status: "gone" };
+		return { status: "transient" };
+	}
 
 	const commits = await commitsRes.json();
 	const latest = Array.isArray(commits) ? commits[0] : null;
 	const commitSha =
 		latest && typeof latest.sha === "string" ? latest.sha : "";
-	if (!commitSha) return null;
+	if (!commitSha) return { status: "gone" };
 
 	const contentsUrl = new URL(
 		`https://api.github.com/repos/${encodeURIComponent(route.owner)}/${encodeURIComponent(route.repo)}/contents/${route.path.split("/").map(encodeURIComponent).join("/")}`,
@@ -72,7 +84,10 @@ async function fetchBundleSnapshot(
 		headers,
 		signal: AbortSignal.timeout(8000),
 	});
-	if (!contentsRes.ok) return null;
+	if (!contentsRes.ok) {
+		if (isBuildAccessFailure(contentsRes.status)) return { status: "gone" };
+		return { status: "transient" };
+	}
 
 	const payload = await contentsRes.json();
 	if (
@@ -80,14 +95,14 @@ async function fetchBundleSnapshot(
 		payload.encoding !== "base64" ||
 		typeof payload.content !== "string"
 	) {
-		return null;
+		return { status: "gone" };
 	}
 
 	const raw = Buffer.from(payload.content.replace(/\n/g, ""), "base64");
-	if (raw.byteLength > MAX_FILE_BYTES) return null;
+	if (raw.byteLength > MAX_FILE_BYTES) return { status: "gone" };
 
 	const fullText = raw.toString("utf-8");
-	if (isLikelyBinaryText(fullText)) return null;
+	if (isLikelyBinaryText(fullText)) return { status: "gone" };
 
 	const startLine = route.startLine ?? 1;
 	const totalLines = fullText.split("\n").length;
@@ -111,17 +126,20 @@ async function fetchBundleSnapshot(
 		startLine === endLine ? `#L${startLine}` : `#L${startLine}-L${endLine}`;
 
 	return {
-		repo: `${route.owner}/${route.repo}`,
-		path: route.path,
-		ref: route.ref,
-		startLine,
-		endLine,
-		commitSha,
-		content,
-		language: null,
-		commitMessage: message,
-		commitDate,
-		blobUrl: `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${route.path}${lineHash}`,
+		status: "ok",
+		snapshot: {
+			repo: `${route.owner}/${route.repo}`,
+			path: route.path,
+			ref: route.ref,
+			startLine,
+			endLine,
+			commitSha,
+			content,
+			language: null,
+			commitMessage: message,
+			commitDate,
+			blobUrl: `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${route.path}${lineHash}`,
+		},
 	};
 }
 
@@ -150,9 +168,11 @@ async function main() {
 		);
 
 		try {
-			const snapshot = await fetchBundleSnapshot(route);
-			if (snapshot) {
-				next[key] = snapshot;
+			const result = await fetchBundleSnapshot(route);
+			if (result.status === "ok") {
+				next[key] = result.snapshot;
+			} else if (result.status === "gone") {
+				console.warn(`[GHC-FILE] Dropping snapshot for ${key} (resource gone).`);
 			} else if (existing[key]) {
 				const pub = await fetchPublicRepoJson(route.owner, route.repo);
 				if (pub.ok) {

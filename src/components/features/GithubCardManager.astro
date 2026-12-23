@@ -51,6 +51,26 @@
     }
   }
 
+  function removeCache(key: string): void {
+    try {
+      localStorage.removeItem(CACHE_KEY_PREFIX + key);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function resetRepoPlaceholder(card: Element): void {
+    const setText = (selector: string, value: string) => {
+      const el = card.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+    setText(".gc-stars", "—");
+    setText(".gc-forks", "—");
+    setText(".gc-description", "Description not set");
+    setText(".gc-language", "Unavailable");
+    setText(".gc-license", "no-license");
+  }
+
   async function fetchGhcJson(resourceId: string): Promise<GithubRepoPayload | null> {
     const response = await fetch(`/ghc/i/${resourceId}`, {
       credentials: "same-origin",
@@ -95,12 +115,8 @@
     if (avatarId) applyAvatar(card, avatarId);
 
     const cached = readCache(repoId);
-    if (cached) {
-      applyData(card, cached);
-      return;
-    }
+    if (cached) applyData(card, cached);
 
-    if (done.has(repoId)) return;
     let promise = inflight.get(repoId) as
       | Promise<GithubRepoPayload | null>
       | undefined;
@@ -121,14 +137,16 @@
       inflight.set(repoId, promise);
     }
 
-    card.classList.add("fetch-waiting");
+    if (!cached) card.classList.add("fetch-waiting");
     promise.then((data) => {
-      if (data) applyData(card, data);
-      else if (!card.classList.contains("fetch-error")) {
-        card.classList.remove("fetch-waiting");
+      if (data) {
+        applyData(card, data);
       } else {
+        removeCache(repoId);
         card.classList.add("fetch-error");
+        if (cached) resetRepoPlaceholder(card);
       }
+      card.classList.remove("fetch-waiting");
     });
   }
 

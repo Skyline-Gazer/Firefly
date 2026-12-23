@@ -78,9 +78,13 @@ export function GithubFileCardComponent(properties, children) {
 	);
 	const cardId = `GF${Math.random().toString(36).slice(-6)}`;
 	const [owner, name] = repo.split("/");
-	const startLine = lineRange.startLine ?? 1;
-	const endLine = lineRange.endLine ?? startLine;
-	const snapKey = fileSnapshotKey(repo, filePath, ref, startLine, endLine);
+	const snapKey = fileSnapshotKey(
+		repo,
+		filePath,
+		ref,
+		lineRange.startLine,
+		lineRange.endLine,
+	);
 	const snap = fileSnapshots[snapKey] ?? null;
 	const githubUrl =
 		snap?.blobUrl ??

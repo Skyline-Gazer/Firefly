@@ -18,6 +18,54 @@ describe("normalizeUpstreamBody repo privacy", () => {
 	});
 });
 
+describe("normalizeUpstreamBody contents limits", () => {
+	const route = {
+		kind: "contents" as const,
+		owner: "o",
+		repo: "r",
+		path: "f.bin",
+		ref: "main",
+	};
+
+	it("rejects oversize decoded files", () => {
+		const big = Buffer.alloc(256 * 1024 + 1, 97);
+		const body = new TextEncoder().encode(
+			JSON.stringify({
+				type: "file",
+				encoding: "base64",
+				content: big.toString("base64"),
+				sha: "blob",
+			}),
+		);
+		const result = normalizeUpstreamBody(
+			route,
+			body,
+			"application/json",
+			"https://site.test",
+		);
+		expect(result).toMatchObject({ error: { status: 413 } });
+	});
+
+	it("rejects likely binary text", () => {
+		const binaryish = `${"\u0000".repeat(8)}text`;
+		const body = new TextEncoder().encode(
+			JSON.stringify({
+				type: "file",
+				encoding: "base64",
+				content: Buffer.from(binaryish).toString("base64"),
+				sha: "blob",
+			}),
+		);
+		const result = normalizeUpstreamBody(
+			route,
+			body,
+			"application/json",
+			"https://site.test",
+		);
+		expect(result).toMatchObject({ error: { status: 400 } });
+	});
+});
+
 describe("normalizeUpstreamBody contents bundle", () => {
 	it("embeds commit metadata in processed contents", () => {
 		const payload = {
