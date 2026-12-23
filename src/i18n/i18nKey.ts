@@ -71,12 +71,6 @@ enum I18nKey {
 	friendsEmpty = "friendsEmpty",
 	bangumi = "bangumi",
 
-	// 书签导航
-	booknav = "booknav",
-	booknavDescription = "booknavDescription",
-	searchBooknav = "searchBooknav",
-	booknavEmpty = "booknavEmpty",
-
 	// 项目展示页
 	projects = "projects",
 	projectsDescription = "projectsDescription",
@@ -334,28 +328,6 @@ enum I18nKey {
 	siteInfoDomain = "siteInfoDomain",
 	siteInfoLicense = "siteInfoLicense",
 
-	// 日历组件
-	calendarSunday = "calendarSunday",
-	calendarMonday = "calendarMonday",
-	calendarTuesday = "calendarTuesday",
-	calendarWednesday = "calendarWednesday",
-	calendarThursday = "calendarThursday",
-	calendarFriday = "calendarFriday",
-	calendarSaturday = "calendarSaturday",
-	calendarJanuary = "calendarJanuary",
-	calendarFebruary = "calendarFebruary",
-	calendarMarch = "calendarMarch",
-	calendarApril = "calendarApril",
-	calendarMay = "calendarMay",
-	calendarJune = "calendarJune",
-	calendarJuly = "calendarJuly",
-	calendarAugust = "calendarAugust",
-	calendarSeptember = "calendarSeptember",
-	calendarOctober = "calendarOctober",
-	calendarNovember = "calendarNovember",
-	calendarDecember = "calendarDecember",
-	calendar = "calendar",
-	calendarHeatmapWeek = "calendarHeatmapWeek",
 	advertisement = "advertisement",
 
 	shareArticle = "shareArticle",

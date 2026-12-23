@@ -46,12 +46,6 @@ export const ru: Translation = {
 		"Вот мои друзья, добро пожаловать посетить и общаться друг с другом",
 	[Key.searchFriends]: "Поиск друзей...",
 	[Key.friendsEmpty]: "Друзей пока нет.",
-	[Key.booknav]: "Каталог закладок",
-	[Key.booknavDescription]:
-		"Подборка полезных сайтов, сгруппированных по категориям.",
-	[Key.searchBooknav]: "Поиск закладок...",
-	[Key.booknavEmpty]: "Закладок пока нет.",
-
 	// Витрина проектов
 	[Key.projects]: "Проекты",
 	[Key.projectsDescription]: "Мои разработанные проекты",
@@ -355,28 +349,6 @@ export const ru: Translation = {
 	[Key.siteInfoDomain]: "Домен",
 	[Key.siteInfoLicense]: "Лицензия",
 
-	// Компонент календаря
-	[Key.calendarSunday]: "Вс",
-	[Key.calendarMonday]: "Пн",
-	[Key.calendarTuesday]: "Вт",
-	[Key.calendarWednesday]: "Ср",
-	[Key.calendarThursday]: "Чт",
-	[Key.calendarFriday]: "Пт",
-	[Key.calendarSaturday]: "Сб",
-	[Key.calendarJanuary]: "Янв",
-	[Key.calendarFebruary]: "Фев",
-	[Key.calendarMarch]: "Мар",
-	[Key.calendarApril]: "Апр",
-	[Key.calendarMay]: "Май",
-	[Key.calendarJune]: "Июн",
-	[Key.calendarJuly]: "Июл",
-	[Key.calendarAugust]: "Авг",
-	[Key.calendarSeptember]: "Сен",
-	[Key.calendarOctober]: "Окт",
-	[Key.calendarNovember]: "Ноя",
-	[Key.calendarDecember]: "Дек",
-	[Key.calendar]: "Календарь сайта",
-	[Key.calendarHeatmapWeek]: "Неделя {week} {month}, {count} записей",
 	[Key.advertisement]: "Реклама",
 
 	[Key.shareArticle]: "Поделиться",

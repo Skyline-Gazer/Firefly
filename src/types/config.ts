@@ -4,12 +4,6 @@ export type {
 	BackgroundWallpaperConfig,
 	FullscreenWallpaperLayout,
 } from "./backgroundWallpaper";
-export type {
-	BooknavFaviconConfig,
-	BooknavGroup,
-	BooknavItem,
-	BooknavPageConfig,
-} from "./booknavConfig";
 export type { CommentConfig } from "./commentConfig";
 export type { CoverImageConfig } from "./coverImageConfig";
 export type { DisplaySettingsConfig } from "./displaySettingsConfig";
@@ -33,7 +27,6 @@ export type { PlantUMLConfig } from "./plantumlConfig";
 export type { ProfileConfig } from "./profileConfig";
 export type {
 	AdConfig,
-	CalendarConfig,
 	MobileBottomComponentConfig,
 	SidebarLayoutConfig,
 	SiteInfoConfig,

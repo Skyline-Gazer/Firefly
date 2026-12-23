@@ -17,8 +17,6 @@ const pages = resolvePageToggles({
 
 	// 项目展示页开关
 	projects: true,
-	// 书签导航页面开关
-	booknav: true,
 	// 番组计划页面开关
 	bangumi: false,
 	// MyAnimeList页面开关
