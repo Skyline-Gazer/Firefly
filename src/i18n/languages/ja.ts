@@ -361,15 +361,6 @@ export const ja: Translation = {
 	[Key.codeCollapsibleExpanded]: "コードブロックが展開されました",
 	[Key.codeCollapsibleCollapsed]: "コードブロックが折りたたまれました",
 
-	// パスワード保護
-	[Key.passwordProtected]: "パスワード保護",
-	[Key.passwordProtectedDesc]:
-		"このコンテンツはパスワードで保護されています。表示するにはパスワードを入力してください。",
-	[Key.passwordHint]: "ヒント",
-	[Key.passwordPlaceholder]: "パスワードを入力",
-	[Key.passwordSubmit]: "ロック解除",
-	[Key.passwordError]: "パスワードが間違っています。もう一度お試しください。",
-
 	// 没入型リーディング
 	[Key.immersiveReading]: "没入型リーディング",
 	[Key.enterImmersiveReading]: "没入型リーディングに入る",

@@ -262,8 +262,6 @@ export const ko: Translation = {
 	[Key.seriesThisArticle]: "이 글",
 	[Key.noSeries]: "시리즈가 없습니다",
 
-	// Encrypted
-
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "배경화면 모드",
 	[Key.wallpaperBannerMode]: "배너 배경화면",
@@ -360,15 +358,6 @@ export const ko: Translation = {
 	[Key.codeCollapsibleShowLess]: "간략히 보기",
 	[Key.codeCollapsibleExpanded]: "코드 블록 펼쳐짐",
 	[Key.codeCollapsibleCollapsed]: "코드 블록 접힘",
-
-	// Password Protection
-	[Key.passwordProtected]: "비밀번호로 보호됨",
-	[Key.passwordProtectedDesc]:
-		"이 콘텐츠는 비밀번호로 보호되어 있습니다. 보려면 비밀번호를 입력하세요.",
-	[Key.passwordHint]: "힌트",
-	[Key.passwordPlaceholder]: "비밀번호 입력",
-	[Key.passwordSubmit]: "잠금 해제",
-	[Key.passwordError]: "비밀번호가 올바르지 않습니다. 다시 시도해 주세요.",
 
 	// 몰입형 읽기
 	[Key.immersiveReading]: "몰입형 읽기",

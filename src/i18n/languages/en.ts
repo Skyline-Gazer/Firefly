@@ -263,7 +263,6 @@ export const en: Translation = {
 	[Key.seriesThisArticle]: "This article",
 	[Key.noSeries]: "No series yet",
 
-	// Encrypted
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Wallpaper Mode",
@@ -362,15 +361,6 @@ export const en: Translation = {
 	[Key.codeCollapsibleShowLess]: "Show less",
 	[Key.codeCollapsibleExpanded]: "Code block expanded",
 	[Key.codeCollapsibleCollapsed]: "Code block collapsed",
-
-	// Password Protection
-	[Key.passwordProtected]: "Password Protected",
-	[Key.passwordProtectedDesc]:
-		"This content is password protected. Please enter the password to view.",
-	[Key.passwordHint]: "Hint",
-	[Key.passwordPlaceholder]: "Enter password",
-	[Key.passwordSubmit]: "Unlock",
-	[Key.passwordError]: "Incorrect password, please try again.",
 
 	// Immersive Reading
 	[Key.immersiveReading]: "Immersive Reading",

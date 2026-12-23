@@ -343,14 +343,6 @@ enum I18nKey {
 	codeCollapsibleExpanded = "codeCollapsibleExpanded",
 	codeCollapsibleCollapsed = "codeCollapsibleCollapsed",
 
-	// 密码保护
-	passwordProtected = "passwordProtected",
-	passwordProtectedDesc = "passwordProtectedDesc",
-	passwordHint = "passwordHint",
-	passwordPlaceholder = "passwordPlaceholder",
-	passwordSubmit = "passwordSubmit",
-	passwordError = "passwordError",
-
 	// 沉浸阅读 (immersive reading)
 	immersiveReading = "immersiveReading",
 	enterImmersiveReading = "enterImmersiveReading",
