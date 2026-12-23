@@ -4,7 +4,7 @@ import path from "node:path";
 import SiteInfo from "@/components/widget/SiteInfo.astro";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
-import { licenseConfig, profileConfig, siteConfig } from "@/config";
+import { profileConfig, siteConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
 const start = Date.parse(siteConfig.siteStartDate || "2025-01-01");
@@ -72,37 +72,8 @@ try {
 						<span>{i18n(I18nKey.siteStatsRunningDays)} <span data-uptime-start={start} data-format={dayFormat}>{dayFormat.replace("{days}", String(days))}</span></span>
 					</span>
 				)}
-				{licenseConfig.enable && (
-					<span class="inline-flex items-center gap-x-2">
-						<span aria-hidden="true">/</span>
-						<a class="transition link text-(--primary) font-medium" rel="license" href={licenseConfig.url}>{licenseConfig.name}</a>
-					</span>
-				)}
 			</div>
 			<SiteInfo footer />
-			<!--
-				注意：请勿随意修改或删除 "Powered by Astro & Firefly" 部分，这是对开源项目的尊重和支持。
-				需要增加底部内容时，直接编辑 src/config/FooterConfig.html 即可，不需要修改 Footer.astro。
-				------
-				Attention: Please do not modify or delete the "Powered by Astro & Firefly" section at will, 
-				as this is a sign of respect and support for open-source projects.
-				When you need to add the bottom content, 
-				you can directly edit src/config/FooterConfig.html without modifying Footer.astro.
-			-->
-			<div class="mx-0.5 my-2.5 flex gap-x-2 gap-y-2.5 justify-center flex-wrap">
-				<span>Powered by</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href="https://astro.build">Astro</a
-				>
-				<span aria-hidden="true">&</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href="https://github.com/CuteLeaf/Firefly">Firefly</a
-				>
-			</div>
 		</div>
 	</div>
 </footer>
