@@ -35,6 +35,18 @@ export function buildCacheKey(route: GhcRoute): string {
 		.join(":");
 }
 
+function mayServeStaleFallback(
+	upstreamStatus: number,
+	route: GhcRoute,
+	fallback: CacheEnvelope | undefined,
+): fallback is CacheEnvelope {
+	return (
+		!!fallback &&
+		canServeStaleFallback(upstreamStatus, route) &&
+		!isAccessDeniedStatus(upstreamStatus, route)
+	);
+}
+
 export async function handleCachedRoute(
 	request: Request,
 	env: GhcBindings,
@@ -64,12 +76,8 @@ export async function handleCachedRoute(
 		return response;
 	}
 
-	if (envelope && envelope.staleUntil > now) {
-		ctx.waitUntil(
-			refreshCache(request, env, route, lookupKey, l1Request, envelope),
-		);
-		return envelopeToResponse(envelope, "STALE", lookupKey);
-	}
+	const staleFallback =
+		envelope && envelope.staleUntil > now ? envelope : undefined;
 
 	return refreshCache(
 		request,
@@ -77,7 +85,7 @@ export async function handleCachedRoute(
 		route,
 		lookupKey,
 		l1Request,
-		envelope ?? undefined,
+		staleFallback,
 	);
 }
 
@@ -96,14 +104,10 @@ async function refreshCache(
 		if (route.kind === "contents") {
 			const bundle = await fetchContentsBundle(route, env);
 			if (!bundle.ok) {
-				await purgeStored(env, lookupKey, l1Request);
-				if (
-					fallback &&
-					canServeStaleFallback(bundle.status, route) &&
-					!isAccessDeniedStatus(bundle.status, route)
-				) {
+				if (mayServeStaleFallback(bundle.status, route, fallback)) {
 					return envelopeToResponse(fallback, "STALE", lookupKey);
 				}
+				await purgeStored(env, lookupKey, l1Request);
 				return upstreamErrorResponse(bundle.status);
 			}
 			commit = bundle.commit;
@@ -115,10 +119,10 @@ async function refreshCache(
 		const ttl = getTtlPolicy(route, upstream.status);
 
 		if (!ttl.cacheable || isAccessDeniedStatus(upstream.status, route)) {
-			await purgeStored(env, lookupKey, l1Request);
-			if (fallback && canServeStaleFallback(upstream.status, route)) {
+			if (mayServeStaleFallback(upstream.status, route, fallback)) {
 				return envelopeToResponse(fallback, "STALE", lookupKey);
 			}
+			await purgeStored(env, lookupKey, l1Request);
 			return upstreamErrorResponse(upstream.status);
 		}
 
@@ -130,17 +134,17 @@ async function refreshCache(
 			commit,
 		);
 		if (!envelope) {
-			await purgeStored(env, lookupKey, l1Request);
 			if (upstream.ok && route.kind === "repo") {
+				await purgeStored(env, lookupKey, l1Request);
 				return jsonError(403, "Only public repositories may be published.");
 			}
 			if (
-				fallback &&
-				canServeStaleFallback(502, route) &&
+				mayServeStaleFallback(502, route, fallback) &&
 				!(upstream.ok && route.kind === "contents")
 			) {
 				return envelopeToResponse(fallback, "STALE", lookupKey);
 			}
+			await purgeStored(env, lookupKey, l1Request);
 			return jsonError(502, "Failed to normalize upstream response.");
 		}
 

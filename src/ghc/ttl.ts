@@ -2,6 +2,12 @@ import type { GhcRoute } from "./types";
 
 export const BROWSER_MAX_AGE_SECONDS: number = 30 * 60;
 
+/** Immutable Git object id (commit SHA), not a branch or tag name. */
+export function isPinnedCommitRef(ref: string | undefined): boolean {
+	if (!ref) return false;
+	return /^[0-9a-f]{7,40}$/i.test(ref);
+}
+
 export function getTtlPolicy(
 	route: GhcRoute,
 	status: number,
@@ -19,7 +25,10 @@ export function getTtlPolicy(
 	}
 
 	if (route.kind === "contents") {
-		return { freshSeconds: 86_400, staleSeconds: 1_209_600, cacheable: true };
+		if (isPinnedCommitRef(route.ref)) {
+			return { freshSeconds: 86_400, staleSeconds: 1_209_600, cacheable: true };
+		}
+		return { freshSeconds: 3_600, staleSeconds: 604_800, cacheable: true };
 	}
 
 	if (route.kind === "commits") {

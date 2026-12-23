@@ -6,7 +6,7 @@ Branch: `feat/t31-native-github-card-cache` · commit series through Owner re-re
 
 | Command | Result |
 |---------|--------|
-| `pnpm test:ghc` | **34** tests — public access (403/404 no stale, private repo), commit-bound bundle + version advance, binary/oversize normalize, path traversal, same-origin access, router whitelist, TTL (incl. rate limit), cache key `ghc:v2`, snapshot line keys |
+| `pnpm test:ghc` | **45** tests — incl. mock-KV `handleCachedRoute` (sync revalidate, 403 purge, 502 STALE, expired stale window), contents TTL 1h vs pinned SHA 24h |
 | `pnpm check` | pass (this round) |
 | `pnpm type-check` | pass (this round) |
 | `pnpm build` | pass (this round) |
@@ -64,6 +64,14 @@ Branch: `feat/t31-native-github-card-cache` · commit series through Owner re-re
 - `generate-github-card-data.ts` / `generate-github-file-snapshots.ts`: GitHub 403/404 on **public** check does not retain stale card/snapshot rows (`github-build-api.ts`).
 - Snapshot regen without `GITHUB_TOKEN` may write 0 entries; committed snapshot migrated for `wrangler.jsonc` demo post.
 
+## KV stale + contents TTL (`59388f04` follow-up)
+
+- Past KV **fresh**: **synchronous** `refreshCache` (no background-only STALE).
+- **403/404 / access denied**: purge L1 + KV, no stale body.
+- **502/504/429** within **staleUntil**: STALE fallback, KV retained.
+- After **staleUntil**: no STALE fallback.
+- **Contents** mutable ref (`dev`, `main`, omitted ref): **1h** fresh TTL; **pinned commit SHA** (7–40 hex): **24h** fresh + long stale.
+
 ## Post–Composer review fixes (same PR)
 
 - **Full-file snapshot key:** `rehype-component-github-file.mjs` uses `fileSnapshotKey(..., lineRange.startLine, lineRange.endLine)` so build snapshots (`…|1|0`) match static HTML.
@@ -72,5 +80,5 @@ Branch: `feat/t31-native-github-card-cache` · commit series through Owner re-re
 
 ## Sign-off
 
-- PR #44 CI: Vercel + Workers Builds green after prior push; **re-push pending** for review fixes + extra tests.
+- PR #44 CI: track after each push (Vercel + Workers Builds).
 - **Do not merge** without Owner approval.
