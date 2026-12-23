@@ -1,0 +1,120 @@
+---
+---
+<script>
+  const CACHE_TTL = 30 * 60 * 1000;
+  const PREFIX = "firefly-ghc-file:";
+
+  type ContentsPayload = {
+    ok: true;
+    content: string;
+    sha: string;
+    language: string | null;
+    startLine: number;
+    endLine: number;
+  };
+
+  type CommitsPayload = Array<{
+    sha: string;
+    commit?: { message?: string; author?: { date?: string } };
+  }>;
+
+  function readCache<T>(key: string): T | null {
+    try {
+      const raw = localStorage.getItem(PREFIX + key);
+      if (!raw) return null;
+      const entry = JSON.parse(raw) as { data?: T; fetchedAt?: number };
+      if (
+        !entry.data ||
+        typeof entry.fetchedAt !== "number" ||
+        Date.now() - entry.fetchedAt >= CACHE_TTL
+      ) {
+        return null;
+      }
+      return entry.data;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCache<T>(key: string, data: T): void {
+    try {
+      localStorage.setItem(
+        PREFIX + key,
+        JSON.stringify({ data, fetchedAt: Date.now() }),
+      );
+    } catch {
+      /* quota */
+    }
+  }
+
+  async function fetchGhc<T>(id: string): Promise<T | null> {
+    const res = await fetch(`/ghc/i/${id}`, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  }
+
+  function enhanceCard(card: HTMLElement): void {
+    const contentsId = card.getAttribute("data-ghc-contents");
+    const commitsId = card.getAttribute("data-ghc-commits");
+    if (!contentsId) return;
+
+    const code = card.querySelector(".gfc-code");
+    const msg = card.querySelector(".gfc-commit-msg");
+
+    const apply = (contents: ContentsPayload, commits: CommitsPayload | null) => {
+      if (code) code.textContent = contents.content;
+      if (commits?.[0]?.commit?.message && msg) {
+        msg.textContent = commits[0].commit.message.split("\n")[0];
+      }
+      card.classList.remove("fetch-waiting", "fetch-error");
+    };
+
+    const cachedContents = readCache<ContentsPayload>(contentsId);
+    const cachedCommits = commitsId
+      ? readCache<CommitsPayload>(commitsId)
+      : null;
+    if (cachedContents) {
+      apply(cachedContents, cachedCommits);
+      return;
+    }
+
+    card.classList.add("fetch-waiting");
+    Promise.all([
+      fetchGhc<ContentsPayload>(contentsId),
+      commitsId ? fetchGhc<CommitsPayload>(commitsId) : Promise.resolve(null),
+    ])
+      .then(([contents, commits]) => {
+        if (contents?.ok) {
+          writeCache(contentsId, contents);
+          if (commits && commitsId) writeCache(commitsId, commits);
+          apply(contents, commits);
+        } else {
+          card.classList.add("fetch-error");
+        }
+      })
+      .catch(() => card.classList.add("fetch-error"))
+      .finally(() => card.classList.remove("fetch-waiting"));
+  }
+
+  function enhanceAll(): void {
+    document
+      .querySelectorAll<HTMLElement>(".card-github-file[data-ghc-contents]")
+      .forEach((card) => enhanceCard(card));
+  }
+
+  function init(): void {
+    enhanceAll();
+    document.addEventListener("swup:content:replace", () => {
+      requestAnimationFrame(enhanceAll);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>

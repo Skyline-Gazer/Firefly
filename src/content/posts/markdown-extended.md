@@ -13,7 +13,7 @@ seriesOrder: 2
 
 ## GitHub 仓库卡片
 
-您可以添加链接到 GitHub 仓库的动态卡片，在页面加载时，仓库信息会从 GitHub API 获取。
+您可以添加链接到 GitHub 仓库的动态卡片；构建期写入静态快照，页面加载时通过同源 `/ghc` 接口补全 forks / stars 等信息。
 
 ::github{repo="CuteLeaf/Firefly"}
 
@@ -21,6 +21,16 @@ seriesOrder: 2
 
 ```markdown
 ::github{repo="CuteLeaf/Firefly"}
+```
+
+## GitHub 文件卡片
+
+引用公开仓库中的文本文件（支持分支、Tag 或提交 SHA，以及可选行范围）：
+
+::githubfile{repo="Skyline-Gazer/Firefly" path="wrangler.jsonc" ref="dev"}
+
+```markdown
+::githubfile{repo="Skyline-Gazer/Firefly" path="wrangler.jsonc" ref="dev"}
 ```
 
 ## 提醒框(Admonitions)配置

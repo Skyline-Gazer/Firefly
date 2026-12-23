@@ -1,0 +1,12 @@
+{
+	"skyline-gazer/firefly|wrangler.jsonc|dev": {
+		"repo": "Skyline-Gazer/Firefly",
+		"path": "wrangler.jsonc",
+		"ref": "dev",
+		"sha": "87e6637afc0cd0ed7e2958bf6ee6a11cef83fe3d",
+		"content": "{\n\t\"name\": \"firefly\",\n\t\"compatibility_date\": \"2025-01-01\",\n\t\"compatibility_flags\": [\"nodejs_compat\"],\n\t\"assets\": {\n\t\t\"directory\": \"./dist\"\n\t},\n\t\"previews\": {}\n}\n",
+		"language": null,
+		"commitMessage": "fix: add Wrangler previews block for Cloudflare PR previews",
+		"commitDate": "2026-12-23T06:07:30Z"
+	}
+}
