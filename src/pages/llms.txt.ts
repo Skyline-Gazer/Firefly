@@ -60,12 +60,18 @@ export const GET: APIRoute = async ({ site }) => {
 	const enabledPages = KEY_PAGES.filter(
 		(pageEntry) => !pageEntry.pageKey || siteConfig.pages[pageEntry.pageKey],
 	);
-	const posts = await getSortedPosts();
+	const now = Date.now();
+	const posts = (await getSortedPosts()).filter(({ data }) =>
+		!data.draft && data.published.getTime() <= now
+	);
 	const recentPosts = posts.slice(0, RECENT_POSTS_COUNT);
 
 	const lines: string[] = [
 		`# ${siteConfig.title}`,
 		`> ${siteConfig.description || siteConfig.subtitle || ""}`,
+		"",
+		"## Full Text",
+		`- [All posts](${abs("/llms-full.txt")}): Full text of published articles.`,
 		"",
 		"## Key Pages",
 	];
@@ -79,7 +85,7 @@ export const GET: APIRoute = async ({ site }) => {
 	}
 	lines.push("", "## Recent Posts");
 	for (const post of recentPosts) {
-		const link = abs(url(`/posts/${post.id}/`));
+		const link = abs(`/posts/${post.id}/`);
 		const desc = post.data.description || "";
 		lines.push(
 			desc
