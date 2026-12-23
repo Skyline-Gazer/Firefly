@@ -10,7 +10,7 @@ import { i18n } from "@/i18n/translation";
 import type { WidgetComponentConfig } from "@/types/config";
 import { detectBuildPlatform } from "@/utils/build-platform";
 import { url } from "@/utils/url-utils";
-import { formatDateTimeToYYYYMMDDHHmm, formatDateI18nWithTime } from "@/utils/date-utils";
+import { formatDateI18nWithTime } from "@/utils/date-utils";
 
 interface Props {
 	footer?: boolean;
@@ -56,7 +56,7 @@ if (pnpmMatch) {
 // 构建时间
 const builtAt = new Date();
 const buildTime = formatDateI18nWithTime(builtAt);
-const [date, clock] = formatDateTimeToYYYYMMDDHHmm(builtAt).split(" ");
+const commit = import.meta.env.PUBLIC_SHIGURE_COMMIT;
 
 // 构建平台检测（使用 ci-info 自动识别 CI 环境）
 const unknownBuildPlatform =
@@ -172,23 +172,20 @@ const detailItems: {
 				{astroVersion !== "unknown" && <span class="font-mono">{astroVersion}</span>}
 			</a>
 			<span aria-hidden="true" class="opacity-50">/</span>
-			<a class="link text-(--primary) inline-flex items-center gap-1" target="_blank" href="https://github.com/CuteLeaf/Firefly">
-				<img src={url("favicon/firefly-32.png")} width="14" height="14" alt="" /> Firefly
+			<a class="link text-(--primary) inline-flex items-center gap-1" target="_blank" href="https://github.com/Skyline-Gazer/Shigure">
+				<img src={url("favicon/firefly-32.png")} width="14" height="14" alt="" /> Shigure
 				{blogVersion !== "unknown" && <span class="font-mono">{blogVersion}</span>}
 			</a>
+			{commit && (
+				<a class="link font-mono text-(--primary)" href={`https://github.com/Skyline-Gazer/Shigure/commit/${commit}`} target="_blank" rel="noopener noreferrer">
+					@ {commit.slice(0, 7)}
+				</a>
+			)}
 		</span>
 		<span class="inline-flex items-center gap-x-2">
 			<span aria-hidden="true" class="opacity-50">/</span>
-			<button type="button" class="build-trigger" aria-describedby="footer-build-info">
-				{buildPlatform === "Vercel" && <Icon name="simple-icons:vercel" aria-hidden="true" />}
-				{buildPlatform}
-				<span aria-hidden="true" class="opacity-50">/</span>
-				<time datetime={builtAt.toISOString()}>{date.replaceAll("-", ".")}</time>
-				<span id="footer-build-info" role="tooltip">
-					{i18n(I18nKey.siteInfoBuildTime)} {clock}<br />
-					<span class="font-mono">Node {nodeVersion} · pnpm {pnpmVersion}</span>
-				</span>
-			</button>
+			{buildPlatform === "Vercel" && <Icon name="simple-icons:vercel" aria-hidden="true" />}
+			{buildPlatform}
 		</span>
 	</div>
 ) : (
@@ -322,53 +319,4 @@ const detailItems: {
   if (!customElements.get("site-info-collapse")) {
     customElements.define("site-info-collapse", SiteInfoCollapse);
   }
-</script>
-
-<style>
-	.build-trigger {
-		position: relative;
-		display: inline-flex;
-		align-items: center;
-		gap: .45rem;
-		cursor: help;
-		min-height: 1.5rem;
-	}
-	#footer-build-info {
-		display: none;
-		position: absolute;
-		inset-inline-end: 0;
-		bottom: 100%;
-		z-index: 10;
-		width: max-content;
-		max-width: 80vw;
-		padding: .5rem .75rem;
-		border-radius: .5rem;
-		color: white;
-		background: #222b32;
-		line-height: 1.6;
-	}
-	.build-trigger:is(:hover, :focus):not([data-dismissed]) #footer-build-info {
-		display: block;
-	}
-</style>
-<script>
-	document.addEventListener("click", (event) => {
-		const button = event.target instanceof Element && event.target.closest<HTMLButtonElement>(".build-trigger");
-		if (button) {
-			delete button.dataset.dismissed;
-			button.focus({ preventScroll: true });
-		}
-	});
-	document.addEventListener("keydown", (event) => {
-		if (event.key !== "Escape") return;
-		const button = document.querySelector<HTMLButtonElement>(".build-trigger:is(:focus, :hover)");
-		if (button) button.dataset.dismissed = "";
-	});
-	for (const type of ["focusin", "pointerover"]) {
-		document.addEventListener(type, (event) => {
-			if (event.target instanceof HTMLElement && event.target.matches(".build-trigger")) {
-				delete event.target.dataset.dismissed;
-			}
-		});
-	}
 </script>
