@@ -113,11 +113,11 @@ const stats = [
 ---
 
 {footer ? (
-  <dl aria-label={i18n(I18nKey.siteStats)} class="flex flex-wrap justify-center gap-x-5 gap-y-2 text-sm text-75">
-    {stats.map((stat) => (
-      <div class="flex items-baseline gap-1.5">
-        <dt>{stat.label}</dt>
-        <dd class="font-medium tabular-nums">
+  <dl aria-label={i18n(I18nKey.siteStats)} class="my-2.5 flex flex-wrap justify-center gap-x-2 gap-y-1">
+    {stats.map((stat, index) => (
+      <div class="inline-flex items-baseline gap-x-1">
+        <dt>{index > 0 && <span aria-hidden="true" class="me-1">/</span>} {stat.label}</dt>
+        <dd class="tabular-nums">
           <span data-stat-id={stat.id}>{stat.formatted ? formatNumber(stat.value) : stat.value}</span>
           {stat.suffix && <span class="ms-1">{stat.suffix}</span>}
         </dd>
