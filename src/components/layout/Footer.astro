@@ -1,9 +1,15 @@
 ---
 import fs from "node:fs";
 import path from "node:path";
-import { profileConfig } from "@/config";
+import SiteInfo from "@/components/widget/SiteInfo.astro";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import { siteConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
+const start = Date.parse(siteConfig.siteStartDate || "2025-01-01");
+const days = Math.max(0, Math.ceil((Date.now() - start) / 86400000));
+const dayFormat = i18n(I18nKey.siteStatsDays);
 const currentYear = new Date().getFullYear();
 
 // 读取FooterConfig.html文件内容
@@ -30,7 +36,7 @@ try {
      pointer-events-auto 用于覆盖首页 banner 下父级的 pointer-events: none，两者勿删 -->
 <footer class="site-footer pointer-events-auto pb-4 md:pb-6">
 	<div
-		class="transition border-t border-black/10 dark:border-white/15 mt-10 mb-5 border-dashed mx-32"
+		class="transition border-t border-black/10 dark:border-white/15 mt-10 mb-5 border-dashed mx-6 md:mx-32"
 	>
 	</div>
 
@@ -40,50 +46,35 @@ try {
 				{customFooterHtml && <div set:html={customFooterHtml} />}
 			</div>
 			<div class="mx-0.5 my-2.5 flex gap-x-2 gap-y-2.5 justify-center flex-wrap">
-				&copy; <span id="copyright-year">{currentYear}</span>
-				{profileConfig.name}. All Rights Reserved.
-				<span aria-hidden="true">/</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href={url("rss.xml")}>RSS</a
-				>
-				<span aria-hidden="true">/</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href={url("atom.xml")}>Atom</a
-				>
-				<span aria-hidden="true">/</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href={url("sitemap-index.xml")}>Sitemap</a
-				>
+				<span>© <span id="copyright-year">{currentYear}</span> {siteConfig.title}</span>
+				{[["RSS", "rss.xml"], ["Atom", "atom.xml"], ["Sitemap", "sitemap-index.xml"]].map(([label, path]) => (
+					<span class="inline-flex items-center gap-x-2">
+						<span aria-hidden="true">·</span>
+						<a class="transition link text-(--primary) font-medium" target="_blank" href={url(path)}>{label}</a>
+					</span>
+				))}
+				{Number.isFinite(start) && (
+					<span class="inline-flex items-center gap-x-2">
+						<span aria-hidden="true">·</span>
+						<span class="size-1.5 rounded-full bg-emerald-500" aria-hidden="true"></span>
+						<span class="sr-only">{i18n(I18nKey.siteStatsRunningDays)}</span>
+						<span data-uptime-start={start} data-format={dayFormat} title={dayFormat.replace("{days}", String(days))}>{days}d</span>
+					</span>
+				)}
 			</div>
-			<!--
-				注意：请勿随意修改或删除 "Powered by Astro & Firefly" 部分，这是对开源项目的尊重和支持。
-				需要增加底部内容时，直接编辑 src/config/FooterConfig.html 即可，不需要修改 Footer.astro。
-				------
-				Attention: Please do not modify or delete the "Powered by Astro & Firefly" section at will, 
-				as this is a sign of respect and support for open-source projects.
-				When you need to add the bottom content, 
-				you can directly edit src/config/FooterConfig.html without modifying Footer.astro.
-			-->
-			<div class="mx-0.5 my-2.5 flex gap-x-2 gap-y-2.5 justify-center flex-wrap">
-				<span>Powered by</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href="https://astro.build">Astro</a
-				>
-				<span aria-hidden="true">&</span>
-				<a
-					class="transition link text-(--primary) font-medium"
-					target="_blank"
-					href="https://github.com/CuteLeaf/Firefly">Firefly</a
-				>
-			</div>
+			<SiteInfo footer />
 		</div>
 	</div>
 </footer>
+
+<script>
+	function updateFooterDays() {
+		const uptime = document.querySelector<HTMLElement>("[data-uptime-start]");
+		if (!uptime?.dataset.format) return;
+		const days = Math.max(0, Math.ceil((Date.now() - Number(uptime.dataset.uptimeStart)) / 86400000));
+		uptime.textContent = `${days}d`;
+		uptime.title = uptime.dataset.format.replace("{days}", String(days));
+	}
+	updateFooterDays();
+	document.addEventListener("astro:page-load", updateFooterDays);
+</script>
