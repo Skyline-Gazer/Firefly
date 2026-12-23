@@ -1,3 +1,5 @@
+import type { CommitMeta } from "./contents-bundle";
+import { assertPublicRepoMetadata } from "./public-access";
 import {
 	isLikelyBinaryText,
 	MAX_FILE_BYTES,
@@ -14,6 +16,7 @@ export function normalizeUpstreamBody(
 	body: Uint8Array,
 	contentType: string,
 	_publicOrigin: string,
+	commit?: CommitMeta,
 ): Uint8Array | { error: { status: number; message: string } } {
 	if (
 		route.kind === "repo" &&
@@ -21,6 +24,10 @@ export function normalizeUpstreamBody(
 	) {
 		const decoded = new TextDecoder().decode(body);
 		const parsed: unknown = JSON.parse(decoded);
+		const pub = assertPublicRepoMetadata(parsed);
+		if (!pub.ok) {
+			return { error: { status: pub.status, message: pub.message } };
+		}
 		const normalized = rewriteRepoAvatar(parsed);
 		return new TextEncoder().encode(JSON.stringify(normalized));
 	}
@@ -31,7 +38,7 @@ export function normalizeUpstreamBody(
 	) {
 		const decoded = new TextDecoder().decode(body);
 		const parsed: unknown = JSON.parse(decoded);
-		const processed = processContentsPayload(parsed, route);
+		const processed = processContentsPayload(parsed, route, commit);
 		if (!("ok" in processed) || processed.ok !== true) {
 			return {
 				error: {
@@ -68,6 +75,10 @@ export type ProcessedContents =
 			path: string;
 			ref?: string;
 			sha: string;
+			commitSha: string;
+			commitMessage: string;
+			commitDate: string | null;
+			blobUrl: string;
 			language: string | null;
 			content: string;
 			startLine: number;
@@ -79,6 +90,7 @@ export type ProcessedContents =
 function processContentsPayload(
 	value: unknown,
 	route: GhcRoute & { kind: "contents" },
+	commit?: CommitMeta,
 ): ProcessedContents | { ok: false; status: number; message: string } {
 	if (!isRecord(value)) {
 		return { ok: false, status: 502, message: "Invalid GitHub contents payload." };
@@ -119,13 +131,21 @@ function processContentsPayload(
 	}
 
 	const slice = lines.slice(startLine - 1, endLine).join("\n");
-	const sha = typeof value.sha === "string" ? value.sha : "";
+	const blobSha = typeof value.sha === "string" ? value.sha : "";
+	const commitSha = commit?.sha ?? blobSha;
+	const lineHash =
+		startLine === endLine ? `#L${startLine}` : `#L${startLine}-L${endLine}`;
+	const blobUrl = `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${route.path}${lineHash}`;
 
 	return {
 		ok: true,
 		path: route.path,
 		ref: route.ref,
-		sha,
+		sha: blobSha,
+		commitSha,
+		commitMessage: commit?.message ?? "Commit details unavailable",
+		commitDate: commit?.date ?? null,
+		blobUrl,
 		language: guessLanguage(route.path),
 		content: slice,
 		startLine,

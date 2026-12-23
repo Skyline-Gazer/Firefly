@@ -6,6 +6,7 @@ import fileSnapshots from "../constants/github-file-snapshots.json" with {
 import { isValidGithubRepository } from "../utils/github-card-utils.ts";
 import { fileRouteIds } from "../utils/github-ghc-lookup.ts";
 import { isValidRef, validateRepoPath } from "../ghc/path-validation.ts";
+import { fileSnapshotKey } from "../ghc/snapshot-keys.ts";
 
 function parseLineRange(lines) {
 	if (!lines?.trim()) return {};
@@ -31,17 +32,6 @@ function parseLineRange(lines) {
 		return { startLine: start, endLine: end };
 	}
 	return null;
-}
-
-function snapshotKey(repo, filePath, ref) {
-	return `${repo.toLowerCase()}|${filePath}|${ref ?? ""}`;
-}
-
-function sliceLines(content, startLine, endLine) {
-	const lines = content.split("\n");
-	const start = Math.max(1, startLine ?? 1);
-	const end = Math.min(lines.length, endLine ?? lines.length);
-	return lines.slice(start - 1, end).join("\n");
 }
 
 function escapeHtml(text) {
@@ -88,18 +78,16 @@ export function GithubFileCardComponent(properties, children) {
 	);
 	const cardId = `GF${Math.random().toString(36).slice(-6)}`;
 	const [owner, name] = repo.split("/");
-	const githubUrl = `https://github.com/${owner}/${name}/blob/${ref ?? "HEAD"}/${filePath}`;
+	const startLine = lineRange.startLine ?? 1;
+	const endLine = lineRange.endLine ?? startLine;
+	const snapKey = fileSnapshotKey(repo, filePath, ref, startLine, endLine);
+	const snap = fileSnapshots[snapKey] ?? null;
+	const githubUrl =
+		snap?.blobUrl ??
+		`https://github.com/${owner}/${name}/blob/${ref ?? "HEAD"}/${filePath}`;
 
-	const snap =
-		fileSnapshots[snapshotKey(repo, filePath, ref)] ?? null;
 	const codeText =
-		snap?.content != null
-			? sliceLines(
-					snap.content,
-					lineRange.startLine,
-					lineRange.endLine,
-				)
-			: "File preview unavailable";
+		snap?.content != null ? snap.content : "File preview unavailable";
 
 	const metaCommit =
 		snap?.commitMessage != null
@@ -113,12 +101,7 @@ export function GithubFileCardComponent(properties, children) {
 			"data-repo": repo,
 			"data-path": filePath,
 			...(ref ? { "data-ref": ref } : {}),
-			...(ids
-				? {
-						"data-ghc-contents": ids.contentsId,
-						"data-ghc-commits": ids.commitsId,
-					}
-				: {}),
+			...(ids ? { "data-ghc-contents": ids.contentsId } : {}),
 			"data-github-url": githubUrl,
 			...(lineRange.startLine
 				? {

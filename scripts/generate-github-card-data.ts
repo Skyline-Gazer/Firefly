@@ -2,6 +2,10 @@ import fs from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
 import { isValidGithubRepository } from "../src/utils/github-card-utils";
+import {
+	fetchPublicRepoJson,
+	isBuildAccessFailure,
+} from "./github-build-api";
 
 const OUTPUT_FILE = "src/constants/github-card-data.json";
 const CONTENT_GLOB = "src/content/**/*.{md,mdx}";
@@ -44,27 +48,20 @@ async function findRepositories(): Promise<Map<string, string>> {
 
 async function fetchRepositoryData(repo: string): Promise<GithubCardData> {
 	const [owner, name] = repo.split("/");
-	const headers: Record<string, string> = {
-		Accept: "application/vnd.github+json",
-		"X-GitHub-Api-Version": "2022-11-28",
-	};
-	const token = process.env.GITHUB_TOKEN?.trim();
-	if (token) headers.Authorization = `Bearer ${token}`;
-
-	const response = await fetch(
-		`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`,
-		{
-			headers,
-			signal: AbortSignal.timeout(5000),
-		},
-	);
+	const response = await fetchPublicRepoJson(owner, name);
 	if (!response.ok) {
-		throw new Error(
-			`GitHub API returned ${response.status}${response.statusText ? ` ${response.statusText}` : ""}`,
-		);
+		throw new Error(`GitHub API returned ${response.status}`);
 	}
 
-	const data = await response.json();
+	const data = response.data;
+	const ownerMeta =
+		typeof data.owner === "object" && data.owner !== null
+			? (data.owner as Record<string, unknown>)
+			: null;
+	const license =
+		typeof data.license === "object" && data.license !== null
+			? (data.license as Record<string, unknown>)
+			: null;
 	return {
 		description:
 			typeof data.description === "string"
@@ -72,9 +69,11 @@ async function fetchRepositoryData(repo: string): Promise<GithubCardData> {
 				: null,
 		language: typeof data.language === "string" ? data.language : null,
 		avatarUrl:
-			typeof data.owner?.avatar_url === "string" ? data.owner.avatar_url : null,
+			typeof ownerMeta?.avatar_url === "string"
+				? ownerMeta.avatar_url
+				: null,
 		license:
-			typeof data.license?.spdx_id === "string" ? data.license.spdx_id : null,
+			typeof license?.spdx_id === "string" ? license.spdx_id : null,
 	};
 }
 
@@ -89,7 +88,14 @@ async function main() {
 			nextCache[cacheKey] = await fetchRepositoryData(repo);
 			updated++;
 		} catch (error) {
-			if (existingCache[cacheKey]) {
+			const status =
+				error instanceof Error && /returned (\d+)/.test(error.message)
+					? Number(/returned (\d+)/.exec(error.message)?.[1])
+					: 0;
+			if (
+				existingCache[cacheKey] &&
+				!isBuildAccessFailure(status)
+			) {
 				nextCache[cacheKey] = existingCache[cacheKey];
 				console.warn(
 					`[GITHUB-CARD] Failed to refresh ${repo}; keeping cached data.`,

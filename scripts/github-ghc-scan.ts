@@ -107,13 +107,6 @@ export async function collectGhcRoutes(): Promise<GhcRoute[]> {
 					: {}),
 			};
 			addRoute(contentsRoute);
-			addRoute({
-				kind: "commits",
-				owner,
-				repo: name,
-				path: filePath,
-				sha: ref,
-			});
 		}
 	}
 

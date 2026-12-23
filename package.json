@@ -13,6 +13,7 @@
     "build": "npx tsx scripts/generate-github-ghc-manifest.ts && npx tsx scripts/generate-github-card-data.ts && npx tsx scripts/generate-github-file-snapshots.ts && npx tsx scripts/generate-lqips.ts && astro build --force && npx tsx scripts/write-cloudflare-routes.ts && npx tsx scripts/subset-fonts.ts && npx tsx scripts/minify-inline-scripts.ts && npx tsx scripts/run-pagefind.ts",
     "test": "vitest run",
     "test:ghc": "vitest run src/ghc",
+    "pages:dev": "npx tsx scripts/pages-dev.ts",
     "preview": "astro preview",
     "astro": "astro",
     "type-check": "tsc --noEmit --isolatedDeclarations",

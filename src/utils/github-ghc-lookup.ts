@@ -32,7 +32,7 @@ export function fileRouteIds(
 	ref?: string,
 	startLine?: number,
 	endLine?: number,
-): { contentsId: string; commitsId: string } | null {
+): { contentsId: string } | null {
 	const [owner, name] = repo.split("/");
 	if (!owner || !name) return null;
 	const contentsId = resourceIdForRoute({
@@ -44,15 +44,8 @@ export function fileRouteIds(
 		startLine,
 		endLine,
 	});
-	const commitsId = resourceIdForRoute({
-		kind: "commits",
-		owner,
-		repo: name,
-		path: filePath,
-		sha: ref,
-	});
-	if (!whitelist.resources[contentsId] || !whitelist.resources[commitsId]) {
+	if (!whitelist.resources[contentsId]) {
 		return null;
 	}
-	return { contentsId, commitsId };
+	return { contentsId };
 }

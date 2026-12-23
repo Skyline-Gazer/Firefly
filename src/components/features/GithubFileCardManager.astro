@@ -8,15 +8,14 @@
     ok: true;
     content: string;
     sha: string;
+    commitSha: string;
+    commitMessage: string;
+    commitDate: string | null;
+    blobUrl: string;
     language: string | null;
     startLine: number;
     endLine: number;
   };
-
-  type CommitsPayload = Array<{
-    sha: string;
-    commit?: { message?: string; author?: { date?: string } };
-  }>;
 
   function readCache<T>(key: string): T | null {
     try {
@@ -58,39 +57,31 @@
 
   function enhanceCard(card: HTMLElement): void {
     const contentsId = card.getAttribute("data-ghc-contents");
-    const commitsId = card.getAttribute("data-ghc-commits");
     if (!contentsId) return;
 
     const code = card.querySelector(".gfc-code");
     const msg = card.querySelector(".gfc-commit-msg");
+    const pathLink = card.querySelector<HTMLAnchorElement>(".gfc-path");
 
-    const apply = (contents: ContentsPayload, commits: CommitsPayload | null) => {
+    const apply = (contents: ContentsPayload) => {
       if (code) code.textContent = contents.content;
-      if (commits?.[0]?.commit?.message && msg) {
-        msg.textContent = commits[0].commit.message.split("\n")[0];
-      }
+      if (msg) msg.textContent = contents.commitMessage.split("\n")[0];
+      if (pathLink && contents.blobUrl) pathLink.href = contents.blobUrl;
       card.classList.remove("fetch-waiting", "fetch-error");
     };
 
-    const cachedContents = readCache<ContentsPayload>(contentsId);
-    const cachedCommits = commitsId
-      ? readCache<CommitsPayload>(commitsId)
-      : null;
-    if (cachedContents) {
-      apply(cachedContents, cachedCommits);
+    const cached = readCache<ContentsPayload>(contentsId);
+    if (cached) {
+      apply(cached);
       return;
     }
 
     card.classList.add("fetch-waiting");
-    Promise.all([
-      fetchGhc<ContentsPayload>(contentsId),
-      commitsId ? fetchGhc<CommitsPayload>(commitsId) : Promise.resolve(null),
-    ])
-      .then(([contents, commits]) => {
+    fetchGhc<ContentsPayload>(contentsId)
+      .then((contents) => {
         if (contents?.ok) {
           writeCache(contentsId, contents);
-          if (commits && commitsId) writeCache(commitsId, commits);
-          apply(contents, commits);
+          apply(contents);
         } else {
           card.classList.add("fetch-error");
         }

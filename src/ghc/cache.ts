@@ -1,5 +1,11 @@
+import { fetchContentsBundle } from "./contents-bundle";
 import { fetchGithub } from "./github";
+import type { CommitMeta } from "./contents-bundle";
 import { normalizeUpstreamBody } from "./normalize";
+import {
+	canServeStaleFallback,
+	isAccessDeniedStatus,
+} from "./public-access";
 import { applyBrowserCache, jsonError } from "./response";
 import { routeToCacheParts } from "./route-parts";
 import { BROWSER_MAX_AGE_SECONDS, getTtlPolicy } from "./ttl";
@@ -15,6 +21,7 @@ export type CacheEnvelope = {
 	cachedAt: number;
 	freshUntil: number;
 	staleUntil: number;
+	commitSha?: string;
 };
 
 const INTERNAL_CACHE_ORIGIN = "https://firefly-ghc.internal";
@@ -22,7 +29,8 @@ const MAX_JSON_BYTES = 1_000_000;
 const MAX_AVATAR_BYTES = 512_000;
 
 export function buildCacheKey(route: GhcRoute): string {
-	return ["ghc", "v1", ...routeToCacheParts(route)]
+	const parts = routeToCacheParts(route);
+	return ["ghc", "v2", ...parts]
 		.map((part) => encodeURIComponent(part))
 		.join(":");
 }
@@ -33,9 +41,9 @@ export async function handleCachedRoute(
 	ctx: { waitUntil: (p: Promise<unknown>) => void },
 	route: GhcRoute,
 ): Promise<Response> {
-	const cacheKey = buildCacheKey(route);
+	const lookupKey = buildCacheKey(route);
 	const l1Request = new Request(
-		`${INTERNAL_CACHE_ORIGIN}/${encodeURIComponent(cacheKey)}`,
+		`${INTERNAL_CACHE_ORIGIN}/${encodeURIComponent(lookupKey)}`,
 	);
 	const cached = await caches.default.match(l1Request);
 	if (cached) {
@@ -46,28 +54,28 @@ export async function handleCachedRoute(
 	const kv = env.GITHUB_CACHE;
 	let envelope: CacheEnvelope | null = null;
 	if (kv) {
-		const raw = await kv.get(cacheKey, "json");
+		const raw = await kv.get(lookupKey, "json");
 		if (isCacheEnvelope(raw)) envelope = raw;
 	}
 
 	if (envelope && envelope.freshUntil > now) {
-		const response = envelopeToResponse(envelope, "HIT-KV", cacheKey);
-		ctx.waitUntil(putL1(l1Request, envelope, cacheKey));
+		const response = envelopeToResponse(envelope, "HIT-KV", lookupKey);
+		ctx.waitUntil(putL1(l1Request, envelope, lookupKey));
 		return response;
 	}
 
 	if (envelope && envelope.staleUntil > now) {
 		ctx.waitUntil(
-			refreshCache(request, env, route, cacheKey, l1Request, envelope),
+			refreshCache(request, env, route, lookupKey, l1Request, envelope),
 		);
-		return envelopeToResponse(envelope, "STALE", cacheKey);
+		return envelopeToResponse(envelope, "STALE", lookupKey);
 	}
 
 	return refreshCache(
 		request,
 		env,
 		route,
-		cacheKey,
+		lookupKey,
 		l1Request,
 		envelope ?? undefined,
 	);
@@ -77,17 +85,39 @@ async function refreshCache(
 	request: Request,
 	env: GhcBindings,
 	route: GhcRoute,
-	cacheKey: string,
+	lookupKey: string,
 	l1Request: Request,
 	fallback?: CacheEnvelope,
 ): Promise<Response> {
 	try {
-		const upstream = await fetchGithub(route, env);
+		let upstream: Response;
+		let commit: CommitMeta | undefined;
+
+		if (route.kind === "contents") {
+			const bundle = await fetchContentsBundle(route, env);
+			if (!bundle.ok) {
+				await purgeStored(env, lookupKey, l1Request);
+				if (
+					fallback &&
+					canServeStaleFallback(bundle.status, route) &&
+					!isAccessDeniedStatus(bundle.status, route)
+				) {
+					return envelopeToResponse(fallback, "STALE", lookupKey);
+				}
+				return upstreamErrorResponse(bundle.status);
+			}
+			commit = bundle.commit;
+			upstream = bundle.contentsResponse;
+		} else {
+			upstream = await fetchGithub(route, env);
+		}
+
 		const ttl = getTtlPolicy(route, upstream.status);
 
-		if (!ttl.cacheable) {
-			if (fallback) {
-				return envelopeToResponse(fallback, "STALE", cacheKey);
+		if (!ttl.cacheable || isAccessDeniedStatus(upstream.status, route)) {
+			await purgeStored(env, lookupKey, l1Request);
+			if (fallback && canServeStaleFallback(upstream.status, route)) {
+				return envelopeToResponse(fallback, "STALE", lookupKey);
 			}
 			return upstreamErrorResponse(upstream.status);
 		}
@@ -97,23 +127,36 @@ async function refreshCache(
 			route,
 			request,
 			ttl,
+			commit,
 		);
 		if (!envelope) {
-			if (fallback) return envelopeToResponse(fallback, "STALE", cacheKey);
+			await purgeStored(env, lookupKey, l1Request);
+			if (upstream.ok && route.kind === "repo") {
+				return jsonError(403, "Only public repositories may be published.");
+			}
+			if (
+				fallback &&
+				canServeStaleFallback(502, route) &&
+				!(upstream.ok && route.kind === "contents")
+			) {
+				return envelopeToResponse(fallback, "STALE", lookupKey);
+			}
 			return jsonError(502, "Failed to normalize upstream response.");
 		}
 
+		envelope.commitSha = commit?.sha;
+
 		const kv = env.GITHUB_CACHE;
 		if (kv) {
-			await kv.put(cacheKey, JSON.stringify(envelope), {
+			await kv.put(lookupKey, JSON.stringify(envelope), {
 				expirationTtl: ttl.freshSeconds + ttl.staleSeconds,
 			});
 		}
-		await putL1(l1Request, envelope, cacheKey);
-		return envelopeToResponse(envelope, "MISS", cacheKey);
+		await putL1(l1Request, envelope, lookupKey);
+		return envelopeToResponse(envelope, "MISS", lookupKey);
 	} catch {
-		if (fallback) {
-			return envelopeToResponse(fallback, "STALE", cacheKey);
+		if (fallback && canServeStaleFallback(504, route)) {
+			return envelopeToResponse(fallback, "STALE", lookupKey);
 		}
 		return jsonError(
 			504,
@@ -122,11 +165,23 @@ async function refreshCache(
 	}
 }
 
+async function purgeStored(
+	env: GhcBindings,
+	key: string,
+	l1Request: Request,
+): Promise<void> {
+	await caches.default.delete(l1Request);
+	if (env.GITHUB_CACHE) {
+		await env.GITHUB_CACHE.delete(key);
+	}
+}
+
 async function upstreamToEnvelope(
 	upstream: Response,
 	route: GhcRoute,
 	request: Request,
 	ttl: { freshSeconds: number; staleSeconds: number },
+	commit?: CommitMeta,
 ): Promise<CacheEnvelope | null> {
 	const maxBytes = route.kind === "avatar" ? MAX_AVATAR_BYTES : MAX_JSON_BYTES;
 	const body = await readBoundedBody(upstream, maxBytes);
@@ -141,6 +196,7 @@ async function upstreamToEnvelope(
 		body,
 		contentType,
 		new URL(request.url).origin,
+		commit,
 	);
 
 	if ("error" in normalized) {
@@ -206,6 +262,9 @@ function envelopeToResponse(
 		cacheStatus,
 		cacheKey,
 	);
+	if (envelope.commitSha) {
+		headers.set("X-GHC-Commit-Sha", envelope.commitSha);
+	}
 
 	const body = decodeBody(envelope);
 	return new Response(body as BodyInit, {

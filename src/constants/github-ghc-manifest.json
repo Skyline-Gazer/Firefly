@@ -37,15 +37,6 @@
 				"path": "wrangler.jsonc",
 				"ref": "dev"
 			}
-		},
-		"c8404713105f27dc5": {
-			"route": {
-				"kind": "commits",
-				"owner": "Skyline-Gazer",
-				"repo": "Firefly",
-				"path": "wrangler.jsonc",
-				"sha": "dev"
-			}
 		}
 	}
 }

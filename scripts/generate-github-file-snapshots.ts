@@ -1,48 +1,72 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import { fileSnapshotKey } from "../src/ghc/snapshot-keys";
+import { isLikelyBinaryText, MAX_FILE_BYTES } from "../src/ghc/path-validation";
+import type { GhcRoute } from "../src/ghc/types";
 import { collectGhcRoutes } from "./github-ghc-scan";
+import {
+	fetchPublicRepoJson,
+	githubHeaders,
+	isBuildAccessFailure,
+} from "./github-build-api";
 
 const OUTPUT = "src/constants/github-file-snapshots.json";
-const MAX_BYTES = 256 * 1024;
 
 type FileSnapshot = {
 	repo: string;
 	path: string;
 	ref?: string;
-	sha: string;
+	startLine: number;
+	endLine: number;
+	commitSha: string;
 	content: string;
 	language: string | null;
 	commitMessage: string | null;
 	commitDate: string | null;
+	blobUrl: string;
 };
 
 type SnapshotCache = Record<string, FileSnapshot>;
 
-function snapshotKey(
-	repo: string,
-	filePath: string,
-	ref: string | undefined,
+function sliceLines(
+	content: string,
+	startLine: number,
+	endLine: number,
 ): string {
-	return `${repo.toLowerCase()}|${filePath}|${ref ?? ""}`;
+	const lines = content.split("\n");
+	return lines.slice(startLine - 1, endLine).join("\n");
 }
 
-async function fetchFileSnapshot(
-	owner: string,
-	repo: string,
-	filePath: string,
-	ref?: string,
+async function fetchBundleSnapshot(
+	route: GhcRoute & { kind: "contents" },
 ): Promise<FileSnapshot | null> {
-	const headers: Record<string, string> = {
-		Accept: "application/vnd.github+json",
-		"X-GitHub-Api-Version": "2022-11-28",
-	};
-	const token = process.env.GITHUB_TOKEN?.trim();
-	if (token) headers.Authorization = `Bearer ${token}`;
+	const pub = await fetchPublicRepoJson(route.owner, route.repo);
+	if (!pub.ok) return null;
+
+	const headers = githubHeaders();
+	const commitsUrl = new URL(
+		`https://api.github.com/repos/${encodeURIComponent(route.owner)}/${encodeURIComponent(route.repo)}/commits`,
+	);
+	commitsUrl.searchParams.set("path", route.path);
+	commitsUrl.searchParams.set("per_page", "1");
+	if (route.ref) commitsUrl.searchParams.set("sha", route.ref);
+
+	const commitsRes = await fetch(commitsUrl, {
+		headers,
+		signal: AbortSignal.timeout(8000),
+	});
+	if (!commitsRes.ok) return null;
+
+	const commits = await commitsRes.json();
+	const latest = Array.isArray(commits) ? commits[0] : null;
+	const commitSha =
+		latest && typeof latest.sha === "string" ? latest.sha : "";
+	if (!commitSha) return null;
 
 	const contentsUrl = new URL(
-		`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/contents/${filePath.split("/").map(encodeURIComponent).join("/")}`,
+		`https://api.github.com/repos/${encodeURIComponent(route.owner)}/${encodeURIComponent(route.repo)}/contents/${route.path.split("/").map(encodeURIComponent).join("/")}`,
 	);
-	if (ref) contentsUrl.searchParams.set("ref", ref);
+	contentsUrl.searchParams.set("ref", commitSha);
 
 	const contentsRes = await fetch(contentsUrl, {
 		headers,
@@ -60,45 +84,44 @@ async function fetchFileSnapshot(
 	}
 
 	const raw = Buffer.from(payload.content.replace(/\n/g, ""), "base64");
-	if (raw.byteLength > MAX_BYTES) return null;
+	if (raw.byteLength > MAX_FILE_BYTES) return null;
 
-	const content = raw.toString("utf-8");
-	if (content.includes("\u0000")) return null;
+	const fullText = raw.toString("utf-8");
+	if (isLikelyBinaryText(fullText)) return null;
 
-	const commitsUrl = new URL(
-		`https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(repo)}/commits`,
-	);
-	commitsUrl.searchParams.set("path", filePath);
-	commitsUrl.searchParams.set("per_page", "1");
-	if (ref) commitsUrl.searchParams.set("sha", ref);
+	const startLine = route.startLine ?? 1;
+	const totalLines = fullText.split("\n").length;
+	const hasRange =
+		route.startLine !== undefined || route.endLine !== undefined;
+	const endLine = hasRange
+		? (route.endLine ?? route.startLine ?? startLine)
+		: totalLines;
+	const content = sliceLines(fullText, startLine, endLine);
 
-	let commitMessage: string | null = null;
-	let commitDate: string | null = null;
-	try {
-		const commitsRes = await fetch(commitsUrl, { headers, signal: AbortSignal.timeout(8000) });
-		if (commitsRes.ok) {
-			const commits = await commitsRes.json();
-			const latest = Array.isArray(commits) ? commits[0] : null;
-			if (latest?.commit?.message) {
-				commitMessage = String(latest.commit.message).split("\n")[0];
-			}
-			if (latest?.commit?.author?.date) {
-				commitDate = String(latest.commit.author.date);
-			}
-		}
-	} catch {
-		// non-fatal
-	}
+	const message =
+		typeof latest.commit?.message === "string"
+			? latest.commit.message.split("\n")[0]
+			: null;
+	const commitDate =
+		typeof latest.commit?.author?.date === "string"
+			? latest.commit.author.date
+			: null;
+
+	const lineHash =
+		startLine === endLine ? `#L${startLine}` : `#L${startLine}-L${endLine}`;
 
 	return {
-		repo: `${owner}/${repo}`,
-		path: filePath,
-		ref,
-		sha: typeof payload.sha === "string" ? payload.sha : "",
+		repo: `${route.owner}/${route.repo}`,
+		path: route.path,
+		ref: route.ref,
+		startLine,
+		endLine,
+		commitSha,
 		content,
 		language: null,
-		commitMessage,
+		commitMessage: message,
 		commitDate,
+		blobUrl: `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${route.path}${lineHash}`,
 	};
 }
 
@@ -114,44 +137,44 @@ async function main() {
 	const existing = await readCache();
 	const routes = await collectGhcRoutes();
 	const next: SnapshotCache = {};
-	const fileRoutes = new Map<string, { owner: string; repo: string; path: string; ref?: string }>();
 
 	for (const route of routes) {
 		if (route.kind !== "contents") continue;
-		if (route.startLine || route.endLine) continue;
-		const key = snapshotKey(
+
+		const key = fileSnapshotKey(
 			`${route.owner}/${route.repo}`,
 			route.path,
 			route.ref,
+			route.startLine,
+			route.endLine,
 		);
-		if (!fileRoutes.has(key)) {
-			fileRoutes.set(key, {
-				owner: route.owner,
-				repo: route.repo,
-				path: route.path,
-				ref: route.ref,
-			});
-		}
-	}
 
-	for (const [key, item] of fileRoutes) {
 		try {
-			const snapshot = await fetchFileSnapshot(
-				item.owner,
-				item.repo,
-				item.path,
-				item.ref,
-			);
+			const snapshot = await fetchBundleSnapshot(route);
 			if (snapshot) {
 				next[key] = snapshot;
 			} else if (existing[key]) {
-				next[key] = existing[key];
-				console.warn(`[GHC-FILE] Keeping stale snapshot for ${key}`);
+				const pub = await fetchPublicRepoJson(route.owner, route.repo);
+				if (pub.ok) {
+					next[key] = existing[key];
+					console.warn(`[GHC-FILE] Keeping prior snapshot for ${key}`);
+				} else if (isBuildAccessFailure(pub.status)) {
+					console.warn(
+						`[GHC-FILE] Dropping snapshot for ${key} after access failure (${pub.status}).`,
+					);
+				}
 			}
 		} catch (error) {
 			if (existing[key]) {
-				next[key] = existing[key];
-				console.warn(`[GHC-FILE] Refresh failed for ${key}`, error);
+				const pub = await fetchPublicRepoJson(route.owner, route.repo);
+				if (pub.ok) {
+					next[key] = existing[key];
+					console.warn(`[GHC-FILE] Refresh failed for ${key}`, error);
+				} else if (isBuildAccessFailure(pub.status)) {
+					console.warn(
+						`[GHC-FILE] Dropping snapshot for ${key} after access failure.`,
+					);
+				}
 			}
 		}
 	}
