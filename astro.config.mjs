@@ -1,3 +1,4 @@
+import { execFileSync } from "node:child_process";
 import { setMaxListeners } from "node:events";
 import cloudflare from "@astrojs/cloudflare";
 import { unified } from "@astrojs/markdown-remark";
@@ -57,6 +58,26 @@ import { collectUsedFontCssVars } from "./src/utils/fontHelper";
 
 if (process.env.NODE_ENV === "development") {
 	setMaxListeners(20);
+}
+
+function getCommitSha() {
+	const valid = (value) => /^[0-9a-f]{40}$/i.test(value ?? "");
+	const sha = [
+		process.env.CF_PAGES_COMMIT_SHA,
+		process.env.WORKERS_CI_COMMIT_SHA,
+		process.env.VERCEL_GIT_COMMIT_SHA,
+		process.env.GITHUB_SHA,
+	].find(valid);
+	if (sha) return sha;
+	try {
+		const head = execFileSync("git", ["rev-parse", "HEAD"], {
+			encoding: "utf8",
+			stdio: ["ignore", "pipe", "ignore"],
+		}).trim();
+		return valid(head) ? head : "";
+	} catch {
+		return "";
+	}
 }
 
 const adapter = process.env.CF_WORKERS
@@ -326,6 +347,7 @@ export default defineConfig({
 		}),
 	},
 	vite: {
+		define: { "import.meta.env.PUBLIC_SHIGURE_COMMIT": JSON.stringify(getCommitSha().slice(0, 7)) },
 		plugins: [tailwindcss()],
 		server: {
 			watch: {

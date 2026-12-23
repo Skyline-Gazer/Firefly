@@ -224,7 +224,7 @@ export type SiteConfig = {
 		noReferrerDomains?: string[];
 	};
 
-	// 订阅 (RSS / Atom) 配置
+	// 订阅 (RSS) 配置
 	feed?: {
 		/**
 		 * 订阅条目内容模式：

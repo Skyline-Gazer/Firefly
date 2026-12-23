@@ -221,15 +221,6 @@ export const es: Translation = {
 	[Key.rssCopied]: "¡Enlace RSS copiado al portapapeles!",
 	[Key.rssCopyFailed]: "No se ha podido copiar; copia el enlace manualmente",
 
-	// Atom Page
-	[Key.atom]: "Feed Atom",
-	[Key.atomDescription]: "Suscríbete para recibir las últimas novedades",
-	[Key.atomSubtitle]:
-		"Suscríbete por Atom para recibir al instante los últimos artículos y novedades",
-	[Key.atomLink]: "Enlace Atom",
-	[Key.atomCopyToReader]: "Copia el enlace en tu lector Atom",
-	[Key.atomCopied]: "¡Enlace Atom copiado al portapapeles!",
-
 	// Last Modified Time Card
 	[Key.lastModifiedPrefix]: "Última actualización: ",
 	[Key.lastModifiedOutdated]: "Parte del contenido puede estar desactualizado",
