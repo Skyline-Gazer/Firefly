@@ -88,7 +88,7 @@ const fullscreenLayout = backgroundWallpaper.fullscreen?.layout ?? "classic";
 // 之所以不复用 #navbar 上的 --navbar-glass-blur：
 // setting-utils.ts 的 updateNavbarTransparency() 会在切到 overlay / none 模式时
 // 把它清成 0px；这里放到 :root 上，同时也能让不在导航栏 DOM 内的
-// .float-panel（#translate-panel、#mobile-toc-panel）继承到。
+// .float-panel（如 #mobile-toc-panel）继承到。
 const NAVBAR_PANEL_MIN_BLUR = 2;
 const navbarPanelBlur = Math.max(
 	backgroundWallpaper.banner?.navbar?.blur ?? 20,

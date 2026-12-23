@@ -226,9 +226,4 @@
     requestAnimationFrame(setup);
   });
   document.addEventListener("swup:visit:start", cleanupFancybox);
-
-  // 加密文章解密后重新绑定灯箱
-  document.addEventListener("password:decrypted", () => {
-    setTimeout(setup, 200);
-  });
 </script>

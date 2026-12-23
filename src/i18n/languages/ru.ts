@@ -364,15 +364,6 @@ export const ru: Translation = {
 	[Key.codeCollapsibleExpanded]: "Блок кода развернут",
 	[Key.codeCollapsibleCollapsed]: "Блок кода свернут",
 
-	// Защита паролем
-	[Key.passwordProtected]: "Защищено паролем",
-	[Key.passwordProtectedDesc]:
-		"Этот контент защищён паролем. Пожалуйста, введите пароль для просмотра.",
-	[Key.passwordHint]: "Подсказка",
-	[Key.passwordPlaceholder]: "Введите пароль",
-	[Key.passwordSubmit]: "Разблокировать",
-	[Key.passwordError]: "Неверный пароль, попробуйте снова.",
-
 	// Чтение без отвлечений
 	[Key.immersiveReading]: "Чтение без отвлечений",
 	[Key.enterImmersiveReading]: "Войти в режим чтения",

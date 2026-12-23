@@ -356,14 +356,6 @@ export const zh_TW: Translation = {
 	[Key.codeCollapsibleExpanded]: "代碼區塊已展開",
 	[Key.codeCollapsibleCollapsed]: "代碼區塊已折疊",
 
-	// 密碼保護
-	[Key.passwordProtected]: "密碼保護",
-	[Key.passwordProtectedDesc]: "此內容已被密碼保護，請輸入密碼查看。",
-	[Key.passwordHint]: "提示",
-	[Key.passwordPlaceholder]: "請輸入密碼",
-	[Key.passwordSubmit]: "解鎖",
-	[Key.passwordError]: "密碼錯誤，請重試。",
-
 	// 沉浸閱讀
 	[Key.immersiveReading]: "沉浸閱讀",
 	[Key.enterImmersiveReading]: "進入沉浸閱讀",

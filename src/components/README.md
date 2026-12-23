@@ -48,7 +48,7 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `ButtonLink.astro` - 链接按钮
 - `ButtonTag.astro` - 标签按钮
 - `DropdownItem.astro` / `.svelte` - 下拉选项
-- `DropdownPanel.astro` / `.svelte` - 下拉面板容器
+- `DropdownPanel.astro` - 下拉面板容器
 - `FloatingButton.astro` - 悬浮按钮基础组件
 - `Icon.svelte` - 图标组件（带加载状态和错误处理）
 - `WidgetLayout.astro` - 小部件布局容器
@@ -90,9 +90,6 @@ Firefly 项目中所有可复用组件的集中管理。组件按照功能和职
 - `FancyboxManager.astro` - Fancybox 图片查看器管理
 - `FontSetup.astro` - 字体加载和管理（基于 Astro Font API）
 - `KatexManager.astro` - Katex 数学公式渲染管理
-
-**功能组件**
-- `EncryptedContent.astro` - 加密内容组件
 
 ### 📃 pages/ - 页面特定组件
 
