@@ -13,6 +13,7 @@ type PostData = {
 	tags: string[];
 	category: string | null;
 	lang: string;
+	translationKey?: string;
 	pinned: boolean;
 	author: string;
 	sourceLink: string;
@@ -63,6 +64,7 @@ const postsCollection: ContentCollection<PostData> = defineCollection({
 		tags: z.array(z.string()).optional().default([]),
 		category: z.string().optional().nullable().default(""),
 		lang: z.string().optional().default(""),
+		translationKey: z.string().trim().optional(),
 		pinned: z.boolean().optional().default(false),
 		author: z.string().optional().default(""),
 		sourceLink: z.string().optional().default(""),
