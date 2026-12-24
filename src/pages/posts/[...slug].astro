@@ -1,4 +1,6 @@
 ---
+import ArticleLanguages from "@/components/common/ArticleLanguages.astro";
+import { groupTranslations } from "@/utils/article-translations";
 import { render } from "astro:content";
 import Comment from "@components/comment/index.astro";
 import Markdown from "@components/common/Markdown.astro";
@@ -54,17 +56,24 @@ const showPostActionCard = siteConfig.post.share || showSponsorButton;
 
 export async function getStaticPaths() {
 	const blogEntries = await getSortedPosts();
+	const groups = groupTranslations(blogEntries, siteConfig.lang);
 	return blogEntries.map((entry) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
 		const slug = removeFileExtension(entry.id);
 		return {
 			params: { slug },
-			props: { entry },
+			props: { entry, translations: groups.get(entry.id) ?? [] },
 		};
 	});
 }
 
-const { entry } = Astro.props;
+const { entry, translations } = Astro.props;
+const languageLinks = translations.map(({ id, locale, label }: { id: string; locale: string; label: string }) => ({
+	href: getPostUrlBySlug(id),
+	locale,
+	label,
+	current: id === entry.id,
+}));
 const { Content, headings } = await render(entry);
 
 const { remarkPluginFrontmatter } = await render(entry);
@@ -220,6 +229,11 @@ const seriesData = await getSeriesPosts(entry);
   bannerPostMeta={bannerPostMeta}
 >
   <!-- KaTeX 按需加载 - 仅在文章页面 -->
+  <Fragment slot="head">
+    {languageLinks.map(({ href, locale }: { href: string; locale: string }) => (
+      <link rel="alternate" hreflang={locale} href={new URL(href, Astro.site).href} />
+    ))}
+  </Fragment>
   <KatexManager slot="head" />
 
   <!-- og:article 结构化元数据 -->
@@ -409,6 +423,7 @@ const seriesData = await getSeriesPosts(entry);
         )
       }
 
+      {languageLinks.length > 1 && <ArticleLanguages links={languageLinks} />}
       <Markdown class="mb-6 markdown-content onload-animation">
         <Content />
       </Markdown>

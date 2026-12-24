@@ -1,0 +1,48 @@
+---
+interface Props {
+	links: { href: string; locale: string; label: string; current: boolean }[];
+}
+const { links } = Astro.props;
+---
+
+<article-languages class="mb-5 flex flex-wrap gap-3 text-sm" data-pagefind-ignore>
+	{links.map(({ href, locale, label, current }) => (
+		<a href={href} lang={locale} hreflang={locale} data-no-swup
+			aria-current={current ? "page" : undefined}
+			class={current ? "font-bold text-75" : "text-[var(--primary)] underline"}>
+			{label}
+		</a>
+	))}
+</article-languages>
+
+<script>
+	const key = "shigure.articleLanguage";
+	class ArticleLanguages extends HTMLElement {
+		connectedCallback() {
+			try {
+				const preferred = localStorage.getItem(key);
+				for (const link of this.querySelectorAll("a")) {
+					link.style.order = link.hreflang === preferred ? "-1" : "";
+				}
+			} catch {
+				// Links also work with storage disabled.
+			}
+			this.addEventListener("click", this.remember);
+		}
+		disconnectedCallback() {
+			this.removeEventListener("click", this.remember);
+		}
+		remember(event: MouseEvent) {
+			const link = event.target instanceof Element ? event.target.closest("a") : null;
+			if (!link) return;
+			try {
+				localStorage.setItem(key, link.hreflang);
+			} catch {
+				// Navigation must not depend on storage access.
+			}
+		}
+	}
+	if (!customElements.get("article-languages")) {
+		customElements.define("article-languages", ArticleLanguages);
+	}
+</script>
