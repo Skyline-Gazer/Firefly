@@ -1,4 +1,5 @@
 <script lang="ts">
+import ThemeColorPicker from "./ThemeColorPicker.svelte";
 import {
 	WALLPAPER_BANNER,
 	WALLPAPER_FULLSCREEN,
@@ -14,11 +15,9 @@ import {
 	getDefaultCardFollowThemeEnabled,
 	getDefaultFullscreenLayout,
 	getDefaultGradientEnabled,
-	getDefaultHue,
 	getDefaultOverlayBlur,
 	getDefaultOverlayCardOpacity,
 	getDefaultOverlayOpacity,
-	getHue,
 	getStoredBannerCarouselEnabled,
 	getStoredBannerTitleEnabled,
 	getStoredCardBorderEnabled,
@@ -35,7 +34,6 @@ import {
 	setCardFollowThemeEnabled,
 	setFullscreenLayout,
 	setGradientEnabled,
-	setHue,
 	setOverlayBlur,
 	setOverlayCardOpacity,
 	setOverlayOpacity,
@@ -65,8 +63,6 @@ type OverlaySliderItem = {
 
 type TabKey = "appearance" | "wallpaper";
 
-let hue = $state(getHue());
-const defaultHue = getDefaultHue();
 let wallpaperMode: WALLPAPER_MODE = $state(backgroundWallpaper.mode);
 const defaultWallpaperMode = backgroundWallpaper.mode;
 let fullscreenLayout: FullscreenWallpaperLayout = $state(
@@ -297,10 +293,6 @@ let hasVisibleOverlaySlider = $derived(
 	overlaySliderItems.some((item) => item.enabled),
 );
 
-function resetHue() {
-	hue = getDefaultHue();
-	requestAnimationFrame(refreshAllRangeProgress);
-}
 
 function resetWallpaperMode() {
 	wallpaperMode = defaultWallpaperMode;
@@ -578,11 +570,6 @@ onMount(() => {
 	};
 });
 
-$effect(() => {
-	if (hue || hue === 0) {
-		setHue(hue);
-	}
-});
 
 $effect(() => {
 	if (wallpaperMode === WALLPAPER_OVERLAY) {
@@ -638,26 +625,7 @@ $effect(() => {
 	{#if activeTab === "appearance"}
 		<!-- Theme Color Section -->
 		{#if showThemeColor}
-		<div class="">
-			<div class="section-title">
-				{i18n(I18nKey.themeColor)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
-						class:opacity-0={hue === defaultHue} class:pointer-events-none={hue === defaultHue}
-						disabled={hue === defaultHue} aria-hidden={hue === defaultHue ? "true" : undefined} onclick={resetHue}>
-					<div class="text-(--btn-content)">
-						<Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.75rem]"></Icon>
-					</div>
-				</button>
-				<div id="hueValue" class="transition bg-(--btn-regular-bg) rounded-md flex justify-center
-				font-bold items-center text-(--btn-content)">
-					{hue}
-				</div>
-			</div>
-			<div class="hue-slider-shell w-full h-6 px-1 bg-[oklch(0.80_0.10_0)] dark:bg-[oklch(0.70_0.10_0)] rounded-md select-none">
-				<input aria-label={i18n(I18nKey.themeColor)} type="range" min="0" max="360" bind:value={hue}
-					   class="slider" id="colorSlider" step="5" style="width: 100%">
-			</div>
-		</div>
+			<ThemeColorPicker label={i18n(I18nKey.themeColor)} />
 		{/if}
 
 		<!-- Layout Switch Section -->
