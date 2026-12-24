@@ -1,6 +1,5 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
-import path from "node:path";
 import sharp from "sharp";
 import * as fs from "node:fs";
 import type { APIContext, GetStaticPaths } from "astro";
@@ -87,37 +86,11 @@ async function makeBanner() {
 		]).png().toBuffer();
 }
 
-async function coverFor(post: Post | null) {
-	const src = post?.data.image?.trim();
-	if (!post || !src || src === "api" || src.startsWith("//")) return null;
-	try {
-		let input: Buffer;
-		if (/^https?:\/\//i.test(src)) {
-			const response = await fetch(src, { signal: AbortSignal.timeout(5000), redirect: "error" });
-			if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) return null;
-			input = Buffer.from(await response.arrayBuffer());
-		} else {
-			const root = src.startsWith("/") ? "public" : "src";
-			const file = src.startsWith("/")
-				? path.resolve(root, src.slice(1))
-				: path.resolve(path.dirname(post.filePath || "src/content/posts/index.md"), src);
-			const real = fs.realpathSync(file);
-			if (!real.startsWith(path.resolve(root) + path.sep) || !/\.(png|jpe?g|gif|avif|webp|svg)$/i.test(real)) return null;
-			input = fs.readFileSync(real);
-		}
-		return await sharp(input).rotate().resize(560, 630).png().toBuffer();
-	} catch {
-		console.warn("OG cover unavailable, using banner:", post.id);
-		return null;
-	}
-}
-
 export async function GET({
 	props,
 }: APIContext<{ post: Post | null }>): Promise<Response> {
 	const { post } = props;
-	const cover = await coverFor(post);
-	const image = cover ?? await (banner ??= makeBanner());
+	const image = await (banner ??= makeBanner());
 	const title = post?.data.title || siteConfig.title;
 	const host = new URL(siteConfig.site_url).hostname;
 	const brand = host.endsWith(".vercel.app") || host === "example.com" ? "" : host;
@@ -130,7 +103,7 @@ export async function GET({
 		: siteConfig.subtitle || siteConfig.description;
 	const units = Array.from(title).reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 0.6 : 1), 0);
 	const size = !post ? 106 : units > 28 ? 48 : units > 17 ? 60 : 76;
-	const ink = cover ? "#071638" : "#ffffff";
+	const ink = "#ffffff";
 
 	return new ImageResponse(
 		{
@@ -138,14 +111,14 @@ export async function GET({
 			props: {
 				style: {
 					width: 1200, height: 630, display: "flex", position: "relative",
-					backgroundColor: cover ? "#fffdf8" : "#041044",
+					backgroundColor: "#041044",
 					fontFamily: OG_FONT_FAMILY, color: ink,
 				},
 				children: [
 					{
 						type: "img",
 						props: {
-							src: "og-art", width: cover ? 560 : 1200, height: 630,
+							src: "og-art", width: 1200, height: 630,
 							style: { position: "absolute", right: 0, top: 0 },
 						},
 					},
@@ -155,13 +128,13 @@ export async function GET({
 							style: {
 								position: "absolute", left: 0, top: 0, zIndex: 1,
 								display: "flex", flexDirection: "column", justifyContent: "space-between",
-								width: cover ? 640 : 724, height: 630, padding: "60px 54px",
+								width: 724, height: 630, padding: "60px 54px",
 							},
 							children: [
 								{
 									type: "div",
 									props: {
-										style: { fontSize: 32, fontWeight: 800, color: cover ? "#164aff" : ink, height: 52, overflow: "hidden" },
+										style: { fontSize: 32, fontWeight: 800, color: ink, height: 52, overflow: "hidden" },
 										children: label,
 									},
 								},
