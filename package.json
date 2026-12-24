@@ -78,6 +78,7 @@
     "remark-admonition-to-blockquote-callout": "^1.0.0",
     "remark-directive": "^4.0.0",
     "remark-math": "^6.0.0",
+    "remark-parse": "^11.0.0",
     "remark-sectionize": "^2.1.0",
     "sanitize-html": "^2.18.2",
     "satteri": "^0.11.7",
@@ -88,6 +89,7 @@
     "takumi-js": "^2.22.1",
     "tsx": "^4.23.15",
     "typescript": "^6.0.3",
+    "unified": "^11.0.5",
     "unist-util-visit": "^5.2.0",
     "wrangler": "^4.166.0"
   },

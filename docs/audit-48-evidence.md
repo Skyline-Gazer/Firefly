@@ -6,8 +6,9 @@ Branch: `fix/audit-48-purge` · baseline `e41d0e6e`.
 
 | Suite | Count | Notes |
 |-------|------:|-------|
-| `pnpm test:ghc` | 58 | +normalize-failure stale guard, L1 purge on deny, avatar passthrough |
-| `src/utils/theme-color.test.ts` | (existing) | readable link accent |
+| `pnpm test` (vitest) | **84** | ghc (67) + utils (17); includes coalesce, AST scan, card clients |
+| `pnpm test:code-groups` (Playwright) | **34** | desktop + mobile; GitHub cards, audit regression, code-groups |
+| `src/utils/theme-color.test.ts` | 3 | readable link accent |
 
 ## Verification commands
 
@@ -26,4 +27,4 @@ pnpm build
 
 ## i18n key audit (#18)
 
-24 flagged keys include Bangumi/Sponsor/Pagination strings still referenced by **protected** pages (`bangumi.astro`, `sponsor.astro`, `Pagination.astro`, etc.) via `I18nKey.*` — **not removed**. Dead CSS `#hueValue` rule removed; `GithubCardManager` `done` set removed.
+Removed **24** enum entries from `I18nKey` and all locale maps (`en`, `es`, `ja`, `ko`, `ru`, `zh_CN`, `zh_TW`). Re-verified on PR #49 follow-up: `rg 'Key\\.(searchSummary|untitled|bangumiTitle|…)'` over `src/` is empty — no component imports the deleted keys. Bangumi/Sponsor/Pagination **remaining** keys still power `bangumi.astro`, `sponsor.astro`, `Pagination.astro`. Dead CSS `#hueValue` removed.

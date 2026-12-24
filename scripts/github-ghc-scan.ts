@@ -1,35 +1,19 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
+import { extractGithubDirectives } from "../src/ghc/markdown-directives";
 import { resourceIdForRoute } from "../src/ghc/ids";
 import { isValidRef, validateRepoPath } from "../src/ghc/path-validation";
 import type { GhcManifest, GhcRoute } from "../src/ghc/types";
 import { isValidGithubRepository } from "../src/utils/github-card-utils";
 
 const CONTENT_GLOB = "src/content/**/*.{md,mdx}";
-const GITHUB_DIRECTIVE =
-	/::github\s*\{[^}]*\brepo\s*=\s*["']([^"']+)["'][^}]*\}/g;
-const GITHUB_FILE_DIRECTIVE =
-	/::githubfile\s*\{([^}]+)\}/g;
-const ATTR_PATTERN = /(\w+)\s*=\s*["']([^"']*)["']/g;
 
 const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
 
-function parseAttributes(block: string): Record<string, string> {
-	const attrs: Record<string, string> = {};
-	for (const match of block.matchAll(ATTR_PATTERN)) {
-		attrs[match[1]] = match[2];
-	}
-	return attrs;
-}
-
-/** Remove non-published regions before scanning for ::github directives. */
-export function stripNonPublishableMarkdown(body: string): string {
-	let text = body.replace(FRONTMATTER, "");
-	text = text.replace(/<!--[\s\S]*?-->/g, "");
-	text = text.replace(/```[\s\S]*?```/g, "");
-	text = text.replace(/`[^`\n]+`/g, "");
-	return text;
+function markdownBody(raw: string): string {
+	const match = raw.match(FRONTMATTER);
+	return match ? raw.slice(match[0].length) : raw;
 }
 
 function isDraftContent(raw: string): boolean {
@@ -81,18 +65,19 @@ export async function collectGhcRoutesFromContent(
 	for (const file of files) {
 		const raw = await fs.readFile(file, "utf-8");
 		if (isDraftContent(raw)) continue;
-		const scannable = stripNonPublishableMarkdown(raw);
+		const directives = extractGithubDirectives(markdownBody(raw));
 
-		for (const match of scannable.matchAll(GITHUB_DIRECTIVE)) {
-			const repo = match[1];
-			if (!isValidGithubRepository(repo)) continue;
-			const [owner, name] = repo.split("/");
-			addRoute({ kind: "repo", owner, repo: name });
-			addRoute({ kind: "avatar", owner, size: 32 });
-		}
+		for (const directive of directives) {
+			if (directive.kind === "github") {
+				const repo = directive.repo;
+				if (!isValidGithubRepository(repo)) continue;
+				const [owner, name] = repo.split("/");
+				addRoute({ kind: "repo", owner, repo: name });
+				addRoute({ kind: "avatar", owner, size: 32 });
+				continue;
+			}
 
-		for (const match of scannable.matchAll(GITHUB_FILE_DIRECTIVE)) {
-			const attrs = parseAttributes(match[1]);
+			const attrs = directive.attrs;
 			const repo = attrs.repo;
 			const filePath = attrs.path;
 			const ref = attrs.ref?.trim() || undefined;

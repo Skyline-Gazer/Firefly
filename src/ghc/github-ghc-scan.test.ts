@@ -21,6 +21,32 @@ describe("collectGhcRoutesFromContent", () => {
 		return file;
 	}
 
+	it("ignores tilde fences and four-backtick fences", async () => {
+		const file = await writePost(
+			"post.md",
+			`---
+draft: false
+---
+::github{repo="Skyline-Gazer/Real"}
+
+~~~yaml
+::github{repo="Skyline-Gazer/Tilde"}
+~~~
+
+\`\`\`\`md
+::github{repo="Skyline-Gazer/FourTick"}
+\`\`\`\`
+`,
+		);
+
+		const routes = await collectGhcRoutesFromContent([file]);
+		const repos = routes
+			.filter((r) => r.kind === "repo")
+			.map((r) => `${r.owner}/${r.repo}`);
+
+		expect(repos).toEqual(["Skyline-Gazer/Real"]);
+	});
+
 	it("ignores directives inside fenced and inline code", async () => {
 		const file = await writePost(
 			"post.md",

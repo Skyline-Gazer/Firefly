@@ -1,6 +1,14 @@
 ---
 ---
 <script>
+  import { fetchGhcResource } from "@/utils/ghc-fetch";
+  import {
+    planFileCardRefresh,
+    REVOKED_FILE_TEXT,
+    type ContentsPayload,
+    type FileCardTextSnapshot,
+  } from "@/utils/github-file-card-client";
+
   const CACHE_TTL = 30 * 60 * 1000;
   const PREFIX = "firefly-ghc-file:";
 
@@ -9,19 +17,6 @@
     if (Number.isNaN(date.getTime())) return iso;
     return date.toISOString().slice(0, 10);
   }
-
-  type ContentsPayload = {
-    ok: true;
-    content: string;
-    sha: string;
-    commitSha: string;
-    commitMessage: string;
-    commitDate: string | null;
-    blobUrl: string;
-    language: string | null;
-    startLine: number;
-    endLine: number;
-  };
 
   function readCache<T>(key: string): T | null {
     try {
@@ -60,80 +55,99 @@
     }
   }
 
-  async function fetchGhc<T>(id: string): Promise<T | null> {
-    const res = await fetch(`/ghc/i/${id}`, {
-      credentials: "same-origin",
-      signal: AbortSignal.timeout(8000),
+  function codeEl(card: HTMLElement): Element | null {
+    return card.querySelector(
+      ".gfc-code, .gfc-pre code, .expressive-code code",
+    );
+  }
+
+  function captureStatic(card: HTMLElement): FileCardTextSnapshot {
+    const code = codeEl(card);
+    const msg = card.querySelector(".gfc-commit-msg");
+    const dateEl = card.querySelector(".gfc-commit-date");
+    const pathLink = card.querySelector<HTMLAnchorElement>(".gfc-path");
+    return {
+      content: code?.textContent ?? "",
+      message: msg?.textContent ?? "",
+      date: dateEl?.textContent ?? "",
+      href:
+        pathLink?.getAttribute("href") ??
+        card.getAttribute("data-github-url") ??
+        "",
+    };
+  }
+
+  function applySnapshot(card: HTMLElement, snapshot: FileCardTextSnapshot): void {
+    const code = codeEl(card);
+    const msg = card.querySelector(".gfc-commit-msg");
+    const dateEl = card.querySelector(".gfc-commit-date");
+    const pathLink = card.querySelector<HTMLAnchorElement>(".gfc-path");
+
+    if (code) code.textContent = snapshot.content;
+    if (msg) msg.textContent = snapshot.message;
+    if (dateEl) {
+      dateEl.textContent = snapshot.date;
+      dateEl.classList.toggle("hidden", !snapshot.date);
+    }
+    if (pathLink) pathLink.href = snapshot.href;
+  }
+
+  function applyContents(card: HTMLElement, contents: ContentsPayload): void {
+    applySnapshot(card, {
+      content: contents.content,
+      message: contents.commitMessage.split("\n")[0],
+      date: contents.commitDate ? formatCommitDate(contents.commitDate) : "",
+      href: contents.blobUrl,
     });
-    if (!res.ok) return null;
-    return (await res.json()) as T;
+    const dateEl = card.querySelector(".gfc-commit-date");
+    if (dateEl instanceof HTMLTimeElement && contents.commitDate) {
+      dateEl.dateTime = contents.commitDate;
+    }
+    card.classList.remove("fetch-waiting", "fetch-error", "fetch-revoked");
+  }
+
+  function applyRevoked(card: HTMLElement): void {
+    applySnapshot(card, REVOKED_FILE_TEXT);
+    card.classList.add("fetch-revoked", "fetch-error");
+    card.classList.remove("fetch-waiting");
+  }
+
+  function applyStatic(card: HTMLElement, snapshot: FileCardTextSnapshot): void {
+    applySnapshot(card, snapshot);
+    card.classList.remove("fetch-waiting", "fetch-revoked");
+    card.classList.add("fetch-error");
   }
 
   function enhanceCard(card: HTMLElement): void {
     const contentsId = card.getAttribute("data-ghc-contents");
     if (!contentsId) return;
 
-    const code = card.querySelector(".gfc-code");
-    const msg = card.querySelector(".gfc-commit-msg");
-    const dateEl = card.querySelector(".gfc-commit-date");
-    const pathLink = card.querySelector<HTMLAnchorElement>(".gfc-path");
-
-    const staticFallback = {
-      content: code?.textContent ?? "",
-      message: msg?.textContent ?? "",
-      date: dateEl?.textContent ?? "",
-      href: pathLink?.getAttribute("href") ?? card.getAttribute("data-github-url") ?? "",
-    };
-
-    const apply = (contents: ContentsPayload) => {
-      if (code) code.textContent = contents.content;
-      if (msg) msg.textContent = contents.commitMessage.split("\n")[0];
-      if (dateEl) {
-        if (contents.commitDate) {
-          dateEl.textContent = formatCommitDate(contents.commitDate);
-          if (dateEl instanceof HTMLTimeElement) {
-            dateEl.dateTime = contents.commitDate;
-          }
-          dateEl.classList.remove("hidden");
-        } else {
-          dateEl.textContent = "";
-          dateEl.classList.add("hidden");
-        }
-      }
-      if (pathLink && contents.blobUrl) pathLink.href = contents.blobUrl;
-      card.classList.remove("fetch-waiting", "fetch-error");
-    };
-
-    const revertToStatic = () => {
-      if (code) code.textContent = staticFallback.content;
-      if (msg) msg.textContent = staticFallback.message;
-      if (dateEl) {
-        dateEl.textContent = staticFallback.date;
-        dateEl.classList.toggle("hidden", !staticFallback.date);
-      }
-      if (pathLink) pathLink.href = staticFallback.href;
-      card.classList.add("fetch-error");
-    };
+    const staticFallback = captureStatic(card);
 
     const cached = readCache<ContentsPayload>(contentsId);
-    if (cached) apply(cached);
+    if (cached) applyContents(card, cached);
 
     card.classList.add("fetch-waiting");
-    fetchGhc<ContentsPayload>(contentsId)
-      .then((contents) => {
-        if (contents?.ok) {
-          writeCache(contentsId, contents);
-          apply(contents);
-        } else {
-          removeCache(contentsId);
-          revertToStatic();
-        }
-      })
-      .catch(() => {
+    fetchGhcResource<ContentsPayload>(`/ghc/i/${contentsId}`).then((result) => {
+      const plan = planFileCardRefresh(result);
+      if (plan.action === "apply") {
+        writeCache(contentsId, plan.data);
+        applyContents(card, plan.data);
+        card.classList.remove("fetch-waiting");
+        return;
+      }
+      if (plan.action === "revoked") {
         removeCache(contentsId);
-        revertToStatic();
-      })
-      .finally(() => card.classList.remove("fetch-waiting"));
+        applyRevoked(card);
+        return;
+      }
+      if (plan.action === "static") {
+        removeCache(contentsId);
+        applyStatic(card, staticFallback);
+        return;
+      }
+      card.classList.remove("fetch-waiting");
+    });
   }
 
   function enhanceAll(): void {

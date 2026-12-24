@@ -1,1 +1,15 @@
-{}
+{
+	"skyline-gazer/firefly|wrangler.jsonc|dev|1|0": {
+		"repo": "Skyline-Gazer/Firefly",
+		"path": "wrangler.jsonc",
+		"ref": "dev",
+		"startLine": 1,
+		"endLine": 12,
+		"commitSha": "eb29efaa60b14e350599624921e485ae400dd935",
+		"content": "{\n\t\"name\": \"firefly\",\n\t\"compatibility_date\": \"2025-01-01\",\n\t\"compatibility_flags\": [\"nodejs_compat\"],\n\t\"main\": \"worker/index.ts\",\n\t\"assets\": {\n\t\t\"directory\": \"./dist\",\n\t\t\"binding\": \"ASSETS\"\n\t},\n\t\"previews\": {}\n}\n",
+		"language": null,
+		"commitMessage": "feat: add same-origin /ghc cache for GitHub repo and file cards",
+		"commitDate": "2026-12-23T06:52:28Z",
+		"blobUrl": "https://github.com/Skyline-Gazer/Firefly/blob/eb29efaa60b14e350599624921e485ae400dd935/wrangler.jsonc#L1-L12"
+	}
+}
