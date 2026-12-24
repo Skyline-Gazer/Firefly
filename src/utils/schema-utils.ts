@@ -2,6 +2,23 @@ import type { ProfileConfig, SiteConfig } from "@/types/config";
 import { getSearchUrl, url } from "./url-utils";
 
 /**
+ * 安全序列化 JSON-LD 数据，防止内联 `<script type="application/ld+json">` 中的
+ * `</script>`、`<!--`、`-->` 或行分隔符导致脚本块逃逸或语法破坏。
+ */
+export function serializeJsonLd(data: unknown): string {
+	const json = JSON.stringify(data);
+	if (json === undefined) {
+		throw new TypeError("JSON-LD data must be JSON serializable");
+	}
+	return json
+		.replace(/</g, "\\u003c")
+		.replace(/>/g, "\\u003e")
+		.replace(/&/g, "\\u0026")
+		.replace(/\u2028/g, "\\u2028")
+		.replace(/\u2029/g, "\\u2029");
+}
+
+/**
  * 把 src 解析成绝对 URL 字符串。
  * - http/https、协议相对（//）、data: 原样返回；
  * - 以 `/` 开头的 public 路径先经 url()（BASE_URL 感知）得到相对源路径，再对 base 求绝对；
