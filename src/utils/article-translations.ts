@@ -3,7 +3,9 @@ type Post = {
 	data: { lang?: string; translationKey?: string; draft?: boolean };
 };
 
-export function groupTranslations(posts: Post[], defaultLang: string) {
+type Translation = { id: string; locale: string; label: string };
+
+export function groupTranslations(posts: Post[], defaultLang: string): Map<string, Translation[]> {
 	const groups = new Map<string, Map<string, string>>();
 	for (const { id, data } of posts) {
 		const key = data.translationKey?.trim();
@@ -20,7 +22,7 @@ export function groupTranslations(posts: Post[], defaultLang: string) {
 		groups.set(key, group);
 	}
 
-	const byId = new Map<string, { id: string; locale: string; label: string }[]>();
+	const byId = new Map<string, Translation[]>();
 	for (const group of groups.values()) {
 		if (group.size < 2) continue;
 		const links = Array.from(group, ([locale, id]) => ({
