@@ -266,7 +266,7 @@ const wallpaperPosition = state.isFullscreenMode
 
             // 预取下一张，避免切换时闪一帧黑
             function materializeAhead(slides, index) {
-                if (slides.length < 2) return;
+                if (slides.length < 2 || !isCarouselEnabled() || !isBannerWallpaperMode()) return;
                 materialize(slides[(index + 1) % slides.length], false);
             }
 
@@ -467,7 +467,10 @@ const wallpaperPosition = state.isFullscreenMode
             if (isCarouselEnabled()) {
                 var schedulePrefetch = function () {
                     var idle = window.requestIdleCallback || function (cb) { return setTimeout(cb, 1500); };
-                    idle(function () { materializeAhead(getVisibleSlides(), startIdx); });
+                    idle(function () {
+                        var current = getVisibleSlides();
+                        materializeAhead(current, getCurrentIndex(current));
+                    });
                 };
                 if (document.readyState === 'complete') schedulePrefetch();
                 else window.addEventListener('load', schedulePrefetch, { once: true });
