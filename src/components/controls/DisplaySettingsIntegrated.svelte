@@ -1,4 +1,22 @@
 <script lang="ts">
+import { languages, languageKey, routeInfo, uiPath, uiPrefix } from "@/i18n/ui";
+import { siteConfig as languageConfig } from "@/config";
+
+const standard = languageKey(languageConfig.lang);
+const activeLanguage = uiPrefix() || standard;
+let preferredLanguage = $state("");
+onMount(() => {
+	try { preferredLanguage = localStorage.getItem("shigure.uiLanguage") || ""; } catch {}
+});
+
+function chooseLanguage(key: string) {
+	const { path } = routeInfo(location.pathname);
+	const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+	const suffix = uiPath(path) ? path + location.search + location.hash : "/";
+	try { localStorage.setItem("shigure.uiLanguage", key); } catch {}
+	location.assign(base + (key === standard ? "" : "/" + key) + suffix);
+}
+
 import ThemeColorPicker from "./ThemeColorPicker.svelte";
 import {
 	WALLPAPER_BANNER,
@@ -603,6 +621,14 @@ $effect(() => {
 
 {#if hasAnyContent}
 <div id="display-setting" class="float-panel float-panel-closed absolute transition-all w-80 right-4 px-3 pt-0 pb-3 max-h-[80vh] overflow-y-auto custom-scrollbar" data-floating-panel data-floating-panel-trigger="display-settings-switch" inert aria-hidden="true">
+	<div class="flex flex-wrap gap-2 pt-3 text-sm" role="group" aria-label="Language">
+		{#each Object.entries(languages) as [key, label]}
+			<button type="button" lang={key} aria-pressed={key === activeLanguage}
+				class="btn-plain rounded-lg px-2 py-1 aria-pressed:font-bold aria-pressed:underline"
+				style:order={key === preferredLanguage ? -1 : 0}
+				onclick={() => chooseLanguage(key)}>{label}</button>
+		{/each}
+	</div>
 	<!-- Tab Bar -->
 	{#if showTabBar}
 	<div class="flex gap-1 border-b border-black/5 dark:border-white/10 pt-3 pb-1 mb-3">
