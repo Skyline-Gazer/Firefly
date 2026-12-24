@@ -153,6 +153,7 @@ export async function GET({
 						type: "div",
 						props: {
 							style: {
+								position: "absolute", left: 0, top: 0, zIndex: 1,
 								display: "flex", flexDirection: "column", justifyContent: "space-between",
 								width: cover ? 640 : 724, height: 630, padding: "60px 54px",
 							},
