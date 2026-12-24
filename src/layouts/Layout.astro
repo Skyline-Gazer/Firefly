@@ -7,6 +7,7 @@ import CodeGroupManager from "@components/features/CodeGroupManager.astro";
 import FancyboxManager from "@components/features/FancyboxManager.astro";
 import FontSetup from "@components/features/FontSetup.astro";
 import GithubCardManager from "@components/features/GithubCardManager.astro";
+import GithubFileCardManager from "@components/features/GithubFileCardManager.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
 
@@ -553,8 +554,9 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <!-- Tab 代码块交互 -->
     <CodeGroupManager />
 
-    <!-- GitHub 卡片客户端实时补全（forks/stars） -->
+    <!-- GitHub 卡片：同源 /ghc 加载动态统计与文件预览 -->
     <GithubCardManager />
+    <GithubFileCardManager />
   </body>
 </html>
 

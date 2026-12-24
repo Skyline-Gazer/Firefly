@@ -1,78 +1,94 @@
 ---
-// GitHub 卡片客户端管理器
-//
-// 构建期只在 github-card-data.json 里缓存「静态兜底信息」（description / language /
-// avatarUrl / license），forks / stars 由浏览器运行时向 api.github.com 请求一次，
-// 写入 localStorage 缓存（24h 过期后重新请求）；请求失败则回退到构建期的静态信息。
-// 复用 markdown-extend.styl 里已存在的 .fetch-waiting / .fetch-error / pulsate 状态样式。
+// 同源 /ghc 缓存加载仓库元数据与头像；无运行时则保留构建期静态兜底。
 ---
 <script>
   import { formatCount } from "@/utils/github-card-utils";
 
-  const CACHE_KEY_PREFIX = "github-card:";
-  const CACHE_TTL = 24 * 60 * 60 * 1000; // 24h
+  const CACHE_KEY_PREFIX = "firefly-ghc:";
+  const CACHE_TTL = 30 * 60 * 1000;
 
-  interface GithubApiRepo {
+  interface GithubRepoPayload {
     description: string | null;
     language: string | null;
     forks: number;
     stargazers_count: number;
-    owner?: { avatar_url?: string };
     license?: { spdx_id?: string } | null;
+    owner?: { login?: string };
   }
 
-  // 一次会话内每个 repo 只做一次请求：inflight 去重并发，done 防止 Swup 切页重复请求
-  const inflight = new Map<string, Promise<GithubApiRepo | null>>();
+  const inflight = new Map<string, Promise<unknown>>();
   const done = new Set<string>();
 
-  function cacheKey(repo: string): string {
-    return CACHE_KEY_PREFIX + repo.toLowerCase();
-  }
-
-  function readCache(repo: string): GithubApiRepo | null {
+  function readCache(key: string): GithubRepoPayload | null {
     try {
-      const raw = localStorage.getItem(cacheKey(repo));
+      const raw = localStorage.getItem(CACHE_KEY_PREFIX + key);
       if (!raw) return null;
       const entry = JSON.parse(raw) as {
-        data?: GithubApiRepo;
+        data?: GithubRepoPayload;
         fetchedAt?: number;
       };
-      const data = entry.data;
-      if (!data || typeof entry.fetchedAt !== "number") return null;
-      if (typeof data.stargazers_count !== "number" || typeof data.forks !== "number")
+      if (
+        !entry.data ||
+        typeof entry.fetchedAt !== "number" ||
+        Date.now() - entry.fetchedAt >= CACHE_TTL
+      ) {
         return null;
-      if (Date.now() - entry.fetchedAt >= CACHE_TTL) return null;
-      return data;
+      }
+      return entry.data;
     } catch {
       return null;
     }
   }
 
-  function writeCache(repo: string, data: GithubApiRepo): void {
+  function writeCache(key: string, data: GithubRepoPayload): void {
     try {
       localStorage.setItem(
-        cacheKey(repo),
+        CACHE_KEY_PREFIX + key,
         JSON.stringify({ data, fetchedAt: Date.now() }),
       );
     } catch {
-      // 隐私模式 / 配额失败时静默跳过，不影响卡片渲染
+      /* quota */
     }
   }
 
-  async function fetchRepo(repo: string): Promise<GithubApiRepo> {
-    const [owner, name] = repo.split("/");
-    const url = `https://api.github.com/repos/${encodeURIComponent(owner)}/${encodeURIComponent(name)}`;
-    const response = await fetch(url, {
-      referrerPolicy: "no-referrer",
-      signal: AbortSignal.timeout(5000),
+  function removeCache(key: string): void {
+    try {
+      localStorage.removeItem(CACHE_KEY_PREFIX + key);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  function resetRepoPlaceholder(card: Element): void {
+    const setText = (selector: string, value: string) => {
+      const el = card.querySelector(selector);
+      if (el) el.textContent = value;
+    };
+    setText(".gc-stars", "—");
+    setText(".gc-forks", "—");
+    setText(".gc-description", "Description not set");
+    setText(".gc-language", "Unavailable");
+    setText(".gc-license", "no-license");
+  }
+
+  async function fetchGhcJson(resourceId: string): Promise<GithubRepoPayload | null> {
+    const response = await fetch(`/ghc/i/${resourceId}`, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(8000),
     });
-    if (!response.ok) {
-      throw new Error(`GitHub API returned ${response.status}`);
-    }
-    return (await response.json()) as GithubApiRepo;
+    if (!response.ok) return null;
+    return (await response.json()) as GithubRepoPayload;
   }
 
-  function applyData(card: Element, data: GithubApiRepo): void {
+  function applyAvatar(card: Element, avatarId: string): void {
+    const avatar = card.querySelector<HTMLElement>(".gc-avatar");
+    if (!avatar) return;
+    const url = `/ghc/i/${avatarId}`;
+    avatar.style.backgroundImage = `url("${url}")`;
+    avatar.style.backgroundColor = "transparent";
+  }
+
+  function applyData(card: Element, data: GithubRepoPayload): void {
     const setText = (selector: string, value: string) => {
       const el = card.querySelector(selector);
       if (el) el.textContent = value;
@@ -86,57 +102,58 @@
     );
     setText(".gc-language", data.language ?? "Unavailable");
     setText(".gc-license", data.license?.spdx_id || "no-license");
-
-    const avatar = card.querySelector<HTMLElement>(".gc-avatar");
-    if (avatar && data.owner?.avatar_url) {
-      const avatarUrl = data.owner.avatar_url;
-      avatar.style.backgroundImage = `url("${avatarUrl}${avatarUrl.includes("?") ? "&" : "?"}s=32")`;
-      avatar.style.backgroundColor = "transparent";
-    }
-
     card.classList.remove("fetch-waiting", "fetch-error");
   }
 
-  function enhanceCard(card: Element, repo: string): void {
-    const cached = readCache(repo);
-    if (cached) {
-      applyData(card, cached);
-      return;
-    }
+  function enhanceCard(card: HTMLElement): void {
+    const repoId = card.getAttribute("data-ghc-repo");
+    const avatarId = card.querySelector<HTMLElement>(".gc-avatar")?.getAttribute(
+      "data-ghc-avatar",
+    );
+    if (!repoId) return;
 
-    const key = repo.toLowerCase();
-    if (done.has(key)) return; // 本会话已尝试过且失败，保留构建兜底
-    let promise = inflight.get(key);
+    if (avatarId) applyAvatar(card, avatarId);
+
+    const cached = readCache(repoId);
+    if (cached) applyData(card, cached);
+
+    let promise = inflight.get(repoId) as
+      | Promise<GithubRepoPayload | null>
+      | undefined;
     if (!promise) {
-      promise = fetchRepo(repo)
+      promise = fetchGhcJson(repoId)
         .then((data) => {
-          writeCache(repo, data);
+          if (data) writeCache(repoId, data);
           return data;
         })
         .catch((error) => {
-          console.warn("[GITHUB-CARD] Failed to load", repo, error);
+          console.warn("[GITHUB-CARD] /ghc failed", error);
           return null;
         })
         .finally(() => {
-          inflight.delete(key);
-          done.add(key);
+          inflight.delete(repoId);
+          done.add(repoId);
         });
-      inflight.set(key, promise);
+      inflight.set(repoId, promise);
     }
 
+    if (!cached) card.classList.add("fetch-waiting");
     promise.then((data) => {
-      if (data) applyData(card, data);
-      else card.classList.add("fetch-error");
+      if (data) {
+        applyData(card, data);
+      } else {
+        removeCache(repoId);
+        card.classList.add("fetch-error");
+        if (cached) resetRepoPlaceholder(card);
+      }
+      card.classList.remove("fetch-waiting");
     });
   }
 
   function enhanceCards(): void {
-    document
-      .querySelectorAll<HTMLElement>(".card-github[repo]")
-      .forEach((card) => {
-        const repo = card.getAttribute("repo");
-        if (repo) enhanceCard(card, repo);
-      });
+    document.querySelectorAll<HTMLElement>(".card-github[data-ghc-repo]").forEach(
+      (card) => enhanceCard(card),
+    );
   }
 
   function init(): void {

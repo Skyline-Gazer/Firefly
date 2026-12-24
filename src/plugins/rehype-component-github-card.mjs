@@ -4,6 +4,7 @@ import githubCardData from "../constants/github-card-data.json" with {
 	type: "json",
 };
 import { isValidGithubRepository } from "../utils/github-card-utils.ts";
+import { repoRouteIds } from "../utils/github-ghc-lookup.ts";
 
 /**
  * Creates a GitHub Card component.
@@ -31,15 +32,10 @@ export function GithubCardComponent(properties, children) {
 	const data = githubCardData[repo.toLowerCase()] ?? null;
 	const hasData = data !== null;
 
-	const avatarUrl = data?.avatarUrl
-		? `${data.avatarUrl}${data.avatarUrl.includes("?") ? "&" : "?"}s=32`
-		: null;
-	const avatarStyle = avatarUrl
-		? `background-image: url("${avatarUrl}"); background-color: transparent;`
-		: undefined;
+	const ghcIds = repoRouteIds(repo);
 	const nAvatar = h(`div#${cardUuid}-avatar`, {
 		class: "gc-avatar",
-		style: avatarStyle,
+		...(ghcIds ? { "data-ghc-avatar": ghcIds.avatarId } : {}),
 	});
 	const nLanguage = h(
 		`span#${cardUuid}-language`,
@@ -82,6 +78,7 @@ export function GithubCardComponent(properties, children) {
 			href: `https://github.com/${repo}`,
 			target: "_blank",
 			repo,
+			...(ghcIds ? { "data-ghc-repo": ghcIds.repoId } : {}),
 		},
 		[
 			nTitle,

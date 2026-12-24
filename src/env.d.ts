@@ -2,6 +2,46 @@
 /// <reference path="../.astro/types.d.ts" />
 
 declare global {
+	interface CloudflareEnv {
+		GITHUB_CACHE?: KVNamespace;
+		GITHUB_TOKEN?: string;
+	}
+
+	type PagesFunction<
+		Env = CloudflareEnv,
+		Params extends string = string,
+		Data extends Record<string, unknown> = Record<string, unknown>,
+	> = (context: {
+		request: Request;
+		functionPath: string;
+		params: Record<Params, string | string[]>;
+		env: Env;
+		waitUntil: (promise: Promise<unknown>) => void;
+		next: (input?: Request | string, init?: RequestInit) => Promise<Response>;
+		data: Data;
+	}) => Response | Promise<Response>;
+	interface KVNamespace {
+		get(
+			key: string,
+			type?: "text" | "json" | "arrayBuffer" | "stream",
+		): Promise<string | unknown | ArrayBuffer | ReadableStream | null>;
+		put(
+			key: string,
+			value: string,
+			options?: { expirationTtl?: number },
+		): Promise<void>;
+		delete(key: string): Promise<void>;
+	}
+
+	interface ExecutionContext {
+		waitUntil(promise: Promise<unknown>): void;
+		passThroughOnException(): void;
+	}
+
+	interface CacheStorage {
+		readonly default: Cache;
+	}
+
 	interface ImportMetaEnv {
 		// 视图设置面板总开关，可在部署平台配置（true / 1 / on / yes 开启）
 		readonly PUBLIC_DISPLAY_SETTINGS?: string;

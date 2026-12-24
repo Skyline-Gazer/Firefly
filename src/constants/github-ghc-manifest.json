@@ -1,0 +1,42 @@
+{
+	"version": 1,
+	"resources": {
+		"r6c4d905cfbfa93e2": {
+			"route": {
+				"kind": "repo",
+				"owner": "CuteLeaf",
+				"repo": "Firefly"
+			}
+		},
+		"a67f46bb69a78eac0": {
+			"route": {
+				"kind": "avatar",
+				"owner": "CuteLeaf",
+				"size": 32
+			}
+		},
+		"r542a1f21f1bd56e9": {
+			"route": {
+				"kind": "repo",
+				"owner": "saicaca",
+				"repo": "fuwari"
+			}
+		},
+		"aab9e155d87c6fd7d": {
+			"route": {
+				"kind": "avatar",
+				"owner": "saicaca",
+				"size": 32
+			}
+		},
+		"f5f74d588fc7cbe2b": {
+			"route": {
+				"kind": "contents",
+				"owner": "Skyline-Gazer",
+				"repo": "Firefly",
+				"path": "wrangler.jsonc",
+				"ref": "dev"
+			}
+		}
+	}
+}

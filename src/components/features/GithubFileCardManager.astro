@@ -1,0 +1,120 @@
+---
+---
+<script>
+  const CACHE_TTL = 30 * 60 * 1000;
+  const PREFIX = "firefly-ghc-file:";
+
+  type ContentsPayload = {
+    ok: true;
+    content: string;
+    sha: string;
+    commitSha: string;
+    commitMessage: string;
+    commitDate: string | null;
+    blobUrl: string;
+    language: string | null;
+    startLine: number;
+    endLine: number;
+  };
+
+  function readCache<T>(key: string): T | null {
+    try {
+      const raw = localStorage.getItem(PREFIX + key);
+      if (!raw) return null;
+      const entry = JSON.parse(raw) as { data?: T; fetchedAt?: number };
+      if (
+        !entry.data ||
+        typeof entry.fetchedAt !== "number" ||
+        Date.now() - entry.fetchedAt >= CACHE_TTL
+      ) {
+        return null;
+      }
+      return entry.data;
+    } catch {
+      return null;
+    }
+  }
+
+  function writeCache<T>(key: string, data: T): void {
+    try {
+      localStorage.setItem(
+        PREFIX + key,
+        JSON.stringify({ data, fetchedAt: Date.now() }),
+      );
+    } catch {
+      /* quota */
+    }
+  }
+
+  function removeCache(key: string): void {
+    try {
+      localStorage.removeItem(PREFIX + key);
+    } catch {
+      /* ignore */
+    }
+  }
+
+  async function fetchGhc<T>(id: string): Promise<T | null> {
+    const res = await fetch(`/ghc/i/${id}`, {
+      credentials: "same-origin",
+      signal: AbortSignal.timeout(8000),
+    });
+    if (!res.ok) return null;
+    return (await res.json()) as T;
+  }
+
+  function enhanceCard(card: HTMLElement): void {
+    const contentsId = card.getAttribute("data-ghc-contents");
+    if (!contentsId) return;
+
+    const code = card.querySelector(".gfc-code");
+    const msg = card.querySelector(".gfc-commit-msg");
+    const pathLink = card.querySelector<HTMLAnchorElement>(".gfc-path");
+
+    const apply = (contents: ContentsPayload) => {
+      if (code) code.textContent = contents.content;
+      if (msg) msg.textContent = contents.commitMessage.split("\n")[0];
+      if (pathLink && contents.blobUrl) pathLink.href = contents.blobUrl;
+      card.classList.remove("fetch-waiting", "fetch-error");
+    };
+
+    const cached = readCache<ContentsPayload>(contentsId);
+    if (cached) apply(cached);
+
+    card.classList.add("fetch-waiting");
+    fetchGhc<ContentsPayload>(contentsId)
+      .then((contents) => {
+        if (contents?.ok) {
+          writeCache(contentsId, contents);
+          apply(contents);
+        } else {
+          removeCache(contentsId);
+          card.classList.add("fetch-error");
+        }
+      })
+      .catch(() => {
+        removeCache(contentsId);
+        card.classList.add("fetch-error");
+      })
+      .finally(() => card.classList.remove("fetch-waiting"));
+  }
+
+  function enhanceAll(): void {
+    document
+      .querySelectorAll<HTMLElement>(".card-github-file[data-ghc-contents]")
+      .forEach((card) => enhanceCard(card));
+  }
+
+  function init(): void {
+    enhanceAll();
+    document.addEventListener("swup:content:replace", () => {
+      requestAnimationFrame(enhanceAll);
+    });
+  }
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", init);
+  } else {
+    init();
+  }
+</script>

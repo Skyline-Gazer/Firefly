@@ -40,9 +40,12 @@
     }
   },
   "include": [
+    "src/env.d.ts",
     ".astro/types.d.ts",
     "src/**/*",
-    "scripts/**/*"
+    "scripts/**/*",
+    "functions/**/*",
+    "worker/**/*"
   ],
   "exclude": [
     "dist"
