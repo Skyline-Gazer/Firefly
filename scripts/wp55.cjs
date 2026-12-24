@@ -20,6 +20,12 @@ const x=await p.evaluate(()=>{let a=performance.getEntriesByType('resource').fil
 if(!x.lcp||!x.visible) console.warn('Check visibility or timing',width,route,mode);
 console.log('WP55',width,route,mode,i,JSON.stringify(x));
 if(!i&&mode==='off')await p.screenshot({path:'shots/'+width+(route==='/'?'home':'post')+'.png'});
+if(width===390&&route!=='/'&&mode==='off'&&!i){
+await p.setViewportSize({width:1440,height:900});await p.waitForTimeout(500);
+console.log('EXPAND',await p.evaluate(()=>[...document.querySelectorAll('.slide-item.active img')].filter(el=>el.offsetWidth&&el.naturalWidth).map(el=>el.currentSrc)));
+await p.setViewportSize({width:390,height:844});await p.evaluate(()=>document.documentElement.dataset.wallpaperMode='fullscreen');await p.waitForTimeout(500);
+console.log('FULLSCREEN',await p.evaluate(()=>[...document.querySelectorAll('.slide-item.active img')].filter(el=>el.offsetWidth&&el.naturalWidth).map(el=>el.currentSrc)));
+}
 await p.close();
 }
 }finally{await b.close()}

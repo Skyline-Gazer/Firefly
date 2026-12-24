@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [336132a7c583ef61bd10c14ff89f7532d1695123, 68a790fe9af604d126c41001e3553b7c7b592e04]
+        ref: [9af8b13d75271a9fdd27ffa22a9149f0d03b45e9, 68a790fe9af604d126c41001e3553b7c7b592e04]
     steps:
       - uses: actions/checkout@v4
       - run: cp scripts/wp55.cjs /tmp/wp55.cjs
@@ -26,6 +26,7 @@ jobs:
           node-version: 24
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
+      - run: sudo apt-get install -y fonts-noto-cjk || true
       - run: pnpm build
       - run: |
           cp /tmp/wp55.cjs .
