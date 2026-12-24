@@ -41,6 +41,12 @@ function escapeHtml(text) {
 		.replaceAll(">", "&gt;");
 }
 
+function formatCommitDate(iso) {
+	const date = new Date(iso);
+	if (Number.isNaN(date.getTime())) return iso;
+	return date.toISOString().slice(0, 10);
+}
+
 /**
  * GitHub file card (`::githubfile{repo path ref lines?}`).
  */
@@ -98,10 +104,17 @@ export function GithubFileCardComponent(properties, children) {
 			? snap.commitMessage
 			: "Commit details unavailable";
 
+	const commitDateIso =
+		snap?.commitDate != null && snap.commitDate.length > 0
+			? snap.commitDate
+			: "";
+	const commitDateLabel = commitDateIso ? formatCommitDate(commitDateIso) : "";
+
 	return h(
 		`figure#${cardId}`,
 		{
 			class: `card-github-file${snap ? "" : " fetch-error"}`,
+			...(snap ? { "data-has-snapshot": "true" } : {}),
 			"data-repo": repo,
 			"data-path": filePath,
 			...(ref ? { "data-ref": ref } : {}),
@@ -123,6 +136,18 @@ export function GithubFileCardComponent(properties, children) {
 			]),
 			h("div", { class: "gfc-meta" }, [
 				h("span", { class: "gfc-commit-msg" }, metaCommit),
+				...(commitDateLabel
+					? [
+							h(
+								"time",
+								{
+									class: "gfc-commit-date",
+									datetime: commitDateIso,
+								},
+								commitDateLabel,
+							),
+						]
+					: []),
 			]),
 			h("pre", { class: "gfc-pre" }, [
 				h(

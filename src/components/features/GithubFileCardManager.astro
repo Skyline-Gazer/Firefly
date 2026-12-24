@@ -4,6 +4,12 @@
   const CACHE_TTL = 30 * 60 * 1000;
   const PREFIX = "firefly-ghc-file:";
 
+  function formatCommitDate(iso: string): string {
+    const date = new Date(iso);
+    if (Number.isNaN(date.getTime())) return iso;
+    return date.toISOString().slice(0, 10);
+  }
+
   type ContentsPayload = {
     ok: true;
     content: string;
@@ -69,13 +75,44 @@
 
     const code = card.querySelector(".gfc-code");
     const msg = card.querySelector(".gfc-commit-msg");
+    const dateEl = card.querySelector(".gfc-commit-date");
     const pathLink = card.querySelector<HTMLAnchorElement>(".gfc-path");
+
+    const staticFallback = {
+      content: code?.textContent ?? "",
+      message: msg?.textContent ?? "",
+      date: dateEl?.textContent ?? "",
+      href: pathLink?.getAttribute("href") ?? card.getAttribute("data-github-url") ?? "",
+    };
 
     const apply = (contents: ContentsPayload) => {
       if (code) code.textContent = contents.content;
       if (msg) msg.textContent = contents.commitMessage.split("\n")[0];
+      if (dateEl) {
+        if (contents.commitDate) {
+          dateEl.textContent = formatCommitDate(contents.commitDate);
+          if (dateEl instanceof HTMLTimeElement) {
+            dateEl.dateTime = contents.commitDate;
+          }
+          dateEl.classList.remove("hidden");
+        } else {
+          dateEl.textContent = "";
+          dateEl.classList.add("hidden");
+        }
+      }
       if (pathLink && contents.blobUrl) pathLink.href = contents.blobUrl;
       card.classList.remove("fetch-waiting", "fetch-error");
+    };
+
+    const revertToStatic = () => {
+      if (code) code.textContent = staticFallback.content;
+      if (msg) msg.textContent = staticFallback.message;
+      if (dateEl) {
+        dateEl.textContent = staticFallback.date;
+        dateEl.classList.toggle("hidden", !staticFallback.date);
+      }
+      if (pathLink) pathLink.href = staticFallback.href;
+      card.classList.add("fetch-error");
     };
 
     const cached = readCache<ContentsPayload>(contentsId);
@@ -89,12 +126,12 @@
           apply(contents);
         } else {
           removeCache(contentsId);
-          card.classList.add("fetch-error");
+          revertToStatic();
         }
       })
       .catch(() => {
         removeCache(contentsId);
-        card.classList.add("fetch-error");
+        revertToStatic();
       })
       .finally(() => card.classList.remove("fetch-waiting"));
   }
