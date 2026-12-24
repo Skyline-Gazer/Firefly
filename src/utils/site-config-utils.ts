@@ -21,7 +21,7 @@ function normalizeSiteLang(
 	value: string | undefined,
 ): SiteConfig["lang"] | undefined {
 	if (!value) return undefined;
-	const v = value.toLowerCase();
+	const v = value.trim().toLowerCase();
 	if (v === "zh_cn" || v === "zh-cn") return "zh_CN";
 	if (v === "zh_tw" || v === "zh-tw") return "zh_TW";
 	if (v === "ja" || v === "ja_jp" || v === "ja-jp") return "ja";
@@ -33,7 +33,9 @@ function normalizeSiteLang(
 		v === "en_us" ||
 		v === "en_gb" ||
 		v === "en-us" ||
-		v === "en-gb"
+		v === "en-gb" ||
+		v === "en_au" ||
+		v === "en-au"
 	) {
 		return "en";
 	}
@@ -85,20 +87,27 @@ export function resolveSiteLang(
 // 由语言代码生成 OpenGraph og:locale（language_TERRITORY 格式）。
 // 站点语言已是下划线形式（zh_CN/zh_TW/en/ja/ko/ru/es），仅需为无地区的语言补全区号。
 export function getOgLocale(lang: string): string {
-	switch (lang.toLowerCase().replace("-", "_")) {
+	switch (lang.trim().toLowerCase().replace("-", "_")) {
 		case "zh_cn":
 			return "zh_CN";
 		case "zh_tw":
 			return "zh_TW";
 		case "ja":
+		case "ja_jp":
 			return "ja_JP";
 		case "ko":
+		case "ko_kr":
 			return "ko_KR";
 		case "ru":
+		case "ru_ru":
 			return "ru_RU";
 		case "es":
 		case "es_es":
 			return "es_ES";
+		case "en_gb":
+			return "en_GB";
+		case "en_au":
+			return "en_AU";
 		default:
 			return "en_US";
 	}
