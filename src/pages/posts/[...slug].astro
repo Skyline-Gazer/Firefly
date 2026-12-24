@@ -155,6 +155,9 @@ breadcrumbItems.push({ name: entry.data.title, url: Astro.url.toString() });
 
 const breadcrumbList = buildBreadcrumbList(breadcrumbItems);
 
+const articleAuthor = entry.data.author?.trim() || profileConfig.name;
+const isProfileAuthor = articleAuthor === profileConfig.name;
+
 const jsonLd = {
 	"@context": "https://schema.org",
 	"@graph": [
@@ -163,7 +166,9 @@ const jsonLd = {
 			headline: entry.data.title,
 			description: entry.data.description || entry.data.title,
 			keywords: entry.data.tags.length ? entry.data.tags.join(", ") : undefined,
-			author: { "@id": authorPerson["@id"] },
+			author: isProfileAuthor
+				? { "@id": authorPerson["@id"] }
+				: { "@type": "Person", name: articleAuthor },
 			publisher: { "@id": publisher["@id"] },
 			...(coverImage
 				? {
@@ -190,7 +195,7 @@ const jsonLd = {
 				? entry.data.lang.replace("_", "-")
 				: siteConfig.lang.replace("_", "-"),
 		},
-		authorPerson,
+		...(isProfileAuthor ? [authorPerson] : []),
 		publisher,
 		breadcrumbList,
 	],
@@ -222,7 +227,7 @@ const seriesData = await getSeriesPosts(entry);
   {entry.data.updated && (
     <meta slot="head" property="article:modified_time" content={entry.data.updated.toISOString()} />
   )}
-  <meta slot="head" property="article:author" content={entry.data.author || profileConfig.name} />
+  <meta slot="head" property="article:author" content={articleAuthor} />
   {entry.data.category && (
     <meta slot="head" property="article:section" content={entry.data.category} />
   )}
@@ -447,7 +452,7 @@ const seriesData = await getSeriesPosts(entry);
                       <SharePoster
                         client:load
                         title={entry.data.title}
-                        author={entry.data.author || profileConfig.name}
+                        author={articleAuthor}
                         description={entry.data.description || entry.data.title}
                         pubDate={formatDateToYYYYMMDD(entry.data.published)}
                         coverImage={posterCoverUrl}

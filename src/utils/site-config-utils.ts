@@ -57,10 +57,17 @@ function readSiteUrlEnv(): string | undefined {
 
 /** Canonical site origin for RSS, sitemap, OG. Set SITE_URL when deploying. */
 export function resolveSiteUrl(placeholder: string): string {
-	const raw = readSiteUrlEnv();
+	const env = typeof process !== "undefined" ? process.env : undefined;
+	const raw =
+		readSiteUrlEnv()?.trim() ||
+		env?.PUBLIC_SITE_URL?.trim() ||
+		(env?.VERCEL_ENV === "preview" ? env.VERCEL_URL : undefined);
 	if (!raw) return placeholder;
 	try {
 		const url = new URL(raw.includes("://") ? raw : `https://${raw}`);
+		if (url.protocol !== "https:" && url.protocol !== "http:") {
+			return placeholder;
+		}
 		return url.origin;
 	} catch {
 		return placeholder;
