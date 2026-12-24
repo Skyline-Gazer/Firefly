@@ -9,7 +9,6 @@ export const ko: Translation = {
 	[Key.searchNoResults]: "검색 결과가 없습니다.",
 	[Key.searchTypeSomething]: "검색어를 입력하세요...",
 	[Key.searchLoading]: "검색 중...",
-	[Key.searchSummary]: "요약",
 	[Key.searchContent]: "내용",
 	[Key.searchViewMore]: "더 많은 결과 보기 ({count}개 더)",
 	[Key.other]: "기타",
@@ -58,7 +57,6 @@ export const ko: Translation = {
 	[Key.projectStatusPublished]: "출시됨",
 	[Key.projectStatusArchived]: "보관됨",
 
-	[Key.untitled]: "제목 없음",
 	[Key.uncategorized]: "미분류",
 	[Key.noTags]: "태그 없음",
 
@@ -88,7 +86,6 @@ export const ko: Translation = {
 	[Key.bangumi]: "Bangumi",
 
 	// Bangumi Filter and Status Text
-	[Key.bangumiTitle]: "나의 Bangumi",
 	[Key.bangumiSubtitle]: "나의 ACG 기록",
 	[Key.bangumiFilterAll]: "전체",
 	[Key.bangumiFilterWatched]: "시청 완료",
@@ -127,16 +124,7 @@ export const ko: Translation = {
 		"가능한 원인: 사용자 이름이 존재하지 않음, 네트워크 연결 문제, 또는 API 호출 제한",
 	[Key.bangumiFetchError]: "반구미 데이터 가져오기 실패",
 	[Key.bangumiFetchErrorDesc]:
-		"빌드 중 반구미 API에서 데이터를 가져오지 못했습니다. 이 페이지는 일시적으로 사용할 수 없습니다.",
-	[Key.bangumiUsername]: "사용자 이름",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"팁: 페이지 설정에서 올바른 반구미 사용자 이름을 설정하세요",
-	[Key.bangumiPrevPage]: "이전",
-	[Key.bangumiNextPage]: "다음",
-	[Key.bangumiCurrentPage]: "페이지",
-	[Key.bangumiTotalPages]: "/",
-	[Key.bangumiPage]: "페이지",
+		"빌드 중 반구미 API에서 데이터를 가져오지 못했습니다. 이 페이지는 일시적으로 사용할 수 없습니다. 팁: 페이지 설정에서 올바른 반구미 사용자 이름을 설정하세요",
 
 	// Bangumi Categories
 	[Key.bangumiCategoryBook]: "책",
@@ -147,8 +135,6 @@ export const ko: Translation = {
 
 	// Bangumi Data Update
 	[Key.bangumiLastUpdated]: "데이터 업데이트 날짜",
-	[Key.bangumiUpdatedAt]: "빌드 시각",
-	[Key.bangumiDataStatic]: "정적 데이터",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -181,14 +167,9 @@ export const ko: Translation = {
 	[Key.malSeasonFall]: "가을",
 
 	// Pagination
-	[Key.paginationFirst]: "처음",
 	[Key.paginationPrev]: "이전",
 	[Key.paginationNext]: "다음",
-	[Key.paginationLast]: "마지막",
 	[Key.paginationPage]: "페이지",
-	[Key.paginationOf]: "/",
-	[Key.paginationTotal]: ", 총",
-	[Key.paginationRecords]: "개",
 	[Key.paginationJump]: "지정한 페이지로 이동",
 
 	// 404 Page
@@ -233,7 +214,6 @@ export const ko: Translation = {
 	// Page Views Statistics
 	[Key.pageViews]: "조회수",
 	[Key.pageViewsLoading]: "불러오는 중...",
-	[Key.pageViewsError]: "통계를 불러올 수 없습니다",
 
 	// Pinned
 	[Key.pinned]: "고정됨",
@@ -293,13 +273,8 @@ export const ko: Translation = {
 	[Key.sponsorTitle]: "저를 후원해 주세요",
 	[Key.sponsorDescription]:
 		"제 콘텐츠가 도움이 되셨다면 아래 방법으로 후원해 주세요. 여러분의 후원은 계속 창작할 수 있는 원동력이 됩니다!",
-	[Key.sponsorMethods]: "결제 방법",
 	[Key.sponsorList]: "후원자",
 	[Key.sponsorEmpty]: "아직 후원자가 없습니다",
-	[Key.sponsorAmount]: "금액",
-	[Key.sponsorDate]: "날짜",
-	[Key.sponsorMessage]: "메시지",
-	[Key.sponsorAnonymous]: "익명",
 	[Key.scanToSponsor]: "스캔하여 후원하기",
 	[Key.sponsorGoTo]: "후원하러 가기",
 	[Key.sponsorButton]: "응원 & 공유",

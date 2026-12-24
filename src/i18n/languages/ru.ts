@@ -9,7 +9,6 @@ export const ru: Translation = {
 	[Key.searchNoResults]: "Результаты не найдены.",
 	[Key.searchTypeSomething]: "Введите ключевое слово для поиска...",
 	[Key.searchLoading]: "Поиск...",
-	[Key.searchSummary]: "Резюме",
 	[Key.searchContent]: "Содержание",
 	[Key.searchViewMore]: "Показать еще ({count} шт)",
 	[Key.other]: "Прочее",
@@ -58,7 +57,6 @@ export const ru: Translation = {
 	[Key.projectStatusPublished]: "Опубликовано",
 	[Key.projectStatusArchived]: "В архиве",
 
-	[Key.untitled]: "Без названия",
 	[Key.uncategorized]: "Без категории",
 	[Key.noTags]: "Нет тегов",
 
@@ -88,7 +86,6 @@ export const ru: Translation = {
 	[Key.bangumi]: "Bangumi",
 
 	// Фильтр и статус Бангуми текст
-	[Key.bangumiTitle]: "Мой Bangumi",
 	[Key.bangumiSubtitle]: "Запись моего аниме путешествия",
 	[Key.bangumiFilterAll]: "Все",
 	[Key.bangumiFilterWatched]: "Просмотрено",
@@ -127,16 +124,7 @@ export const ru: Translation = {
 		"Возможные причины: имя пользователя не существует, проблема с подключением к сети или ограничение API",
 	[Key.bangumiFetchError]: "Ошибка загрузки данных Bangumi",
 	[Key.bangumiFetchErrorDesc]:
-		"Не удалось загрузить данные из Bangumi API при сборке. Эта страница временно недоступна.",
-	[Key.bangumiUsername]: "Имя пользователя",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"Подсказка: установите правильное имя пользователя Bangumi в конфигурации страницы",
-	[Key.bangumiPrevPage]: "Предыдущая",
-	[Key.bangumiNextPage]: "Следующая",
-	[Key.bangumiCurrentPage]: "Страница",
-	[Key.bangumiTotalPages]: "из",
-	[Key.bangumiPage]: "страница",
+		"Не удалось загрузить данные из Bangumi API при сборке. Эта страница временно недоступна. Подсказка: установите правильное имя пользователя Bangumi в конфигурации страницы",
 
 	// Категории Бангуми
 	[Key.bangumiCategoryBook]: "Книга",
@@ -147,8 +135,6 @@ export const ru: Translation = {
 
 	// Обновление данных Бангуми
 	[Key.bangumiLastUpdated]: "Дата обновления данных",
-	[Key.bangumiUpdatedAt]: "Время сборки",
-	[Key.bangumiDataStatic]: "Статические данные",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -181,14 +167,9 @@ export const ru: Translation = {
 	[Key.malSeasonFall]: "Осень",
 
 	// Пагинация
-	[Key.paginationFirst]: "Первая",
 	[Key.paginationPrev]: "Предыдущая",
 	[Key.paginationNext]: "Следующая",
-	[Key.paginationLast]: "Последняя",
 	[Key.paginationPage]: "Страница",
-	[Key.paginationOf]: "из",
-	[Key.paginationTotal]: ", всего",
-	[Key.paginationRecords]: " записей",
 	[Key.paginationJump]: "Перейти к странице",
 
 	// 404 Страница
@@ -235,7 +216,6 @@ export const ru: Translation = {
 	// Статистика просмотров
 	[Key.pageViews]: "Просмотры",
 	[Key.pageViewsLoading]: "Загрузка...",
-	[Key.pageViewsError]: "Статистика недоступна",
 
 	// Закреплено
 	[Key.pinned]: "Закреплено",
@@ -297,13 +277,8 @@ export const ru: Translation = {
 	[Key.sponsorTitle]: "Поддержать меня",
 	[Key.sponsorDescription]:
 		"Если мой контент был полезен для вас, добро пожаловать поддержать меня следующими способами. Ваша поддержка - это движущая сила моего постоянного творчества!",
-	[Key.sponsorMethods]: "Способы оплаты",
 	[Key.sponsorList]: "Спонсоры",
 	[Key.sponsorEmpty]: "Пока нет спонсоров",
-	[Key.sponsorAmount]: "Сумма",
-	[Key.sponsorDate]: "Дата",
-	[Key.sponsorMessage]: "Сообщение",
-	[Key.sponsorAnonymous]: "Анонимно",
 	[Key.scanToSponsor]: "Сканировать для поддержки",
 	[Key.sponsorGoTo]: "Перейти к спонсору",
 	[Key.sponsorButton]: "Поддержка и Поделиться",

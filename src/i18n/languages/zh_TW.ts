@@ -9,7 +9,6 @@ export const zh_TW: Translation = {
 	[Key.searchNoResults]: "找不到相關結果。",
 	[Key.searchTypeSomething]: "請輸入搜尋關鍵字。",
 	[Key.searchLoading]: "搜尋中...",
-	[Key.searchSummary]: "摘要",
 	[Key.searchContent]: "內容",
 	[Key.searchViewMore]: "查看更多結果 ({count} 個更多)",
 	[Key.other]: "其他",
@@ -57,7 +56,6 @@ export const zh_TW: Translation = {
 	[Key.projectStatusPublished]: "已發佈",
 	[Key.projectStatusArchived]: "已封存",
 
-	[Key.untitled]: "無標題",
 	[Key.uncategorized]: "未分類",
 	[Key.noTags]: "無標籤",
 
@@ -87,7 +85,6 @@ export const zh_TW: Translation = {
 	[Key.bangumi]: "番組計劃",
 
 	// 番組計劃
-	[Key.bangumiTitle]: "我的番組計劃",
 	[Key.bangumiSubtitle]: "記錄我的二次元之旅",
 
 	// 番組計劃篩選和狀態文本
@@ -128,14 +125,6 @@ export const zh_TW: Translation = {
 	[Key.bangumiFetchError]: "Bangumi 資料拉取失敗",
 	[Key.bangumiFetchErrorDesc]:
 		"構建時從 Bangumi API 獲取資料失敗，該頁面內容暫不可用。",
-	[Key.bangumiUsername]: "用戶名",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]: "提示：請在頁面配置中設置正確的Bangumi用戶名",
-	[Key.bangumiPrevPage]: "上一頁",
-	[Key.bangumiNextPage]: "下一頁",
-	[Key.bangumiCurrentPage]: "第",
-	[Key.bangumiTotalPages]: "頁，共",
-	[Key.bangumiPage]: "頁",
 
 	// 番組分類
 	[Key.bangumiCategoryBook]: "書籍",
@@ -146,8 +135,6 @@ export const zh_TW: Translation = {
 
 	// 番組數據更新
 	[Key.bangumiLastUpdated]: "資料更新日期",
-	[Key.bangumiUpdatedAt]: "構建時間",
-	[Key.bangumiDataStatic]: "靜態數據",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -180,14 +167,9 @@ export const zh_TW: Translation = {
 	[Key.malSeasonFall]: "秋季",
 
 	// 分頁
-	[Key.paginationFirst]: "首頁",
 	[Key.paginationPrev]: "上一頁",
 	[Key.paginationNext]: "下一頁",
-	[Key.paginationLast]: "末頁",
 	[Key.paginationPage]: "第",
-	[Key.paginationOf]: "頁，共",
-	[Key.paginationTotal]: "頁，總計",
-	[Key.paginationRecords]: "條記錄",
 	[Key.paginationJump]: "跳轉到指定頁",
 
 	// 404頁面
@@ -229,7 +211,6 @@ export const zh_TW: Translation = {
 	// 訪問量統計
 	[Key.pageViews]: "瀏覽量",
 	[Key.pageViewsLoading]: "載入中...",
-	[Key.pageViewsError]: "統計不可用",
 
 	// 置頂
 	[Key.pinned]: "置頂",
@@ -291,13 +272,8 @@ export const zh_TW: Translation = {
 	[Key.sponsorTitle]: "打賞支持",
 	[Key.sponsorDescription]:
 		"如果我的內容對你有幫助，歡迎通過以下方式打賞我，你的支持是我持續創作的動力！",
-	[Key.sponsorMethods]: "打賞方式",
 	[Key.sponsorList]: "打賞列表",
 	[Key.sponsorEmpty]: "暫無打賞記錄",
-	[Key.sponsorAmount]: "金額",
-	[Key.sponsorDate]: "日期",
-	[Key.sponsorMessage]: "留言",
-	[Key.sponsorAnonymous]: "匿名",
 	[Key.scanToSponsor]: "掃碼打賞",
 	[Key.sponsorGoTo]: "前往打賞",
 	[Key.sponsorButton]: "支持與分享",

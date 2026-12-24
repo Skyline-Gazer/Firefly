@@ -9,7 +9,6 @@ export const en: Translation = {
 	[Key.searchNoResults]: "No results found.",
 	[Key.searchTypeSomething]: "Type something to search...",
 	[Key.searchLoading]: "Searching...",
-	[Key.searchSummary]: "Summary",
 	[Key.searchContent]: "Content",
 	[Key.searchViewMore]: "View more results ({count} more)",
 	[Key.other]: "Other",
@@ -58,7 +57,6 @@ export const en: Translation = {
 	[Key.projectStatusPublished]: "Published",
 	[Key.projectStatusArchived]: "Archived",
 
-	[Key.untitled]: "Untitled",
 	[Key.uncategorized]: "Uncategorized",
 	[Key.noTags]: "No Tags",
 
@@ -88,7 +86,6 @@ export const en: Translation = {
 	[Key.bangumi]: "Bangumi",
 
 	// Bangumi Filter and Status Text
-	[Key.bangumiTitle]: "My Bangumi",
 	[Key.bangumiSubtitle]: "Record my ACG journey",
 	[Key.bangumiFilterAll]: "All",
 	[Key.bangumiFilterWatched]: "Watched",
@@ -127,16 +124,7 @@ export const en: Translation = {
 		"Possible reasons: username does not exist, network connection issue, or API limit",
 	[Key.bangumiFetchError]: "Bangumi Data Fetch Failed",
 	[Key.bangumiFetchErrorDesc]:
-		"Failed to fetch data from Bangumi API during build. This page is temporarily unavailable.",
-	[Key.bangumiUsername]: "Username",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"Tip: Please set the correct Bangumi username in the page configuration",
-	[Key.bangumiPrevPage]: "Previous",
-	[Key.bangumiNextPage]: "Next",
-	[Key.bangumiCurrentPage]: "Page",
-	[Key.bangumiTotalPages]: "of",
-	[Key.bangumiPage]: "page",
+		"Failed to fetch data from Bangumi API during build. This page is temporarily unavailable. Tip: set the correct Bangumi username in site configuration.",
 
 	// Bangumi Categories
 	[Key.bangumiCategoryBook]: "Book",
@@ -147,8 +135,6 @@ export const en: Translation = {
 
 	// Bangumi Data Update
 	[Key.bangumiLastUpdated]: "Data updated on",
-	[Key.bangumiUpdatedAt]: "Build time",
-	[Key.bangumiDataStatic]: "Static data",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -181,14 +167,9 @@ export const en: Translation = {
 	[Key.malSeasonFall]: "Fall",
 
 	// Pagination
-	[Key.paginationFirst]: "First",
 	[Key.paginationPrev]: "Previous",
 	[Key.paginationNext]: "Next",
-	[Key.paginationLast]: "Last",
 	[Key.paginationPage]: "Page",
-	[Key.paginationOf]: "of",
-	[Key.paginationTotal]: ", Total",
-	[Key.paginationRecords]: " records",
 	[Key.paginationJump]: "Jump to page",
 
 	// 404 Page
@@ -234,7 +215,6 @@ export const en: Translation = {
 	// Page Views Statistics
 	[Key.pageViews]: "Views",
 	[Key.pageViewsLoading]: "Loading...",
-	[Key.pageViewsError]: "Stats unavailable",
 
 	// Pinned
 	[Key.pinned]: "Pinned",
@@ -295,13 +275,8 @@ export const en: Translation = {
 	[Key.sponsorTitle]: "Support Me",
 	[Key.sponsorDescription]:
 		"If my content has been helpful to you, welcome to sponsor me through the following methods. Your support is the driving force for my continued creation!",
-	[Key.sponsorMethods]: "Payment Methods",
 	[Key.sponsorList]: "Sponsors",
 	[Key.sponsorEmpty]: "No sponsors yet",
-	[Key.sponsorAmount]: "Amount",
-	[Key.sponsorDate]: "Date",
-	[Key.sponsorMessage]: "Message",
-	[Key.sponsorAnonymous]: "Anonymous",
 	[Key.scanToSponsor]: "Scan to Sponsor",
 	[Key.sponsorGoTo]: "Go to Sponsor",
 	[Key.sponsorButton]: "Support & Share",

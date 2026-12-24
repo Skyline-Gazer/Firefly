@@ -9,7 +9,6 @@ export const es: Translation = {
 	[Key.searchNoResults]: "No se han encontrado resultados.",
 	[Key.searchTypeSomething]: "Escribe algo para buscar...",
 	[Key.searchLoading]: "Buscando...",
-	[Key.searchSummary]: "Resumen",
 	[Key.searchContent]: "Contenido",
 	[Key.searchViewMore]: "Ver más resultados ({count} más)",
 	[Key.other]: "Otros",
@@ -58,7 +57,6 @@ export const es: Translation = {
 	[Key.projectStatusPublished]: "Publicado",
 	[Key.projectStatusArchived]: "Archivado",
 
-	[Key.untitled]: "Sin título",
 	[Key.uncategorized]: "Sin categoría",
 	[Key.noTags]: "Sin etiquetas",
 
@@ -88,7 +86,6 @@ export const es: Translation = {
 	[Key.bangumi]: "Bangumi",
 
 	// Bangumi Filter and Status Text
-	[Key.bangumiTitle]: "Mi Bangumi",
 	[Key.bangumiSubtitle]: "Registro de mi viaje por el mundo ACG",
 	[Key.bangumiFilterAll]: "Todo",
 	[Key.bangumiFilterWatched]: "Visto",
@@ -127,16 +124,7 @@ export const es: Translation = {
 		"Posibles causas: el nombre de usuario no existe, hay un problema de conexión o se ha alcanzado el límite de la API",
 	[Key.bangumiFetchError]: "Error al obtener los datos de Bangumi",
 	[Key.bangumiFetchErrorDesc]:
-		"No se han podido obtener los datos de la API de Bangumi durante la compilación. Esta página no está disponible temporalmente.",
-	[Key.bangumiUsername]: "Nombre de usuario",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"Consejo: indica el nombre de usuario correcto de Bangumi en la configuración de la página",
-	[Key.bangumiPrevPage]: "Anterior",
-	[Key.bangumiNextPage]: "Siguiente",
-	[Key.bangumiCurrentPage]: "Página",
-	[Key.bangumiTotalPages]: "de",
-	[Key.bangumiPage]: "página",
+		"No se han podido obtener los datos de la API de Bangumi durante la compilación. Esta página no está disponible temporalmente. Consejo: indica el nombre de usuario correcto de Bangumi en la configuración de la página.",
 
 	// Bangumi Categories
 	[Key.bangumiCategoryBook]: "Libros",
@@ -147,8 +135,6 @@ export const es: Translation = {
 
 	// Bangumi Data Update
 	[Key.bangumiLastUpdated]: "Datos actualizados el",
-	[Key.bangumiUpdatedAt]: "Fecha de compilación",
-	[Key.bangumiDataStatic]: "Datos estáticos",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -181,14 +167,9 @@ export const es: Translation = {
 	[Key.malSeasonFall]: "Otoño",
 
 	// Pagination
-	[Key.paginationFirst]: "Primera",
 	[Key.paginationPrev]: "Anterior",
 	[Key.paginationNext]: "Siguiente",
-	[Key.paginationLast]: "Última",
 	[Key.paginationPage]: "Página",
-	[Key.paginationOf]: "de",
-	[Key.paginationTotal]: ", total",
-	[Key.paginationRecords]: " registros",
 	[Key.paginationJump]: "Ir a la página",
 
 	// 404 Page
@@ -235,7 +216,6 @@ export const es: Translation = {
 	// Page Views Statistics
 	[Key.pageViews]: "Visitas",
 	[Key.pageViewsLoading]: "Cargando...",
-	[Key.pageViewsError]: "Estadísticas no disponibles",
 
 	// Pinned
 	[Key.pinned]: "Fijado",
@@ -296,13 +276,8 @@ export const es: Translation = {
 	[Key.sponsorTitle]: "Apóyame",
 	[Key.sponsorDescription]:
 		"Si mi contenido te ha resultado útil, puedes apoyarme a través de los siguientes métodos. ¡Tu apoyo me anima a seguir creando!",
-	[Key.sponsorMethods]: "Métodos de pago",
 	[Key.sponsorList]: "Patrocinadores",
 	[Key.sponsorEmpty]: "Aún no hay patrocinadores",
-	[Key.sponsorAmount]: "Importe",
-	[Key.sponsorDate]: "Fecha",
-	[Key.sponsorMessage]: "Mensaje",
-	[Key.sponsorAnonymous]: "Anónimo",
 	[Key.scanToSponsor]: "Escanea para apoyar",
 	[Key.sponsorGoTo]: "Ir a patrocinar",
 	[Key.sponsorButton]: "Apoyar y compartir",

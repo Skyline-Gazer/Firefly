@@ -6,7 +6,6 @@ enum I18nKey {
 	searchNoResults = "searchNoResults",
 	searchTypeSomething = "searchTypeSomething",
 	searchLoading = "searchLoading",
-	searchSummary = "searchSummary",
 	searchContent = "searchContent",
 	searchViewMore = "searchViewMore",
 	other = "other",
@@ -37,7 +36,6 @@ enum I18nKey {
 	commentSubtitle = "commentSubtitle",
 	commentNotConfigured = "commentNotConfigured",
 
-	untitled = "untitled",
 	uncategorized = "uncategorized",
 	noTags = "noTags",
 
@@ -84,7 +82,6 @@ enum I18nKey {
 	projectStatusArchived = "projectStatusArchived",
 
 	// 番组计划筛选和状态文本
-	bangumiTitle = "bangumiTitle",
 	bangumiSubtitle = "bangumiSubtitle",
 	bangumiFilterAll = "bangumiFilterAll",
 	bangumiFilterWatched = "bangumiFilterWatched",
@@ -120,14 +117,6 @@ enum I18nKey {
 	bangumiNoDataDescription = "bangumiNoDataDescription",
 	bangumiEmpty = "bangumiEmpty",
 	bangumiEmptyReason = "bangumiEmptyReason",
-	bangumiUsername = "bangumiUsername",
-	bangumiApi = "bangumiApi",
-	bangumiConfigTip = "bangumiConfigTip",
-	bangumiPrevPage = "bangumiPrevPage",
-	bangumiNextPage = "bangumiNextPage",
-	bangumiCurrentPage = "bangumiCurrentPage",
-	bangumiTotalPages = "bangumiTotalPages",
-	bangumiPage = "bangumiPage",
 
 	// 番组错误
 	bangumiFetchError = "bangumiFetchError",
@@ -142,8 +131,6 @@ enum I18nKey {
 
 	// 番组数据更新
 	bangumiLastUpdated = "bangumiLastUpdated",
-	bangumiUpdatedAt = "bangumiUpdatedAt",
-	bangumiDataStatic = "bangumiDataStatic",
 
 	// MyAnimeList
 	mal = "mal",
@@ -173,14 +160,9 @@ enum I18nKey {
 	malSeasonFall = "malSeasonFall",
 
 	// 分页
-	paginationFirst = "paginationFirst",
 	paginationPrev = "paginationPrev",
 	paginationNext = "paginationNext",
-	paginationLast = "paginationLast",
 	paginationPage = "paginationPage",
-	paginationOf = "paginationOf",
-	paginationTotal = "paginationTotal",
-	paginationRecords = "paginationRecords",
 	paginationJump = "paginationJump",
 
 	// 404页面
@@ -221,7 +203,6 @@ enum I18nKey {
 	// 访问量统计
 	pageViews = "pageViews",
 	pageViewsLoading = "pageViewsLoading",
-	pageViewsError = "pageViewsError",
 
 	// 置顶
 	pinned = "pinned",
@@ -279,13 +260,8 @@ enum I18nKey {
 	sponsor = "sponsor",
 	sponsorTitle = "sponsorTitle",
 	sponsorDescription = "sponsorDescription",
-	sponsorMethods = "sponsorMethods",
 	sponsorList = "sponsorList",
 	sponsorEmpty = "sponsorEmpty",
-	sponsorAmount = "sponsorAmount",
-	sponsorDate = "sponsorDate",
-	sponsorMessage = "sponsorMessage",
-	sponsorAnonymous = "sponsorAnonymous",
 	scanToSponsor = "scanToSponsor",
 	sponsorGoTo = "sponsorGoTo",
 	sponsorButton = "sponsorButton",
