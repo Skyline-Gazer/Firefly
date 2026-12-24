@@ -1,4 +1,4 @@
-import { url } from "@/utils/url-utils";
+import { routeInfo } from "@/i18n/ui";
 /**
  * 导航工具函数
  * 提供统一的页面导航功能，支持 Swup 无刷新跳转
@@ -39,6 +39,21 @@ export function navigateToPage(
 			element.scrollIntoView({ behavior: "smooth" });
 		}
 		return;
+	}
+
+	// UI locale prefix changes need a full navigation so SSR + html[lang] stay consistent.
+	try {
+		const target = new URL(url, window.location.href);
+		if (
+			target.origin === window.location.origin &&
+			routeInfo(window.location.pathname).prefix !==
+				routeInfo(target.pathname).prefix
+		) {
+			fallbackNavigation(url, options);
+			return;
+		}
+	} catch {
+		/* continue with Swup */
 	}
 
 	// 检查 Swup 是否可用

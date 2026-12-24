@@ -1,6 +1,8 @@
 <script lang="ts">
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import { getDefaultHue, getHue, setHue } from "@/utils/setting-utils";
 import { fromHSV, paletteHue, parseColor, readableLinkAccent, toHex, toHSV, type RGB } from "@/utils/theme-color";
 
@@ -89,7 +91,7 @@ function editChannel(index: number, value: string) {
 
 <div class="section-title">
 	{label}
-	<button type="button" aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+	<button type="button" aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 		class:opacity-0={!custom} disabled={!custom} onclick={reset}>
 		<Icon icon="fa7-solid:arrow-rotate-left" class="text-[0.75rem]" />
 	</button>

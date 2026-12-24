@@ -19,6 +19,7 @@ import { initIconLoader } from "@/utils/icon-loader";
 import { initImageLoadFadeIn } from "@/utils/lqip-utils";
 import { initScroll } from "@/utils/scroll-utils";
 import { initThemeListener, initWallpaperMode } from "@/utils/setting-utils";
+import { routeInfo } from "@/i18n/ui";
 import { setupSwupTransitions } from "@/utils/swup-transitions";
 import { initTouchCodeCopyReveal } from "@/utils/touch-copy-utils";
 
@@ -52,6 +53,30 @@ export function initLayout(): void {
 	]);
 
 	setupSwupTransitions();
+	document.addEventListener(
+		"click",
+		(event) => {
+			const anchor =
+				event.target instanceof Element
+					? event.target.closest("a[href]")
+					: null;
+			if (!(anchor instanceof HTMLAnchorElement)) return;
+			if (anchor.hasAttribute("data-no-swup")) return;
+			try {
+				const target = new URL(anchor.href);
+				if (target.origin !== location.origin) return;
+				const fromPrefix = routeInfo(location.pathname).prefix;
+				const toPrefix = routeInfo(target.pathname).prefix;
+				if (fromPrefix !== toPrefix && window.swup) {
+					event.preventDefault();
+					location.assign(target.href);
+				}
+			} catch {
+				/* allow default navigation */
+			}
+		},
+		true,
+	);
 	initFullscreenWallpaper();
 	registerContentOverflowListeners();
 	// 滚动路径不再读取布局；先在初始化时填充侧边栏 top 容器可见性缓存

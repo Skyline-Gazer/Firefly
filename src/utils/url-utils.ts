@@ -1,4 +1,4 @@
-import { uiPath, uiPrefix } from "../i18n/ui";
+import { routeInfo, uiPath, uiPrefix } from "../i18n/ui";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 
@@ -77,9 +77,14 @@ export function getSearchUrl(query: string): string {
 // 避免 ?tag=/?category=/?q= 这类服务端渲染下会被写进 Astro.url 的重复内容 URL
 // 自我 canonical。分页（/2/）、文章页等无查询串的路径保持原样。
 export function getCanonicalUrl(urlObj: URL): string {
-	const pathname = urlObj.pathname;
-	if (pathname === "/archive/" || pathname === "/search/") {
-		return new URL(pathname, urlObj.origin).toString();
+	const { path } = routeInfo(urlObj.pathname);
+	const stripQuery =
+		path === "/" ||
+		path === "/archive/" ||
+		path === "/search/" ||
+		/^\/\d+\/?$/.test(path);
+	if (stripQuery && urlObj.search) {
+		return new URL(urlObj.pathname, urlObj.origin).toString();
 	}
 	return urlObj.toString();
 }
