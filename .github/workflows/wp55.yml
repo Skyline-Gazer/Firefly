@@ -1,0 +1,39 @@
+name: WP55 isolated image measurement
+on:
+  push:
+    branches: [test/wp55-images]
+permissions:
+  contents: read
+jobs:
+  images:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    strategy:
+      fail-fast: false
+      matrix:
+        ref: [336132a7c583ef61bd10c14ff89f7532d1695123, 68a790fe9af604d126c41001e3553b7c7b592e04]
+    steps:
+      - uses: actions/checkout@v4
+      - run: cp scripts/wp55.cjs /tmp/wp55.cjs
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ matrix.ref }}
+          persist-credentials: false
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - uses: pnpm/action-setup@v4
+      - run: pnpm install --frozen-lockfile
+      - run: pnpm build
+      - run: |
+          cp /tmp/wp55.cjs .
+          mkdir shots
+          root=dist
+          if test -d dist/client; then root=dist/client; fi
+          python3 -m http.server 8080 --bind 127.0.0.1 -d "$root" >/tmp/site.log 2>&1 &
+          node wp55.cjs
+      - uses: actions/upload-artifact@v4
+        with:
+          name: shots-${{ matrix.ref }}
+          path: shots
+          retention-days: 2
