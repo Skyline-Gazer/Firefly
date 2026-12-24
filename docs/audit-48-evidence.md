@@ -6,7 +6,7 @@ Branch: `fix/audit-48-purge` · baseline `e41d0e6e`.
 
 | Suite | Count | Notes |
 |-------|------:|-------|
-| `pnpm test` (vitest) | **84** | ghc (67) + utils (17); includes coalesce, AST scan, card clients |
+| `pnpm test` (vitest) | **93** | ghc scan draft YAML (`gray-matter`) + coalesce, AST scan, card clients |
 | `pnpm test:code-groups` (Playwright) | **34** | desktop + mobile; GitHub cards, audit regression, code-groups |
 | `src/utils/theme-color.test.ts` | 3 | readable link accent |
 
@@ -19,6 +19,10 @@ pnpm check
 pnpm type-check
 pnpm build
 ```
+
+## GHC whitelist scan — draft posts (#03)
+
+`github-ghc-scan.ts` uses `gray-matter` (same family as `remark-wiki-link`) with production rule `data.draft !== true`. Invalid frontmatter is **not** scanned (no manifest / build snapshot routes). Vitest covers `draft: true`, inline comments, `True`, quoted keys, `.md` / `.mdx`.
 
 ## Not verified this round
 

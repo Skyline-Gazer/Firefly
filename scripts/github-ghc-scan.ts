@@ -1,6 +1,7 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
+import matter from "gray-matter";
 import { extractGithubDirectives } from "../src/ghc/markdown-directives";
 import { resourceIdForRoute } from "../src/ghc/ids";
 import { isValidRef, validateRepoPath } from "../src/ghc/path-validation";
@@ -9,18 +10,34 @@ import { isValidGithubRepository } from "../src/utils/github-card-utils";
 
 const CONTENT_GLOB = "src/content/**/*.{md,mdx}";
 
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
+type ParsedContentFile =
+	| { ok: true; data: Record<string, unknown>; body: string }
+	| { ok: false };
 
-function markdownBody(raw: string): string {
-	const match = raw.match(FRONTMATTER);
-	return match ? raw.slice(match[0].length) : raw;
+/** Same rule as production `getCollection` filters: `data.draft !== true`. */
+export function isDraftContent(raw: string): boolean {
+	const parsed = parseContentFile(raw);
+	if (!parsed.ok) return false;
+	return parsed.data.draft === true;
 }
 
-function isDraftContent(raw: string): boolean {
-	const match = raw.match(FRONTMATTER);
-	if (!match) return false;
-	const fm = match[1];
-	return /^draft:\s*true\s*$/m.test(fm) || /\ndraft:\s*true\b/.test(fm);
+/** Skip draft posts and any file whose frontmatter cannot be parsed safely. */
+export function shouldScanContentFile(raw: string): boolean {
+	const parsed = parseContentFile(raw);
+	if (!parsed.ok) return false;
+	return parsed.data.draft !== true;
+}
+
+export function parseContentFile(raw: string): ParsedContentFile {
+	try {
+		const { data, content } = matter(raw);
+		if (data === null || typeof data !== "object" || Array.isArray(data)) {
+			return { ok: false };
+		}
+		return { ok: true, data: data as Record<string, unknown>, body: content };
+	} catch {
+		return { ok: false };
+	}
 }
 
 function parseLineRange(
@@ -64,8 +81,9 @@ export async function collectGhcRoutesFromContent(
 
 	for (const file of files) {
 		const raw = await fs.readFile(file, "utf-8");
-		if (isDraftContent(raw)) continue;
-		const directives = extractGithubDirectives(markdownBody(raw));
+		const parsed = parseContentFile(raw);
+		if (!parsed.ok || parsed.data.draft === true) continue;
+		const directives = extractGithubDirectives(parsed.body);
 
 		for (const directive of directives) {
 			if (directive.kind === "github") {
