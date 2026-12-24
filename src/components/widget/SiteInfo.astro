@@ -31,7 +31,7 @@ try {
 	const pkg = JSON.parse(
 		readFileSync(new URL("../../../package.json", import.meta.url), "utf-8"),
 	);
-	blogVersion = pkg.version || "Firefly unknown";
+	blogVersion = pkg.version || "unknown";
 } catch {}
 
 // Astro 版本（从已安装的 astro 包读取）
@@ -105,8 +105,8 @@ const mainItems = [
 	{
 		icon: "mdi:clover",
 		label: i18n(I18nKey.siteInfoBlogVersion),
-		value: `Firefly v${blogVersion}`,
-		href: "https://github.com/CuteLeaf/Firefly",
+		value: `Shigure v${blogVersion}`,
+		href: "https://github.com/Skyline-Gazer/Shigure",
 	},
 	{
 		icon: "material-symbols:copyright-outline",
@@ -130,9 +130,14 @@ const detailItems: {
 		fullWidth: true,
 	},
 	{
-		icon: "mdi:clover",
-		label: "Firefly",
+		icon: "material-symbols:layers-outline",
+		label: "Shigure",
 		value: `v${blogVersion}`,
+	},
+	{
+		icon: "mdi:clover",
+		label: "Firefly (upstream)",
+		value: "CuteLeaf/Firefly",
 	},
 	{
 		icon: "material-symbols:rocket-launch-outline",

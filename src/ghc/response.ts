@@ -24,7 +24,7 @@ export function applyBrowserCache(
 	cacheKey: string,
 ): Headers {
 	const next = new Headers(headers);
-	const maxAge = Math.min(BROWSER_MAX_AGE_SECONDS, ttlSeconds);
+	const maxAge = Math.min(BROWSER_MAX_AGE_SECONDS, Math.max(0, ttlSeconds));
 	next.set(
 		"Cache-Control",
 		`public, max-age=${maxAge}, s-maxage=${ttlSeconds}, stale-while-revalidate=${staleSeconds}`,

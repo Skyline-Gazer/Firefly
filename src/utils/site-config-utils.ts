@@ -40,6 +40,33 @@ function normalizeSiteLang(
 	return undefined;
 }
 
+function readSiteUrlEnv(): string | undefined {
+	const fromProcess =
+		typeof process !== "undefined" ? process.env.SITE_URL : undefined;
+	if (fromProcess?.trim()) return fromProcess.trim();
+	try {
+		const raw = (import.meta.env as Record<string, unknown>).SITE_URL;
+		if (typeof raw === "string" && raw.trim()) return raw.trim();
+		const pub = (import.meta.env as Record<string, unknown>).PUBLIC_SITE_URL;
+		if (typeof pub === "string" && pub.trim()) return pub.trim();
+	} catch {
+		/* astro.config / Node script context */
+	}
+	return undefined;
+}
+
+/** Canonical site origin for RSS, sitemap, OG. Set SITE_URL when deploying. */
+export function resolveSiteUrl(placeholder: string): string {
+	const raw = readSiteUrlEnv();
+	if (!raw) return placeholder;
+	try {
+		const url = new URL(raw.includes("://") ? raw : `https://${raw}`);
+		return url.origin;
+	} catch {
+		return placeholder;
+	}
+}
+
 // 站点语言，环境变量 PUBLIC_SITE_LANG 优先，未设置或无法识别时使用默认值
 // 例如在部署平台设置 PUBLIC_SITE_LANG=en 即可让站点以英文构建，无需修改配置文件
 export function resolveSiteLang(

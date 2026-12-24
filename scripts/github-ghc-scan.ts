@@ -1,33 +1,43 @@
 import fs from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
+import matter from "gray-matter";
+import { extractGithubDirectives } from "../src/ghc/markdown-directives";
 import { resourceIdForRoute } from "../src/ghc/ids";
 import { isValidRef, validateRepoPath } from "../src/ghc/path-validation";
 import type { GhcManifest, GhcRoute } from "../src/ghc/types";
 import { isValidGithubRepository } from "../src/utils/github-card-utils";
 
 const CONTENT_GLOB = "src/content/**/*.{md,mdx}";
-const GITHUB_DIRECTIVE =
-	/::github\s*\{[^}]*\brepo\s*=\s*["']([^"']+)["'][^}]*\}/g;
-const GITHUB_FILE_DIRECTIVE =
-	/::githubfile\s*\{([^}]+)\}/g;
-const ATTR_PATTERN = /(\w+)\s*=\s*["']([^"']*)["']/g;
 
-const FRONTMATTER = /^---\r?\n([\s\S]*?)\r?\n---/;
+type ParsedContentFile =
+	| { ok: true; data: Record<string, unknown>; body: string }
+	| { ok: false };
 
-function parseAttributes(block: string): Record<string, string> {
-	const attrs: Record<string, string> = {};
-	for (const match of block.matchAll(ATTR_PATTERN)) {
-		attrs[match[1]] = match[2];
-	}
-	return attrs;
+/** Same rule as production `getCollection` filters: `data.draft !== true`. */
+export function isDraftContent(raw: string): boolean {
+	const parsed = parseContentFile(raw);
+	if (!parsed.ok) return false;
+	return parsed.data.draft === true;
 }
 
-function isDraftContent(raw: string): boolean {
-	const match = raw.match(FRONTMATTER);
-	if (!match) return false;
-	const fm = match[1];
-	return /^draft:\s*true\s*$/m.test(fm) || /\ndraft:\s*true\b/.test(fm);
+/** Skip draft posts and any file whose frontmatter cannot be parsed safely. */
+export function shouldScanContentFile(raw: string): boolean {
+	const parsed = parseContentFile(raw);
+	if (!parsed.ok) return false;
+	return parsed.data.draft !== true;
+}
+
+export function parseContentFile(raw: string): ParsedContentFile {
+	try {
+		const { data, content } = matter(raw);
+		if (data === null || typeof data !== "object" || Array.isArray(data)) {
+			return { ok: false };
+		}
+		return { ok: true, data: data as Record<string, unknown>, body: content };
+	} catch {
+		return { ok: false };
+	}
 }
 
 function parseLineRange(
@@ -56,7 +66,9 @@ function parseLineRange(
 	return null;
 }
 
-export async function collectGhcRoutes(): Promise<GhcRoute[]> {
+export async function collectGhcRoutesFromContent(
+	files: string[],
+): Promise<GhcRoute[]> {
 	const routes: GhcRoute[] = [];
 	const seen = new Set<string>();
 
@@ -67,21 +79,23 @@ export async function collectGhcRoutes(): Promise<GhcRoute[]> {
 		routes.push(route);
 	};
 
-	const files = await glob(CONTENT_GLOB);
 	for (const file of files) {
 		const raw = await fs.readFile(file, "utf-8");
-		if (isDraftContent(raw)) continue;
+		const parsed = parseContentFile(raw);
+		if (!parsed.ok || parsed.data.draft === true) continue;
+		const directives = extractGithubDirectives(parsed.body);
 
-		for (const match of raw.matchAll(GITHUB_DIRECTIVE)) {
-			const repo = match[1];
-			if (!isValidGithubRepository(repo)) continue;
-			const [owner, name] = repo.split("/");
-			addRoute({ kind: "repo", owner, repo: name });
-			addRoute({ kind: "avatar", owner, size: 32 });
-		}
+		for (const directive of directives) {
+			if (directive.kind === "github") {
+				const repo = directive.repo;
+				if (!isValidGithubRepository(repo)) continue;
+				const [owner, name] = repo.split("/");
+				addRoute({ kind: "repo", owner, repo: name });
+				addRoute({ kind: "avatar", owner, size: 32 });
+				continue;
+			}
 
-		for (const match of raw.matchAll(GITHUB_FILE_DIRECTIVE)) {
-			const attrs = parseAttributes(match[1]);
+			const attrs = directive.attrs;
 			const repo = attrs.repo;
 			const filePath = attrs.path;
 			const ref = attrs.ref?.trim() || undefined;
@@ -111,6 +125,11 @@ export async function collectGhcRoutes(): Promise<GhcRoute[]> {
 	}
 
 	return routes;
+}
+
+export async function collectGhcRoutes(): Promise<GhcRoute[]> {
+	const files = await glob(CONTENT_GLOB);
+	return collectGhcRoutesFromContent(files);
 }
 
 export function routesToManifest(routes: GhcRoute[]): GhcManifest {

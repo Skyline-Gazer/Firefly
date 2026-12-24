@@ -3,21 +3,21 @@
 ---
 <script>
   import { formatCount } from "@/utils/github-card-utils";
+  import { fetchGhcResource } from "@/utils/ghc-fetch";
+  import {
+    planRepoCardRefresh,
+    REVOKED_REPO_TEXT,
+    type GithubRepoPayload,
+    type RepoCardTextSnapshot,
+  } from "@/utils/github-repo-card-client";
 
   const CACHE_KEY_PREFIX = "firefly-ghc:";
   const CACHE_TTL = 30 * 60 * 1000;
 
-  interface GithubRepoPayload {
-    description: string | null;
-    language: string | null;
-    forks: number;
-    stargazers_count: number;
-    license?: { spdx_id?: string } | null;
-    owner?: { login?: string };
-  }
-
-  const inflight = new Map<string, Promise<unknown>>();
-  const done = new Set<string>();
+  const inflight = new Map<
+    string,
+    Promise<import("@/utils/ghc-fetch").GhcClientResult<GithubRepoPayload>>
+  >();
 
   function readCache(key: string): GithubRepoPayload | null {
     try {
@@ -59,25 +59,28 @@
     }
   }
 
-  function resetRepoPlaceholder(card: Element): void {
+  function captureStaticText(card: Element): RepoCardTextSnapshot {
+    const initialText = (selector: string) =>
+      card.querySelector(selector)?.textContent ?? "";
+    return {
+      stars: initialText(".gc-stars"),
+      forks: initialText(".gc-forks"),
+      description: initialText(".gc-description"),
+      language: initialText(".gc-language"),
+      license: initialText(".gc-license"),
+    };
+  }
+
+  function applyText(card: Element, text: RepoCardTextSnapshot): void {
     const setText = (selector: string, value: string) => {
       const el = card.querySelector(selector);
       if (el) el.textContent = value;
     };
-    setText(".gc-stars", "—");
-    setText(".gc-forks", "—");
-    setText(".gc-description", "Description not set");
-    setText(".gc-language", "Unavailable");
-    setText(".gc-license", "no-license");
-  }
-
-  async function fetchGhcJson(resourceId: string): Promise<GithubRepoPayload | null> {
-    const response = await fetch(`/ghc/i/${resourceId}`, {
-      credentials: "same-origin",
-      signal: AbortSignal.timeout(8000),
-    });
-    if (!response.ok) return null;
-    return (await response.json()) as GithubRepoPayload;
+    setText(".gc-stars", text.stars);
+    setText(".gc-forks", text.forks);
+    setText(".gc-description", text.description);
+    setText(".gc-language", text.language);
+    setText(".gc-license", text.license);
   }
 
   function applyAvatar(card: Element, avatarId: string): void {
@@ -89,20 +92,28 @@
   }
 
   function applyData(card: Element, data: GithubRepoPayload): void {
-    const setText = (selector: string, value: string) => {
-      const el = card.querySelector(selector);
-      if (el) el.textContent = value;
-    };
+    applyText(card, {
+      stars: formatCount(data.stargazers_count),
+      forks: formatCount(data.forks),
+      description:
+        data.description?.replace(/:[a-zA-Z0-9_]+:/g, "") ||
+        "Description not set",
+      language: data.language ?? "Unavailable",
+      license: data.license?.spdx_id || "no-license",
+    });
+    card.classList.remove("fetch-waiting", "fetch-error", "fetch-revoked");
+  }
 
-    setText(".gc-stars", formatCount(data.stargazers_count));
-    setText(".gc-forks", formatCount(data.forks));
-    setText(
-      ".gc-description",
-      data.description?.replace(/:[a-zA-Z0-9_]+:/g, "") || "Description not set",
-    );
-    setText(".gc-language", data.language ?? "Unavailable");
-    setText(".gc-license", data.license?.spdx_id || "no-license");
-    card.classList.remove("fetch-waiting", "fetch-error");
+  function applyRevoked(card: Element): void {
+    applyText(card, REVOKED_REPO_TEXT);
+    card.classList.add("fetch-revoked", "fetch-error");
+    card.classList.remove("fetch-waiting");
+  }
+
+  function applyStatic(card: Element, snapshot: RepoCardTextSnapshot): void {
+    applyText(card, snapshot);
+    card.classList.remove("fetch-waiting", "fetch-revoked");
+    card.classList.add("fetch-error");
   }
 
   function enhanceCard(card: HTMLElement): void {
@@ -112,39 +123,38 @@
     );
     if (!repoId) return;
 
+    const staticFallback = captureStaticText(card);
+
     if (avatarId) applyAvatar(card, avatarId);
 
     const cached = readCache(repoId);
     if (cached) applyData(card, cached);
 
-    let promise = inflight.get(repoId) as
-      | Promise<GithubRepoPayload | null>
-      | undefined;
+    let promise = inflight.get(repoId);
     if (!promise) {
-      promise = fetchGhcJson(repoId)
-        .then((data) => {
-          if (data) writeCache(repoId, data);
-          return data;
-        })
-        .catch((error) => {
-          console.warn("[GITHUB-CARD] /ghc failed", error);
-          return null;
-        })
-        .finally(() => {
-          inflight.delete(repoId);
-          done.add(repoId);
-        });
-      inflight.set(repoId, promise);
+      const pending = fetchGhcResource<GithubRepoPayload>(`/ghc/i/${repoId}`);
+      inflight.set(repoId, pending);
+      pending.finally(() => inflight.delete(repoId));
+      promise = pending;
     }
 
     if (!cached) card.classList.add("fetch-waiting");
-    promise.then((data) => {
-      if (data) {
-        applyData(card, data);
-      } else {
+    promise.then((result) => {
+      const plan = planRepoCardRefresh(result);
+      if (plan.action === "apply") {
+        writeCache(repoId, plan.data);
+        applyData(card, plan.data);
+        return;
+      }
+      if (plan.action === "revoked") {
         removeCache(repoId);
-        card.classList.add("fetch-error");
-        if (cached) resetRepoPlaceholder(card);
+        applyRevoked(card);
+        return;
+      }
+      if (plan.action === "static") {
+        removeCache(repoId);
+        applyStatic(card, staticFallback);
+        return;
       }
       card.classList.remove("fetch-waiting");
     });

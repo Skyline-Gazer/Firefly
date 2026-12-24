@@ -3,7 +3,15 @@ import type { GhcBindings, GhcRoute } from "./types";
 const GITHUB_API_BASE = "https://api.github.com";
 const GITHUB_AVATAR_BASE = "https://github.com";
 const API_VERSION = "2022-11-28";
-const USER_AGENT = "Firefly-GHC/1.0";
+const USER_AGENT = "Shigure-GHC/1.0";
+type CachedGithubResponse = {
+	status: number;
+	statusText: string;
+	headers: Headers;
+	body: ArrayBuffer;
+};
+
+const inflightGithub = new Map<string, Promise<CachedGithubResponse>>();
 
 export function buildGithubUrl(route: GhcRoute): URL {
 	if (route.kind === "avatar") {
@@ -57,10 +65,34 @@ export async function fetchGithub(
 		if (token) headers.set("Authorization", `Bearer ${token}`);
 	}
 
-	return fetch(url, {
-		method: "GET",
-		headers,
-		signal: AbortSignal.timeout(8000),
+	const requestKey = url.toString();
+	let shared = inflightGithub.get(requestKey);
+	if (!shared) {
+		shared = fetch(url, {
+			method: "GET",
+			headers,
+			signal: AbortSignal.timeout(8000),
+		})
+			.then(async (response) => {
+				const body = await response.arrayBuffer();
+				return {
+					status: response.status,
+					statusText: response.statusText,
+					headers: response.headers,
+					body,
+				};
+			})
+			.finally(() => {
+				inflightGithub.delete(requestKey);
+			});
+		inflightGithub.set(requestKey, shared);
+	}
+
+	const cached = await shared;
+	return new Response(cached.body.slice(0), {
+		status: cached.status,
+		statusText: cached.statusText,
+		headers: cached.headers,
 	});
 }
 

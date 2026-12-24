@@ -1,5 +1,9 @@
 import fs from "node:fs/promises";
 import path from "node:path";
+import {
+	encodeGithubBlobPath,
+	sliceFileLines,
+} from "../src/ghc/line-range";
 import { fileSnapshotKey } from "../src/ghc/snapshot-keys";
 import { isLikelyBinaryText, MAX_FILE_BYTES } from "../src/ghc/path-validation";
 import type { GhcRoute } from "../src/ghc/types";
@@ -27,15 +31,6 @@ type FileSnapshot = {
 };
 
 type SnapshotCache = Record<string, FileSnapshot>;
-
-function sliceLines(
-	content: string,
-	startLine: number,
-	endLine: number,
-): string {
-	const lines = content.split("\n");
-	return lines.slice(startLine - 1, endLine).join("\n");
-}
 
 type BundleFetchResult =
 	| { status: "ok"; snapshot: FileSnapshot }
@@ -104,14 +99,15 @@ async function fetchBundleSnapshot(
 	const fullText = raw.toString("utf-8");
 	if (isLikelyBinaryText(fullText)) return { status: "gone" };
 
-	const startLine = route.startLine ?? 1;
-	const totalLines = fullText.split("\n").length;
 	const hasRange =
 		route.startLine !== undefined || route.endLine !== undefined;
-	const endLine = hasRange
-		? (route.endLine ?? route.startLine ?? startLine)
-		: totalLines;
-	const content = sliceLines(fullText, startLine, endLine);
+	const sliced = sliceFileLines(
+		fullText,
+		route.startLine,
+		hasRange ? route.endLine : undefined,
+	);
+	if (!sliced.ok) return { status: "gone" };
+	const { content, startLine, endLine } = sliced;
 
 	const message =
 		typeof latest.commit?.message === "string"
@@ -138,7 +134,7 @@ async function fetchBundleSnapshot(
 			language: null,
 			commitMessage: message,
 			commitDate,
-			blobUrl: `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${route.path}${lineHash}`,
+			blobUrl: `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${encodeGithubBlobPath(route.path)}${lineHash}`,
 		},
 	};
 }

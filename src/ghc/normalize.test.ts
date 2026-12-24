@@ -1,6 +1,38 @@
 import { describe, expect, it } from "vitest";
 import { normalizeUpstreamBody } from "./normalize";
 
+describe("normalizeUpstreamBody passthrough", () => {
+	it("returns avatar image bytes unchanged", () => {
+		const png = new Uint8Array([137, 80, 78, 71]);
+		const result = normalizeUpstreamBody(
+			{ kind: "avatar", owner: "octocat", size: 32 },
+			png,
+			"image/png",
+			"https://site.test",
+		);
+		expect(result).toBe(png);
+	});
+});
+
+describe("normalizeUpstreamBody content type guard", () => {
+	it("rejects non-json contents payloads", () => {
+		const body = new TextEncoder().encode("plain text");
+		const result = normalizeUpstreamBody(
+			{
+				kind: "contents",
+				owner: "o",
+				repo: "r",
+				path: "f.txt",
+				ref: "main",
+			},
+			body,
+			"text/plain",
+			"https://site.test",
+		);
+		expect(result).toMatchObject({ error: { status: 415 } });
+	});
+});
+
 describe("normalizeUpstreamBody repo privacy", () => {
 	it("rejects private repo JSON", () => {
 		const body = new TextEncoder().encode(

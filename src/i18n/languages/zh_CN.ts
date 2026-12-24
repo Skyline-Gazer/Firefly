@@ -9,7 +9,6 @@ export const zh_CN: Translation = {
 	[Key.searchNoResults]: "找不到相关结果。",
 	[Key.searchTypeSomething]: "请输入搜索关键词。",
 	[Key.searchLoading]: "正在搜索...",
-	[Key.searchSummary]: "摘要",
 	[Key.searchContent]: "内容",
 	[Key.searchViewMore]: "查看更多结果 ({count} 个更多)",
 	[Key.other]: "其他",
@@ -57,7 +56,6 @@ export const zh_CN: Translation = {
 	[Key.projectStatusPublished]: "已发布",
 	[Key.projectStatusArchived]: "已归档",
 
-	[Key.untitled]: "无标题",
 	[Key.uncategorized]: "未分类",
 	[Key.noTags]: "无标签",
 
@@ -87,7 +85,6 @@ export const zh_CN: Translation = {
 	[Key.bangumi]: "番组计划",
 
 	// 番组计划筛选和状态文本
-	[Key.bangumiTitle]: "我的番组计划",
 	[Key.bangumiSubtitle]: "记录我的二次元之旅",
 	[Key.bangumiFilterAll]: "全部",
 	[Key.bangumiFilterWatched]: "看过",
@@ -126,14 +123,6 @@ export const zh_CN: Translation = {
 	[Key.bangumiFetchError]: "Bangumi 数据拉取失败",
 	[Key.bangumiFetchErrorDesc]:
 		"构建时从 Bangumi API 获取数据失败，该页面内容暂不可用。",
-	[Key.bangumiUsername]: "用户名",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]: "提示：请在页面配置中设置正确的Bangumi用户名",
-	[Key.bangumiPrevPage]: "上一页",
-	[Key.bangumiNextPage]: "下一页",
-	[Key.bangumiCurrentPage]: "第",
-	[Key.bangumiTotalPages]: "页，共",
-	[Key.bangumiPage]: "页",
 
 	// 番组分类
 	[Key.bangumiCategoryBook]: "书籍",
@@ -144,8 +133,6 @@ export const zh_CN: Translation = {
 
 	// 番组数据更新
 	[Key.bangumiLastUpdated]: "数据更新日期",
-	[Key.bangumiUpdatedAt]: "构建时间",
-	[Key.bangumiDataStatic]: "静态数据",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -178,14 +165,9 @@ export const zh_CN: Translation = {
 	[Key.malSeasonFall]: "秋季",
 
 	// 分页
-	[Key.paginationFirst]: "首页",
 	[Key.paginationPrev]: "上一页",
 	[Key.paginationNext]: "下一页",
-	[Key.paginationLast]: "末页",
 	[Key.paginationPage]: "第",
-	[Key.paginationOf]: "页，共",
-	[Key.paginationTotal]: "页，总计",
-	[Key.paginationRecords]: "条记录",
 	[Key.paginationJump]: "跳转到指定页",
 
 	// 404页面
@@ -227,7 +209,6 @@ export const zh_CN: Translation = {
 	// 访问量统计
 	[Key.pageViews]: "浏览量",
 	[Key.pageViewsLoading]: "加载中...",
-	[Key.pageViewsError]: "统计不可用",
 
 	// 置顶
 	[Key.pinned]: "置顶",
@@ -289,13 +270,8 @@ export const zh_CN: Translation = {
 	[Key.sponsorTitle]: "打赏支持",
 	[Key.sponsorDescription]:
 		"如果我的内容对你有帮助，欢迎通过以下方式打赏我，你的支持是我持续创作的动力！",
-	[Key.sponsorMethods]: "打赏方式",
 	[Key.sponsorList]: "打赏列表",
 	[Key.sponsorEmpty]: "暂无打赏记录",
-	[Key.sponsorAmount]: "金额",
-	[Key.sponsorDate]: "日期",
-	[Key.sponsorMessage]: "留言",
-	[Key.sponsorAnonymous]: "匿名",
 	[Key.scanToSponsor]: "扫码打赏",
 	[Key.sponsorGoTo]: "前往打赏",
 	[Key.sponsorButton]: "支持与分享",

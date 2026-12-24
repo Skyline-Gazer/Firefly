@@ -9,7 +9,6 @@ export const ja: Translation = {
 	[Key.searchNoResults]: "結果が見つかりません。",
 	[Key.searchTypeSomething]: "検索キーワードを入力してください。",
 	[Key.searchLoading]: "検索中...",
-	[Key.searchSummary]: "摘要",
 	[Key.searchContent]: "内容",
 	[Key.searchViewMore]: "さらに結果を表示 ({count} 件)",
 	[Key.other]: "その他",
@@ -58,7 +57,6 @@ export const ja: Translation = {
 	[Key.projectStatusPublished]: "公開済み",
 	[Key.projectStatusArchived]: "アーカイブ",
 
-	[Key.untitled]: "無題",
 	[Key.uncategorized]: "未分類",
 	[Key.noTags]: "タグなし",
 
@@ -88,7 +86,6 @@ export const ja: Translation = {
 	[Key.bangumi]: "Bangumi",
 
 	// バングミフィルターと状態文本
-	[Key.bangumiTitle]: "私のBangumi",
 	[Key.bangumiSubtitle]: "私の二次元の旅を記録する",
 	[Key.bangumiFilterAll]: "すべて",
 	[Key.bangumiFilterWatched]: "見た",
@@ -127,16 +124,7 @@ export const ja: Translation = {
 		"考えられる理由：ユーザー名が存在しない、ネットワーク接続の問題、またはAPI制限",
 	[Key.bangumiFetchError]: "Bangumi データ取得失敗",
 	[Key.bangumiFetchErrorDesc]:
-		"ビルド時に Bangumi API からのデータ取得に失敗しました。このページは一時的に利用できません。",
-	[Key.bangumiUsername]: "ユーザー名",
-	[Key.bangumiApi]: "API",
-	[Key.bangumiConfigTip]:
-		"ヒント：ページ設定で正しいBangumiユーザー名を設定してください",
-	[Key.bangumiPrevPage]: "前へ",
-	[Key.bangumiNextPage]: "次へ",
-	[Key.bangumiCurrentPage]: "ページ",
-	[Key.bangumiTotalPages]: "の",
-	[Key.bangumiPage]: "ページ",
+		"ビルド時に Bangumi API からのデータ取得に失敗しました。このページは一時的に利用できません。ヒント：ページ設定で正しいBangumiユーザー名を設定してください",
 
 	// バングミカテゴリ
 	[Key.bangumiCategoryBook]: "本",
@@ -147,8 +135,6 @@ export const ja: Translation = {
 
 	// バングミデータ更新
 	[Key.bangumiLastUpdated]: "データ更新日",
-	[Key.bangumiUpdatedAt]: "ビルド時間",
-	[Key.bangumiDataStatic]: "静的データ",
 
 	// MyAnimeList
 	[Key.mal]: "MyAnimeList",
@@ -181,14 +167,9 @@ export const ja: Translation = {
 	[Key.malSeasonFall]: "秋",
 
 	// ページネーション
-	[Key.paginationFirst]: "最初",
 	[Key.paginationPrev]: "前へ",
 	[Key.paginationNext]: "次へ",
-	[Key.paginationLast]: "最後",
 	[Key.paginationPage]: "",
-	[Key.paginationOf]: "ページ、全",
-	[Key.paginationTotal]: "ページ、合計",
-	[Key.paginationRecords]: "件",
 	[Key.paginationJump]: "指定ページへ移動",
 
 	// 404ページ
@@ -233,7 +214,6 @@ export const ja: Translation = {
 	// ページビュー統計
 	[Key.pageViews]: "閲覧数",
 	[Key.pageViewsLoading]: "読み込み中...",
-	[Key.pageViewsError]: "統計利用不可",
 
 	// ピン留め
 	[Key.pinned]: "ピン留め",
@@ -295,13 +275,8 @@ export const ja: Translation = {
 	[Key.sponsorTitle]: "サポート",
 	[Key.sponsorDescription]:
 		"私のコンテンツがあなたの役に立ったなら、以下の方法で私をスポンサーしてください。あなたのサポートは私の継続的な創作の原動力です！",
-	[Key.sponsorMethods]: "支払い方法",
 	[Key.sponsorList]: "スポンサーリスト",
 	[Key.sponsorEmpty]: "スポンサー記録なし",
-	[Key.sponsorAmount]: "金額",
-	[Key.sponsorDate]: "日付",
-	[Key.sponsorMessage]: "メッセージ",
-	[Key.sponsorAnonymous]: "匿名",
 	[Key.scanToSponsor]: "スキャンしてスポンサー",
 	[Key.sponsorGoTo]: "スポンサーへ",
 	[Key.sponsorButton]: "サポートと共有",

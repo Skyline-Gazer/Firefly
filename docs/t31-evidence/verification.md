@@ -1,5 +1,7 @@
 # T31 acceptance evidence (2026-12-23, PR #44)
 
+> **Issue #43** design is **implemented** on `dev` (native `/ghc`, file cards, build snapshots). The issue body still shows the original checklist; use this file and [Firefly-Docs/en/github-ghc-deploy.md](../../Firefly-Docs/en/github-ghc-deploy.md) for current status. Open gaps: [Audit #48](https://github.com/Skyline-Gazer/Shigure/issues/48).
+
 Branch: `feat/t31-native-github-card-cache` · commit series through Owner re-review fixes.
 
 ## Automated tests

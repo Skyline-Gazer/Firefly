@@ -1,6 +1,21 @@
 # GitHub card cache (`/ghc`)
 
-Firefly serves whitelisted GitHub data from same-origin `/ghc/i/{id}`. Resource ids are generated at build time into `src/constants/github-ghc-manifest.json`.
+Shigure (fork of [Firefly](https://github.com/CuteLeaf/Firefly)) serves whitelisted GitHub data from same-origin `/ghc/i/{id}`. Resource ids are generated at build time into `src/constants/github-ghc-manifest.json`.
+
+## Where to deploy
+
+| Target | Build | Runtime `/ghc` | Notes |
+|--------|--------|----------------|-------|
+| **Cloudflare Workers** | `pnpm build` (`wrangler.jsonc` → `worker/index.ts`, assets `./dist`) | Yes | Set `GITHUB_CACHE` KV + `GITHUB_TOKEN` optionally |
+| **Cloudflare Pages** | `pnpm build` → `dist/` | Yes via `functions/ghc/[[path]].ts` | Owner-managed; not the deleted `pages` git branch |
+| **Vercel / static** | `pnpm build` | No | Snapshots only |
+| **GitHub Pages** | — | No | **Auto-deploy disabled** (`.github/workflows/deploy.yml` is manual noop) |
+
+Set **`SITE_URL`** at build time so canonical URLs, RSS, sitemap, and OG match your production origin (default placeholder `https://example.com`).
+
+### Issue #43 / T31 status (2026-12)
+
+Implemented on `dev` (PR #44–#47, audit #48). Remaining open items tracked on [Issue #48](https://github.com/Skyline-Gazer/Shigure/issues/48) (cache hardening, CI parity). Acceptance evidence: `docs/t31-evidence/verification.md`.
 
 ## Cloudflare Pages
 
