@@ -132,9 +132,9 @@ const canonicalUrl = getCanonicalUrl(Astro.url);
 let ogImageUrl: string | undefined;
 let ogImageWidth: number | undefined;
 let ogImageHeight: number | undefined;
-const isGeneratedOg = siteConfig.post.generateOgImages && postSlug;
+const isGeneratedOg = siteConfig.post.generateOgImages && (postSlug || Astro.url.pathname === "/");
 if (isGeneratedOg) {
-	ogImageUrl = new URL(`/og/${postSlug}.png`, Astro.site).toString();
+	ogImageUrl = new URL(`/og/${postSlug || "_home"}.png`, Astro.site).toString();
 	ogImageWidth = 1200;
 	ogImageHeight = 630;
 } else if (postCoverImage) {

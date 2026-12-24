@@ -1,5 +1,7 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
+import path from "node:path";
+import sharp from "sharp";
 import * as fs from "node:fs";
 import type { APIContext, GetStaticPaths } from "astro";
 import type { FontDetails } from "takumi-js";
@@ -18,7 +20,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 	const allPosts = await getCollection("posts");
 	const publishedPosts = allPosts.filter((post) => !post.data.draft);
 
-	return publishedPosts.map((post) => {
+	const articles = publishedPosts.map((post) => {
 		// 将 id 转换为 slug（移除扩展名）以匹配路由参数
 		const slug = removeFileExtension(post.id);
 		return {
@@ -26,6 +28,7 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			props: { post },
 		};
 	});
+	return [{ params: { slug: "_home.png" }, props: { post: null } }, ...articles];
 };
 
 // OG 图用的中文字体从 @fontsource 包本地读取，构建期不再请求 Google Fonts。
@@ -66,368 +69,113 @@ const loadOgFonts = (): FontDetails[] => {
 	return fonts;
 };
 
-// Detect image format from magic bytes, returns mime type or null if unknown
-const detectImageFormat = (buffer: Buffer): string | null => {
-	if (buffer.length < 12) return null;
+type Post = CollectionEntry<"posts">;
 
-	// PNG: 89 50 4E 47 0D 0A 1A 0A
-	if (
-		buffer[0] === 0x89 &&
-		buffer[1] === 0x50 &&
-		buffer[2] === 0x4e &&
-		buffer[3] === 0x47 &&
-		buffer[4] === 0x0d &&
-		buffer[5] === 0x0a &&
-		buffer[6] === 0x1a &&
-		buffer[7] === 0x0a
-	)
-		return "image/png";
+let banner: Promise<Buffer> | undefined;
 
-	// JPEG: FF D8 FF
-	if (buffer[0] === 0xff && buffer[1] === 0xd8 && buffer[2] === 0xff)
-		return "image/jpeg";
-
-	// GIF: GIF87a or GIF89a
-	if (
-		buffer[0] === 0x47 &&
-		buffer[1] === 0x49 &&
-		buffer[2] === 0x46 &&
-		buffer[3] === 0x38 &&
-		(buffer[4] === 0x37 || buffer[4] === 0x39) &&
-		buffer[5] === 0x61
-	)
-		return "image/gif";
-
-	// WebP: RIFF ???? WEBP
-	if (
-		buffer[0] === 0x52 &&
-		buffer[1] === 0x49 &&
-		buffer[2] === 0x46 &&
-		buffer[3] === 0x46 &&
-		buffer[8] === 0x57 &&
-		buffer[9] === 0x45 &&
-		buffer[10] === 0x42 &&
-		buffer[11] === 0x50
-	)
-		return "image/webp";
-
-	return null;
-};
-
-// Formats natively supported — no conversion needed
-const SUPPORTED_FORMATS = new Set([
-	"image/png",
-	"image/jpeg",
-	"image/gif",
-	"image/webp",
-]);
-
-// 缓存 sharp 模块，避免重复动态导入
-let sharpPromise: Promise<typeof import("sharp")["default"]> | null = null;
-function getSharp() {
-	if (!sharpPromise) {
-		sharpPromise = import("sharp").then((m) => m.default);
-	}
-	return sharpPromise;
-}
-
-// Minimal 1×1 transparent PNG, hardcoded — no sharp call needed for fallback,
-// so it still works even if sharp itself failed to load.
-const TRANSPARENT_PNG_BASE64 =
-	"iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAQAAAC1HAwCAAAAC0lEQVR42mNk+A8AAQUBAScY42YAAAAASUVORK5CYII=";
-
-let transparentPngBuffer: ArrayBuffer | null = null;
-function getTransparentPngArrayBuffer(): ArrayBuffer {
-	if (!transparentPngBuffer) {
-		const buf = Buffer.from(TRANSPARENT_PNG_BASE64, "base64");
-		transparentPngBuffer = buf.buffer.slice(
-			buf.byteOffset,
-			buf.byteOffset + buf.byteLength,
-		) as ArrayBuffer;
-	}
-	return transparentPngBuffer;
-}
-
-// Log a warning and fall back to a transparent PNG
-const warnAndFallback = (imagePath: string, detail: string): ArrayBuffer => {
-	console.warn(
-		"\n \x1b[33m[OG Image] Warning \n" +
-			` 无法加载或处理图片 "${imagePath}"，可能是文件缺失、网络错误或不被支持的格式。\n` +
-			" 已使用透明图片替代。\n" +
-			` Failed to load or process image "${imagePath}", possibly missing file, network error, or unsupported format.\n` +
-			" A transparent image was used instead.\n" +
-			` ${detail}\x1b[0m`,
+// Keep the illustration's focal point on the right of the title.
+async function makeBanner() {
+	const shade = Buffer.from(
+		'<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><linearGradient id="g"><stop stop-color="#041044"/><stop offset=".34" stop-color="#041044" stop-opacity=".96"/><stop offset=".55" stop-color="#041044" stop-opacity=".76"/><stop offset=".78" stop-color="#041044" stop-opacity="0"/></linearGradient><rect width="1200" height="630" fill="url(#g)"/></svg>',
 	);
-	return getTransparentPngArrayBuffer();
-};
+	const art = await sharp("src/assets/og/banner.webp")
+		.resize(1120, 630).png().toBuffer();
+	return sharp({ create: { width: 1200, height: 630, channels: 3, background: "#041044" } })
+		.composite([
+			{ input: art, left: 360, top: 0 },
+			{ input: shade },
+		]).png().toBuffer();
+}
 
-// Helper to load avatar/favicon with caching
-const loadImageAsArrayBuffer = async (
-	imagePath: string,
-): Promise<ArrayBuffer> => {
+async function coverFor(post: Post | null) {
+	const src = post?.data.image?.trim();
+	if (!post || !src || src === "api" || src.startsWith("//")) return null;
 	try {
-		let buffer: Buffer;
-
-		if (imagePath.startsWith("http")) {
-			const res = await fetch(imagePath);
-			if (!res.ok) throw new Error(`Fetch failed with status ${res.status}`);
-			buffer = Buffer.from(await res.arrayBuffer());
+		let input: Buffer;
+		if (/^https?:\/\//i.test(src)) {
+			const response = await fetch(src, { signal: AbortSignal.timeout(5000), redirect: "error" });
+			if (!response.ok || !response.headers.get("content-type")?.startsWith("image/")) return null;
+			input = Buffer.from(await response.arrayBuffer());
 		} else {
-			const normalized = imagePath.replace(/^\.\//, "");
-
-			// Try resolving the file in order: src/ -> public/ -> path as-is
-			const candidatePaths = [`./src/${normalized}`, `./public/${normalized}`];
-
-			const foundPath = candidatePaths.find((p) => fs.existsSync(p));
-
-			if (!foundPath) {
-				return warnAndFallback(
-					imagePath,
-					`Tried paths: ${candidatePaths.join(", ")}`,
-				);
-			}
-
-			buffer = fs.readFileSync(foundPath);
+			const root = src.startsWith("/") ? "public" : "src";
+			const file = src.startsWith("/")
+				? path.resolve(root, src.slice(1))
+				: path.resolve(path.dirname(post.filePath || "src/content/posts/index.md"), src);
+			const real = fs.realpathSync(file);
+			if (!real.startsWith(path.resolve(root) + path.sep) || !/\.(png|jpe?g|gif|avif|webp|svg)$/i.test(real)) return null;
+			input = fs.readFileSync(real);
 		}
-
-		const detectedFormat = detectImageFormat(buffer);
-
-		if (!detectedFormat || !SUPPORTED_FORMATS.has(detectedFormat)) {
-			const sharp = await getSharp();
-			buffer = Buffer.from(
-				await sharp(buffer as Buffer)
-					.png()
-					.toBuffer(),
-			);
-		}
-
-		return buffer.buffer.slice(
-			buffer.byteOffset,
-			buffer.byteOffset + buffer.byteLength,
-		) as ArrayBuffer;
-	} catch (err) {
-		return warnAndFallback(
-			imagePath,
-			`Error: ${err instanceof Error ? err.message : String(err)}`,
-		);
+		return await sharp(input).rotate().resize(560, 630).png().toBuffer();
+	} catch {
+		console.warn("OG cover unavailable, using banner:", post.id);
+		return null;
 	}
-};
+}
 
 export async function GET({
 	props,
-}: APIContext<{ post: CollectionEntry<"posts"> }>): Promise<Response> {
+}: APIContext<{ post: Post | null }>): Promise<Response> {
 	const { post } = props;
-
-	// Load and get static assets
-	let iconPath = "/favicon/favicon-dark-192.png";
-	if (siteConfig.favicon.length > 0) {
-		const pngFavicon = siteConfig.favicon.find((f) =>
-			f.src.toLowerCase().endsWith(".png"),
-		);
-		iconPath = (pngFavicon ?? siteConfig.favicon[0]).src;
-	}
-
-	const hue = siteConfig.themeColor.hue;
-	const primaryColor = `hsl(${hue}, 90%, 65%)`;
-	const textColor = "hsl(0, 0%, 95%)";
-	const subtleTextColor = `hsl(${hue}, 10%, 75%)`;
-	const backgroundColor = `hsl(${hue}, 15%, 12%)`;
-
-	const pubDate = post.data.published.toLocaleDateString("en-US", {
-		year: "numeric",
-		month: "short",
-		day: "numeric",
-	});
-
-	const description = post.data.description;
+	const cover = await coverFor(post);
+	const image = cover ?? await (banner ??= makeBanner());
+	const title = post?.data.title || siteConfig.title;
+	const host = new URL(siteConfig.site_url).hostname;
+	const brand = host.endsWith(".vercel.app") || host === "example.com" ? "" : host;
+	const label = post ? [siteConfig.title, brand].filter(Boolean).join("   /   ") : brand;
+	const date = post?.data.published.toLocaleDateString("sv-SE", {
+		timeZone: siteConfig.timezone,
+	}).replaceAll("-", ".");
+	const footer = post
+		? [post.data.author?.trim() || profileConfig.name, date].join("   ·   ")
+		: siteConfig.subtitle || siteConfig.description;
+	const units = Array.from(title).reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+	const size = !post ? 106 : units > 28 ? 48 : units > 17 ? 60 : 76;
+	const ink = cover ? "#071638" : "#ffffff";
 
 	return new ImageResponse(
 		{
 			type: "div",
 			props: {
 				style: {
-					height: "100%",
-					width: "100%",
-					display: "flex",
-					flexDirection: "column",
-					backgroundColor: backgroundColor,
-					fontFamily:
-						'"Noto Sans SC", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif',
-					padding: "60px",
+					width: 1200, height: 630, display: "flex", position: "relative",
+					backgroundColor: cover ? "#fffdf8" : "#041044",
+					fontFamily: OG_FONT_FAMILY, color: ink,
 				},
 				children: [
 					{
-						type: "div",
+						type: "img",
 						props: {
-							style: {
-								width: "100%",
-								display: "flex",
-								alignItems: "center",
-								gap: "20px",
-							},
-							children: [
-								{
-									type: "img",
-									props: {
-										src: "og-icon",
-										width: 48,
-										height: 48,
-										style: {
-											borderRadius: "10px",
-											width: 48,
-											height: 48,
-											objectFit: "cover",
-										},
-									},
-								},
-								{
-									type: "div",
-									props: {
-										style: {
-											fontSize: "36px",
-											fontWeight: 600,
-											color: subtleTextColor,
-										},
-										children: siteConfig.title,
-									},
-								},
-							],
-						},
-					},
-
-					{
-						type: "div",
-						props: {
-							style: {
-								display: "flex",
-								flexDirection: "column",
-								justifyContent: "center",
-								flexGrow: 1,
-								gap: "20px",
-							},
-							children: [
-								{
-									type: "div",
-									props: {
-										style: {
-											display: "flex",
-											alignItems: "flex-start",
-										},
-										children: [
-											{
-												type: "div",
-												props: {
-													style: {
-														width: "10px",
-														height: "68px",
-														backgroundColor: primaryColor,
-														borderRadius: "6px",
-														marginTop: "14px",
-														flexShrink: 0,
-													},
-												},
-											},
-											{
-												type: "div",
-												props: {
-													style: {
-														fontSize: "72px",
-														fontWeight: 700,
-														color: textColor,
-														marginLeft: "25px",
-														overflow: "hidden",
-														textOverflow: "ellipsis",
-														lineClamp: 3,
-														WebkitLineClamp: 3,
-														WebkitBoxOrient: "vertical",
-														"text-fit": "grow per-line-all",
-														display: "flex",
-														flexDirection: "column",
-													},
-													children: post.data.title,
-												},
-											},
-										],
-									},
-								},
-								...(description
-									? [
-											{
-												type: "div",
-												props: {
-													style: {
-														fontSize: "32px",
-														color: subtleTextColor,
-														paddingLeft: "35px",
-														overflow: "hidden",
-														textOverflow: "ellipsis",
-														lineClamp: 2,
-														WebkitLineClamp: 2,
-														WebkitBoxOrient: "vertical",
-														"text-fit": "grow per-line-all",
-														display: "flex",
-														flexDirection: "column",
-													},
-													children: description,
-												},
-											},
-										]
-									: []),
-							],
+							src: "og-art", width: cover ? 560 : 1200, height: 630,
+							style: { position: "absolute", right: 0, top: 0 },
 						},
 					},
 					{
 						type: "div",
 						props: {
 							style: {
-								display: "flex",
-								justifyContent: "space-between",
-								alignItems: "center",
-								width: "100%",
+								display: "flex", flexDirection: "column", justifyContent: "space-between",
+								width: cover ? 640 : 724, height: 630, padding: "60px 54px",
 							},
 							children: [
 								{
 									type: "div",
 									props: {
-										style: {
-											display: "flex",
-											alignItems: "center",
-											gap: "20px",
-										},
-										children: [
-											{
-												type: "img",
-												props: {
-													src: "og-avatar",
-													width: 60,
-													height: 60,
-													style: {
-														borderRadius: "50%",
-														width: 60,
-														height: 60,
-														objectFit: "cover",
-													},
-												},
-											},
-											{
-												type: "div",
-												props: {
-													style: {
-														fontSize: "28px",
-														fontWeight: 600,
-														color: textColor,
-													},
-													children: profileConfig.name,
-												},
-											},
-										],
+										style: { fontSize: 32, fontWeight: 800, color: cover ? "#164aff" : ink, height: 52, overflow: "hidden" },
+										children: label,
 									},
 								},
 								{
 									type: "div",
 									props: {
-										style: { fontSize: "28px", color: subtleTextColor },
-										children: pubDate,
+										style: { fontSize: size, fontWeight: 900, lineHeight: 1.2, lineClamp: 3, overflow: "hidden", wordBreak: "break-all" },
+										children: title,
+									},
+								},
+								{
+									type: "div",
+									props: {
+										style: { fontSize: 26, fontWeight: 600, lineClamp: 2, overflow: "hidden" },
+										children: footer,
 									},
 								},
 							],
@@ -440,24 +188,9 @@ export async function GET({
 			width: 1200,
 			height: 630,
 			format: "png",
-			images: {
-				cache: "auto",
-				sources: [
-					{
-						src: "og-avatar",
-						data: () => loadImageAsArrayBuffer(profileConfig.avatar ?? ""),
-					},
-					{
-						src: "og-icon",
-						data: () => loadImageAsArrayBuffer(iconPath),
-					},
-				],
-			},
+			images: { sources: [{ src: "og-art", data: async () => new Uint8Array(image).buffer }] },
 			fonts: loadOgFonts(),
-			headers: {
-				"Content-Type": "image/png",
-				"Cache-Control": "public, max-age=31536000, immutable",
-			},
+			headers: { "Content-Type": "image/png" },
 		},
 	);
 }
