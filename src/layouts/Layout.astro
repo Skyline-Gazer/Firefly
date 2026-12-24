@@ -1,4 +1,5 @@
 ---
+import { languages, languageKey, routeInfo, uiPath, uiPrefix } from "@/i18n/ui";
 import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
@@ -113,9 +114,18 @@ const appleTouchIcon =
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
-	lang = `${siteConfig.lang}`;
+	lang = uiPrefix() || siteConfig.lang;
 }
-const siteLang = lang.replace("_", "-");
+const siteLang = new Intl.Locale(lang.replace("_", "-")).baseName;
+const uiRoute = routeInfo(Astro.url.pathname);
+const root = import.meta.env.BASE_URL.replace(/\/$/, "");
+const equivalents = uiPath(uiRoute.path) ? Object.keys(languages).map((key) => {
+	const original = key === languageKey(siteConfig.lang);
+	return {
+		tag: new Intl.Locale(original ? siteConfig.lang.replace("_", "-") : key).baseName,
+		href: new URL(root + (original ? "" : "/" + key) + uiRoute.path, Astro.site).href,
+	};
+}) : [];
 
 // 首页站点级结构化数据用的作者头像 URL（Person.image），经 toAbsoluteImageUrl 三分解析
 const avatarUrl = await getAuthorAvatarUrl();
@@ -485,6 +495,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <!-- defines global css variables. This will be applied to <html> <body> and some other elements idk why -->
 
     <slot name="head" />
+    {equivalents.map(({ tag, href }) => <link rel="alternate" hreflang={tag} href={href} />)}
 
     <link
       rel="alternate"
@@ -497,7 +508,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
     <!-- Font Setup (Astro Font API) -->
     <FontSetup />
   </head>
-  <body
+  <body data-no-swup={uiRoute.prefix ? "" : undefined}
     class="min-h-screen"
     class:list={[
       {

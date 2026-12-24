@@ -1,3 +1,4 @@
+import { routeInfo } from "../i18n/ui";
 import { backgroundWallpaper } from "../config";
 
 export type BackgroundImages = {
@@ -69,6 +70,7 @@ export const getDefaultBackground = (): string => {
 // 检查是否为首页
 export const isHomePage = (pathname: string): boolean => {
 	// 获取 base URL
+	if (routeInfo(pathname).path === "/") return true;
 	const baseUrl = import.meta.env.BASE_URL || "/";
 	const baseUrlNoSlash = baseUrl.endsWith("/") ? baseUrl.slice(0, -1) : baseUrl;
 

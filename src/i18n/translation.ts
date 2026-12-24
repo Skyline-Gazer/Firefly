@@ -1,3 +1,4 @@
+import { uiPrefix } from "./ui";
 import { siteConfig } from "../config";
 import type I18nKey from "./i18nKey";
 import { en } from "./languages/en";
@@ -37,7 +38,7 @@ export function getTranslation(lang: string): Translation {
 }
 
 export function i18n(key: I18nKey): string {
-	const lang = siteConfig.lang || "en";
+	const lang = uiPrefix() || siteConfig.lang || "en";
 	const currentLang = getTranslation(lang);
 	const value = currentLang[key];
 
