@@ -2,7 +2,7 @@
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import { getDefaultHue, getHue, setHue } from "@/utils/setting-utils";
-import { fromHSV, paletteHue, parseColor, toHex, toHSV, type RGB } from "@/utils/theme-color";
+import { fromHSV, paletteHue, parseColor, readableLinkAccent, toHex, toHSV, type RGB } from "@/utils/theme-color";
 
 let { label }: { label: string } = $props();
 let hsv = $state({ h: 0, s: 0, v: 1 });
@@ -31,7 +31,16 @@ function readTheme() {
 onMount(() => {
 	readTheme();
 	const observer = new MutationObserver(() => {
-		if (!localStorage.getItem(key)) readTheme();
+		const saved = parseColor(localStorage.getItem(key) ?? "");
+		if (saved) {
+			const dark = document.documentElement.classList.contains("dark");
+			document.documentElement.style.setProperty(
+				"--link-accent",
+				toHex(readableLinkAccent(saved, dark)),
+			);
+			return;
+		}
+		readTheme();
 	});
 	observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
 	return () => observer.disconnect();
@@ -41,7 +50,12 @@ function apply(next: typeof hsv) {
 	hsv = next;
 	const color = fromHSV(next.h, next.s, next.v);
 	const value = toHex(color);
+	const dark = document.documentElement.classList.contains("dark");
 	document.documentElement.style.setProperty("--primary", value);
+	document.documentElement.style.setProperty(
+		"--link-accent",
+		toHex(readableLinkAccent(color, dark)),
+	);
 	setHue(paletteHue(color, getHue()));
 	localStorage.setItem(key, value);
 	custom = true;
@@ -50,6 +64,7 @@ function apply(next: typeof hsv) {
 function reset() {
 	localStorage.removeItem(key);
 	document.documentElement.style.removeProperty("--primary");
+	document.documentElement.style.removeProperty("--link-accent");
 	setHue(getDefaultHue());
 	readTheme();
 }
