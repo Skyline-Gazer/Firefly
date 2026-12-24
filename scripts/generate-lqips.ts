@@ -1,5 +1,6 @@
 // LQIP 方案来源: https://blog.cosine.ren/post/astro-lqip-implementation
 
+import { createHash } from "node:crypto";
 import fs from "node:fs/promises";
 import path from "node:path";
 import { glob } from "glob";
@@ -27,9 +28,9 @@ function rgbToHex(color: RgbColor): string {
 	return `#${hex(color.r)}${hex(color.g)}${hex(color.b)}`;
 }
 
-async function processImage(imagePath: string): Promise<string | null> {
+async function processImage(imagePath: string, input: Buffer): Promise<string | null> {
 	try {
-		const { data, info } = await sharp(imagePath)
+		const { data, info } = await sharp(input)
 			.resize(2, 2, { fit: "fill" })
 			.raw()
 			.toBuffer({ resolveWithObject: true });
@@ -62,77 +63,45 @@ function filePathToKey(filePath: string): string {
 	return `src:${path.relative(SRC_DIR, filePath).replace(/\\/g, "/")}`;
 }
 
+// 缓存按内容寻址，前端仍只读取路径到渐变色的映射。
+const CACHE_FILE = "node_modules/.cache/shigure/lqip-v1.json";
+
 async function main() {
-	// 读取已有的 lqips.json
-	let existingLqips: LqipMap = {};
+	let previous: LqipMap = {};
 	try {
-		const content = await fs.readFile(OUTPUT_FILE, "utf-8");
-		existingLqips = JSON.parse(content);
-		console.log(
-			`Loaded ${Object.keys(existingLqips).length} existing entries from ${OUTPUT_FILE}`,
-		);
+		previous = JSON.parse(await fs.readFile(CACHE_FILE, "utf-8")) ?? {};
 	} catch {
-		console.log(`No existing ${OUTPUT_FILE} found, will create new.`);
+		// 首次运行或缓存损坏时重建。
 	}
 
 	const files = await glob("{src,public}/**/*.{png,jpg,jpeg,webp,avif}", {
 		ignore: IGNORE_DIRS,
+		nodir: true,
 	});
-
-	if (files.length === 0) {
-		console.log("No image files found.");
-		return;
-	}
-
-	// 移除已不存在的图片数据
-	const currentKeys = new Set(files.map((file) => filePathToKey(file)));
-	const removedKeys = Object.keys(existingLqips).filter(
-		(key) => !currentKeys.has(key),
-	);
-	for (const key of removedKeys) {
-		delete existingLqips[key];
-	}
-	if (removedKeys.length > 0) {
-		console.log(
-			`Removed ${removedKeys.length} stale entries: ${removedKeys.join(", ")}`,
-		);
-	}
-
-	// 过滤掉已有数据的图片
-	const newFiles = files.filter((file) => {
-		const key = filePathToKey(file);
-		return !(key in existingLqips);
-	});
-
-	console.log(
-		`Found ${files.length} images, ${newFiles.length} new to process.`,
-	);
-
-	const lqips: LqipMap = { ...existingLqips };
+	const current: LqipMap = {};
+	const lqips: LqipMap = {};
 	let processed = 0;
 
-	if (newFiles.length > 0) {
-		for (const file of newFiles) {
-			const filePath = path.resolve(file);
-			process.stdout.write(
-				`\rProcessing ${processed + 1}/${newFiles.length}...`,
-			);
-			const compact = await processImage(filePath);
-			if (compact !== null) {
-				const key = filePathToKey(file);
-				lqips[key] = compact;
-				processed++;
-			}
+	for (const file of files.sort()) {
+		const input = await fs.readFile(file);
+		const digest = createHash("sha256").update(input).digest("hex");
+		let compact = current[digest] ?? previous[digest];
+		if (typeof compact !== "string" || !/^[0-9a-f]{18}$/.test(compact)) {
+			const result = await processImage(file, input);
+			if (!result) continue;
+			compact = result;
+			processed++;
 		}
+		current[digest] = compact;
+		lqips[filePathToKey(file)] = compact;
 	}
 
-	const dir = path.dirname(OUTPUT_FILE);
-	await fs.mkdir(dir, { recursive: true });
+	// 从当前文件清单生成两份映射，最后一张图片删除时也要清空。
+	await fs.mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
 	await fs.writeFile(OUTPUT_FILE, JSON.stringify(lqips, null, 2), "utf-8");
-
-	console.log(
-		`\nDone! Processed ${processed}/${newFiles.length} new images. Total: ${Object.keys(lqips).length}. Output: ${OUTPUT_FILE}`,
-	);
+	await fs.mkdir(path.dirname(CACHE_FILE), { recursive: true });
+	await fs.writeFile(CACHE_FILE, JSON.stringify(current), "utf-8");
+	console.log(`LQIP: processed ${processed}, total ${Object.keys(lqips).length}`);
 }
 
 main();
