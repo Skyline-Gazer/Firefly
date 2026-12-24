@@ -1,6 +1,10 @@
 import type { CommitMeta } from "./contents-bundle";
 import { assertPublicRepoMetadata } from "./public-access";
 import {
+	encodeGithubBlobPath,
+	sliceFileLines,
+} from "./line-range";
+import {
 	isLikelyBinaryText,
 	MAX_FILE_BYTES,
 } from "./path-validation";
@@ -18,10 +22,19 @@ export function normalizeUpstreamBody(
 	_publicOrigin: string,
 	commit?: CommitMeta,
 ): Uint8Array | { error: { status: number; message: string } } {
-	if (
-		route.kind === "repo" &&
-		contentType.toLowerCase().includes("application/json")
-	) {
+	const lowerType = contentType.toLowerCase();
+	if (route.kind === "repo" || route.kind === "contents") {
+		if (!lowerType.includes("application/json")) {
+			return {
+				error: {
+					status: 415,
+					message: "Unexpected upstream content type.",
+				},
+			};
+		}
+	}
+
+	if (route.kind === "repo" && lowerType.includes("application/json")) {
 		const decoded = new TextDecoder().decode(body);
 		const parsed: unknown = JSON.parse(decoded);
 		const pub = assertPublicRepoMetadata(parsed);
@@ -32,10 +45,7 @@ export function normalizeUpstreamBody(
 		return new TextEncoder().encode(JSON.stringify(normalized));
 	}
 
-	if (
-		route.kind === "contents" &&
-		contentType.toLowerCase().includes("application/json")
-	) {
+	if (route.kind === "contents" && lowerType.includes("application/json")) {
 		const decoded = new TextDecoder().decode(body);
 		const parsed: unknown = JSON.parse(decoded);
 		const processed = processContentsPayload(parsed, route, commit);
@@ -50,7 +60,9 @@ export function normalizeUpstreamBody(
 		return new TextEncoder().encode(JSON.stringify(processed));
 	}
 
-	return body;
+	return {
+		error: { status: 415, message: "Unexpected upstream content type." },
+	};
 }
 
 /** Strip third-party avatar URLs; cards load avatars via whitelisted /ghc ids. */
@@ -122,20 +134,18 @@ function processContentsPayload(
 		return { ok: false, status: 400, message: "Binary files are not supported." };
 	}
 
-	const lines = text.split("\n");
-	const totalLines = lines.length;
-	const startLine = Math.max(1, route.startLine ?? 1);
-	const endLine = Math.min(totalLines, route.endLine ?? totalLines);
-	if (startLine > endLine || startLine > totalLines) {
-		return { ok: false, status: 400, message: "Invalid line range." };
+	const sliced = sliceFileLines(text, route.startLine, route.endLine);
+	if (!sliced.ok) {
+		return { ok: false, status: sliced.status, message: sliced.message };
 	}
 
-	const slice = lines.slice(startLine - 1, endLine).join("\n");
+	const { content: slice, startLine, endLine, totalLines } = sliced;
 	const blobSha = typeof value.sha === "string" ? value.sha : "";
 	const commitSha = commit?.sha ?? blobSha;
 	const lineHash =
 		startLine === endLine ? `#L${startLine}` : `#L${startLine}-L${endLine}`;
-	const blobUrl = `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${route.path}${lineHash}`;
+	const encodedPath = encodeGithubBlobPath(route.path);
+	const blobUrl = `https://github.com/${route.owner}/${route.repo}/blob/${commitSha}/${encodedPath}${lineHash}`;
 
 	return {
 		ok: true,

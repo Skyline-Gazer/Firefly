@@ -1,16 +1,11 @@
 import fs from "node:fs/promises";
-import path from "node:path";
-import { glob } from "glob";
-import { isValidGithubRepository } from "../src/utils/github-card-utils";
 import {
 	fetchPublicRepoJson,
 	isBuildAccessFailure,
 } from "./github-build-api";
+import { collectGhcRoutes } from "./github-ghc-scan";
 
 const OUTPUT_FILE = "src/constants/github-card-data.json";
-const CONTENT_GLOB = "src/content/**/*.{md,mdx}";
-const GITHUB_DIRECTIVE_PATTERN =
-	/::github\s*\{[^}]*\brepo\s*=\s*["']([^"']+)["'][^}]*\}/g;
 
 interface GithubCardData {
 	description: string | null;
@@ -29,98 +24,60 @@ async function readCache(): Promise<GithubCardCache> {
 	}
 }
 
-async function findRepositories(): Promise<Map<string, string>> {
-	const repositories = new Map<string, string>();
-	const contentFiles = await glob(CONTENT_GLOB);
-
-	for (const file of contentFiles) {
-		const content = await fs.readFile(file, "utf-8");
-		for (const match of content.matchAll(GITHUB_DIRECTIVE_PATTERN)) {
-			const repo = match[1];
-			if (isValidGithubRepository(repo)) {
-				repositories.set(repo.toLowerCase(), repo);
-			}
+async function findRepositories(): Promise<Set<string>> {
+	const routes = await collectGhcRoutes();
+	const repos = new Set<string>();
+	for (const route of routes) {
+		if (route.kind === "repo") {
+			repos.add(`${route.owner}/${route.repo}`);
 		}
 	}
-
-	return repositories;
+	return repos;
 }
 
 async function fetchRepositoryData(repo: string): Promise<GithubCardData> {
 	const [owner, name] = repo.split("/");
-	const response = await fetchPublicRepoJson(owner, name);
-	if (!response.ok) {
-		throw new Error(`GitHub API returned ${response.status}`);
+	const pub = await fetchPublicRepoJson(owner, name);
+	if (!pub.ok) {
+		throw new Error(`Repository access failed (${pub.status})`);
 	}
-
-	const data = response.data;
-	const ownerMeta =
-		typeof data.owner === "object" && data.owner !== null
-			? (data.owner as Record<string, unknown>)
-			: null;
-	const license =
-		typeof data.license === "object" && data.license !== null
-			? (data.license as Record<string, unknown>)
-			: null;
+	const data = pub.data;
 	return {
 		description:
-			typeof data.description === "string"
-				? data.description.replace(/:[a-zA-Z0-9_]+:/g, "")
-				: null,
+			typeof data.description === "string" ? data.description : null,
 		language: typeof data.language === "string" ? data.language : null,
-		avatarUrl:
-			typeof ownerMeta?.avatar_url === "string"
-				? ownerMeta.avatar_url
-				: null,
+		avatarUrl: null,
 		license:
-			typeof license?.spdx_id === "string" ? license.spdx_id : null,
+			typeof data.license === "object" && data.license !== null
+				? ((data.license as { spdx_id?: string }).spdx_id ?? null)
+				: null,
 	};
 }
 
 async function main() {
-	const existingCache = await readCache();
+	const existing = await readCache();
 	const repositories = await findRepositories();
-	const nextCache: GithubCardCache = {};
-	let updated = 0;
+	const next: GithubCardCache = {};
 
-	for (const [cacheKey, repo] of repositories) {
+	for (const repo of repositories) {
+		const key = repo.toLowerCase();
 		try {
-			nextCache[cacheKey] = await fetchRepositoryData(repo);
-			updated++;
+			next[key] = await fetchRepositoryData(repo);
 		} catch (error) {
-			const status =
-				error instanceof Error && /returned (\d+)/.test(error.message)
-					? Number(/returned (\d+)/.exec(error.message)?.[1])
-					: 0;
-			if (
-				existingCache[cacheKey] &&
-				!isBuildAccessFailure(status)
-			) {
-				nextCache[cacheKey] = existingCache[cacheKey];
-				console.warn(
-					`[GITHUB-CARD] Failed to refresh ${repo}; keeping cached data.`,
-					error,
-				);
-			} else {
-				console.warn(
-					`[GITHUB-CARD] Failed to load ${repo}; the card will use its fallback state.`,
-					error,
-				);
+			const message = error instanceof Error ? error.message : String(error);
+			if (message.includes("access failed (403)") || message.includes("(404)")) {
+				console.warn(`[GHC-CARD] Dropping stale card data for ${repo}`);
+				continue;
+			}
+			if (existing[key]) {
+				next[key] = existing[key];
+				console.warn(`[GHC-CARD] Keeping prior card data for ${repo}: ${message}`);
 			}
 		}
 	}
 
-	const sortedCache = Object.fromEntries(
-		Object.entries(nextCache).sort(([a], [b]) => a.localeCompare(b)),
-	);
-	await fs.mkdir(path.dirname(OUTPUT_FILE), { recursive: true });
-	await fs.writeFile(
-		OUTPUT_FILE,
-		`${JSON.stringify(sortedCache, null, "\t")}\n`,
-	);
-	console.log(
-		`[GITHUB-CARD] Cached ${Object.keys(sortedCache).length} repositories (${updated} refreshed).`,
-	);
+	await fs.writeFile(OUTPUT_FILE, `${JSON.stringify(next, null, "\t")}\n`);
+	console.log(`[GHC-CARD] Cached ${Object.keys(next).length} repositories.`);
 }
 
 main();

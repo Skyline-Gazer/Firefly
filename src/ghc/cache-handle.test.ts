@@ -215,4 +215,53 @@ describe("handleCachedRoute (mock KV)", () => {
 		expect(kv.delete).toHaveBeenCalledWith(key);
 		expect(res.headers.get("X-Cache")).not.toBe("STALE");
 	});
+
+	it("returns 403 without STALE when KV delete fails during purge", async () => {
+		const key = buildCacheKey(repoRoute);
+		await kv.put(key, JSON.stringify(repoEnvelope()));
+		kv.delete = vi.fn(async () => {
+			throw new Error("kv unavailable");
+		});
+
+		vi.mocked(fetchGithub).mockResolvedValue(new Response("", { status: 403 }));
+
+		const res = await handleCachedRoute(
+			new Request("https://site.test/ghc/i/id"),
+			env,
+			ctx,
+			repoRoute,
+		);
+
+		expect(res.status).toBe(403);
+		expect(res.headers.get("X-Cache")).not.toBe("STALE");
+		const body = await res.json().catch(() => null);
+		expect(body?.stargazers_count).toBeUndefined();
+	});
+
+	it("returns 403 without STALE when L1 delete fails during purge", async () => {
+		const key = buildCacheKey(repoRoute);
+		await kv.put(key, JSON.stringify(repoEnvelope()));
+
+		vi.stubGlobal("caches", {
+			default: {
+				match: async () => undefined,
+				put: async () => {},
+				delete: async () => {
+					throw new Error("l1 delete failed");
+				},
+			},
+		});
+
+		vi.mocked(fetchGithub).mockResolvedValue(new Response("", { status: 403 }));
+
+		const res = await handleCachedRoute(
+			new Request("https://site.test/ghc/i/id"),
+			env,
+			ctx,
+			repoRoute,
+		);
+
+		expect(res.status).toBe(403);
+		expect(res.headers.get("X-Cache")).not.toBe("STALE");
+	});
 });

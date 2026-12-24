@@ -3,7 +3,8 @@ import type { GhcBindings, GhcRoute } from "./types";
 const GITHUB_API_BASE = "https://api.github.com";
 const GITHUB_AVATAR_BASE = "https://github.com";
 const API_VERSION = "2022-11-28";
-const USER_AGENT = "Firefly-GHC/1.0";
+const USER_AGENT = "Shigure-GHC/1.0";
+const inflightGithub = new Map<string, Promise<Response>>();
 
 export function buildGithubUrl(route: GhcRoute): URL {
 	if (route.kind === "avatar") {
@@ -57,11 +58,19 @@ export async function fetchGithub(
 		if (token) headers.set("Authorization", `Bearer ${token}`);
 	}
 
-	return fetch(url, {
+	const requestKey = url.toString();
+	const existing = inflightGithub.get(requestKey);
+	if (existing) return existing;
+
+	const request = fetch(url, {
 		method: "GET",
 		headers,
 		signal: AbortSignal.timeout(8000),
+	}).finally(() => {
+		inflightGithub.delete(requestKey);
 	});
+	inflightGithub.set(requestKey, request);
+	return request;
 }
 
 function encodePath(path: string): string {

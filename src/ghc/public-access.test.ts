@@ -13,6 +13,16 @@ describe("assertPublicRepoMetadata", () => {
 	it("accepts public repositories", () => {
 		expect(assertPublicRepoMetadata({ private: false }).ok).toBe(true);
 	});
+
+	it("rejects internal visibility", () => {
+		expect(
+			assertPublicRepoMetadata({ private: false, visibility: "internal" }).ok,
+		).toBe(false);
+	});
+
+	it("rejects empty metadata", () => {
+		expect(assertPublicRepoMetadata({}).ok).toBe(false);
+	});
 });
 
 describe("canServeStaleFallback", () => {

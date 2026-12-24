@@ -17,7 +17,6 @@
   }
 
   const inflight = new Map<string, Promise<unknown>>();
-  const done = new Set<string>();
 
   function readCache(key: string): GithubRepoPayload | null {
     try {
@@ -112,6 +111,16 @@
     );
     if (!repoId) return;
 
+    const initialText = (selector: string) =>
+      card.querySelector(selector)?.textContent ?? "";
+    const staticFallback = {
+      stars: initialText(".gc-stars"),
+      forks: initialText(".gc-forks"),
+      description: initialText(".gc-description"),
+      language: initialText(".gc-language"),
+      license: initialText(".gc-license"),
+    };
+
     if (avatarId) applyAvatar(card, avatarId);
 
     const cached = readCache(repoId);
@@ -132,7 +141,6 @@
         })
         .finally(() => {
           inflight.delete(repoId);
-          done.add(repoId);
         });
       inflight.set(repoId, promise);
     }
@@ -144,7 +152,15 @@
       } else {
         removeCache(repoId);
         card.classList.add("fetch-error");
-        if (cached) resetRepoPlaceholder(card);
+        const setText = (selector: string, value: string) => {
+          const el = card.querySelector(selector);
+          if (el) el.textContent = value;
+        };
+        setText(".gc-stars", staticFallback.stars);
+        setText(".gc-forks", staticFallback.forks);
+        setText(".gc-description", staticFallback.description);
+        setText(".gc-language", staticFallback.language);
+        setText(".gc-license", staticFallback.license);
       }
       card.classList.remove("fetch-waiting");
     });

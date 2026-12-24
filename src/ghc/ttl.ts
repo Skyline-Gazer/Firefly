@@ -5,7 +5,7 @@ export const BROWSER_MAX_AGE_SECONDS: number = 30 * 60;
 /** Immutable Git object id (commit SHA), not a branch or tag name. */
 export function isPinnedCommitRef(ref: string | undefined): boolean {
 	if (!ref) return false;
-	return /^[0-9a-f]{7,40}$/i.test(ref);
+	return /^[0-9a-f]{40}$/i.test(ref);
 }
 
 export function getTtlPolicy(

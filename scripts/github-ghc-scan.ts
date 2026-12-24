@@ -23,6 +23,15 @@ function parseAttributes(block: string): Record<string, string> {
 	return attrs;
 }
 
+/** Remove non-published regions before scanning for ::github directives. */
+export function stripNonPublishableMarkdown(body: string): string {
+	let text = body.replace(FRONTMATTER, "");
+	text = text.replace(/<!--[\s\S]*?-->/g, "");
+	text = text.replace(/```[\s\S]*?```/g, "");
+	text = text.replace(/`[^`\n]+`/g, "");
+	return text;
+}
+
 function isDraftContent(raw: string): boolean {
 	const match = raw.match(FRONTMATTER);
 	if (!match) return false;
@@ -56,7 +65,9 @@ function parseLineRange(
 	return null;
 }
 
-export async function collectGhcRoutes(): Promise<GhcRoute[]> {
+export async function collectGhcRoutesFromContent(
+	files: string[],
+): Promise<GhcRoute[]> {
 	const routes: GhcRoute[] = [];
 	const seen = new Set<string>();
 
@@ -67,12 +78,12 @@ export async function collectGhcRoutes(): Promise<GhcRoute[]> {
 		routes.push(route);
 	};
 
-	const files = await glob(CONTENT_GLOB);
 	for (const file of files) {
 		const raw = await fs.readFile(file, "utf-8");
 		if (isDraftContent(raw)) continue;
+		const scannable = stripNonPublishableMarkdown(raw);
 
-		for (const match of raw.matchAll(GITHUB_DIRECTIVE)) {
+		for (const match of scannable.matchAll(GITHUB_DIRECTIVE)) {
 			const repo = match[1];
 			if (!isValidGithubRepository(repo)) continue;
 			const [owner, name] = repo.split("/");
@@ -80,7 +91,7 @@ export async function collectGhcRoutes(): Promise<GhcRoute[]> {
 			addRoute({ kind: "avatar", owner, size: 32 });
 		}
 
-		for (const match of raw.matchAll(GITHUB_FILE_DIRECTIVE)) {
+		for (const match of scannable.matchAll(GITHUB_FILE_DIRECTIVE)) {
 			const attrs = parseAttributes(match[1]);
 			const repo = attrs.repo;
 			const filePath = attrs.path;
@@ -111,6 +122,11 @@ export async function collectGhcRoutes(): Promise<GhcRoute[]> {
 	}
 
 	return routes;
+}
+
+export async function collectGhcRoutes(): Promise<GhcRoute[]> {
+	const files = await glob(CONTENT_GLOB);
+	return collectGhcRoutesFromContent(files);
 }
 
 export function routesToManifest(routes: GhcRoute[]): GhcManifest {

@@ -24,9 +24,10 @@ export type CacheEnvelope = {
 	commitSha?: string;
 };
 
-const INTERNAL_CACHE_ORIGIN = "https://firefly-ghc.internal";
+const INTERNAL_CACHE_ORIGIN = "https://shigure-ghc.internal";
 const MAX_JSON_BYTES = 1_000_000;
 const MAX_AVATAR_BYTES = 512_000;
+const inflightRefresh = new Map<string, Promise<Response>>();
 
 export function buildCacheKey(route: GhcRoute): string {
 	const parts = routeToCacheParts(route);
@@ -66,8 +67,12 @@ export async function handleCachedRoute(
 	const kv = env.GITHUB_CACHE;
 	let envelope: CacheEnvelope | null = null;
 	if (kv) {
-		const raw = await kv.get(lookupKey, "json");
-		if (isCacheEnvelope(raw)) envelope = raw;
+		try {
+			const raw = await kv.get(lookupKey, "json");
+			if (isCacheEnvelope(raw)) envelope = raw;
+		} catch {
+			envelope = null;
+		}
 	}
 
 	if (envelope && envelope.freshUntil > now) {
@@ -79,14 +84,21 @@ export async function handleCachedRoute(
 	const staleFallback =
 		envelope && envelope.staleUntil > now ? envelope : undefined;
 
-	return refreshCache(
-		request,
-		env,
-		route,
-		lookupKey,
-		l1Request,
-		staleFallback,
-	);
+	let refresh = inflightRefresh.get(lookupKey);
+	if (!refresh) {
+		refresh = refreshCache(
+			request,
+			env,
+			route,
+			lookupKey,
+			l1Request,
+			staleFallback,
+		).finally(() => {
+			inflightRefresh.delete(lookupKey);
+		});
+		inflightRefresh.set(lookupKey, refresh);
+	}
+	return refresh;
 }
 
 async function refreshCache(
@@ -107,8 +119,7 @@ async function refreshCache(
 				if (mayServeStaleFallback(bundle.status, route, fallback)) {
 					return envelopeToResponse(fallback, "STALE", lookupKey);
 				}
-				await purgeStored(env, lookupKey, l1Request);
-				return upstreamErrorResponse(bundle.status);
+				return await denyAndPurge(env, lookupKey, l1Request, bundle.status);
 			}
 			commit = bundle.commit;
 			upstream = bundle.contentsResponse;
@@ -122,8 +133,7 @@ async function refreshCache(
 			if (mayServeStaleFallback(upstream.status, route, fallback)) {
 				return envelopeToResponse(fallback, "STALE", lookupKey);
 			}
-			await purgeStored(env, lookupKey, l1Request);
-			return upstreamErrorResponse(upstream.status);
+			return await denyAndPurge(env, lookupKey, l1Request, upstream.status);
 		}
 
 		const envelope = await upstreamToEnvelope(
@@ -150,13 +160,7 @@ async function refreshCache(
 
 		envelope.commitSha = commit?.sha;
 
-		const kv = env.GITHUB_CACHE;
-		if (kv) {
-			await kv.put(lookupKey, JSON.stringify(envelope), {
-				expirationTtl: ttl.freshSeconds + ttl.staleSeconds,
-			});
-		}
-		await putL1(l1Request, envelope, lookupKey);
+		await storeEnvelope(env, lookupKey, l1Request, envelope, ttl);
 		return envelopeToResponse(envelope, "MISS", lookupKey);
 	} catch {
 		if (fallback && canServeStaleFallback(504, route)) {
@@ -169,14 +173,64 @@ async function refreshCache(
 	}
 }
 
+async function denyAndPurge(
+	env: GhcBindings,
+	key: string,
+	l1Request: Request,
+	status: number,
+): Promise<Response> {
+	await safePurgeStored(env, key, l1Request);
+	return upstreamErrorResponse(status);
+}
+
+async function safePurgeStored(
+	env: GhcBindings,
+	key: string,
+	l1Request: Request,
+): Promise<void> {
+	try {
+		await caches.default.delete(l1Request);
+	} catch {
+		/* best-effort */
+	}
+	if (env.GITHUB_CACHE) {
+		try {
+			await env.GITHUB_CACHE.delete(key);
+		} catch {
+			/* best-effort */
+		}
+	}
+}
+
 async function purgeStored(
 	env: GhcBindings,
 	key: string,
 	l1Request: Request,
 ): Promise<void> {
-	await caches.default.delete(l1Request);
-	if (env.GITHUB_CACHE) {
-		await env.GITHUB_CACHE.delete(key);
+	await safePurgeStored(env, key, l1Request);
+}
+
+async function storeEnvelope(
+	env: GhcBindings,
+	lookupKey: string,
+	l1Request: Request,
+	envelope: CacheEnvelope,
+	ttl: { freshSeconds: number; staleSeconds: number },
+): Promise<void> {
+	const kv = env.GITHUB_CACHE;
+	if (kv) {
+		try {
+			await kv.put(lookupKey, JSON.stringify(envelope), {
+				expirationTtl: ttl.freshSeconds + ttl.staleSeconds,
+			});
+		} catch {
+			/* serve fresh response even when KV write fails */
+		}
+	}
+	try {
+		await putL1(l1Request, envelope, lookupKey);
+	} catch {
+		/* ignore L1 write failure */
 	}
 }
 
@@ -259,10 +313,11 @@ function envelopeToResponse(
 			(envelope.staleUntil - Math.max(Date.now(), envelope.freshUntil)) / 1000,
 		),
 	);
+	const sMaxAge = cacheStatus === "STALE" ? stale : ttl;
 	const headers = applyBrowserCache(
 		new Headers(envelope.headers),
-		ttl || BROWSER_MAX_AGE_SECONDS,
-		stale,
+		ttl,
+		sMaxAge,
 		cacheStatus,
 		cacheKey,
 	);

@@ -15,6 +15,17 @@ export function assertPublicRepoMetadata(value: unknown):
 			message: "Only public repositories may be published.",
 		};
 	}
+	if (typeof record.private !== "boolean") {
+		return { ok: false, status: 502, message: "Invalid GitHub repository payload." };
+	}
+	const visibility = record.visibility;
+	if (visibility !== undefined && visibility !== "public") {
+		return {
+			ok: false,
+			status: 403,
+			message: "Only public repositories may be published.",
+		};
+	}
 	return { ok: true };
 }
 

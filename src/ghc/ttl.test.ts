@@ -13,6 +13,7 @@ describe("isPinnedCommitRef", () => {
 	it("treats branch names as mutable refs", () => {
 		expect(isPinnedCommitRef("dev")).toBe(false);
 		expect(isPinnedCommitRef("main")).toBe(false);
+		expect(isPinnedCommitRef("deadbeef")).toBe(false);
 	});
 });
 
