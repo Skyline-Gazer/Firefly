@@ -1,11 +1,13 @@
 name: WP55 isolated image measurement
 on:
-  push:
-    branches: [test/wp55-images]
+  pull_request:
+    branches: [dev]
+    paths: [scripts/wp55.cjs, .github/workflows/wp55.yml]
 permissions:
   contents: read
 jobs:
   images:
+    if: github.head_ref == 'test/wp55-images'
     runs-on: ubuntu-latest
     timeout-minutes: 12
     strategy:
