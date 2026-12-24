@@ -261,6 +261,12 @@ export default defineConfig({
 				// 根据页面开关配置过滤sitemap
 				const url = new URL(page);
 				const pathname = url.pathname;
+				if (
+					!siteConfig.pages.projects &&
+					(pathname === "/projects" || pathname.startsWith("/projects/"))
+				) {
+					return false;
+				}
 				if (pathname === "/friends/" && !siteConfig.pages.friends) {
 					return false;
 				}
