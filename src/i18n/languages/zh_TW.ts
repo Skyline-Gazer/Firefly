@@ -69,6 +69,10 @@ export const zh_TW: Translation = {
 	[Key.noData]: "暫無資料",
 
 	[Key.themeColor]: "主題色相",
+	[Key.displaySettingsLanguage]: "介面語言",
+	[Key.settingsResetToDefault]: "恢復預設",
+	[Key.navMobileMenu]: "導航選單",
+	[Key.navMobileMenuClose]: "關閉選單",
 
 	[Key.lightMode]: "亮色",
 	[Key.darkMode]: "暗色",

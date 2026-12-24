@@ -69,6 +69,10 @@ export const zh_CN: Translation = {
 	[Key.noData]: "暂无数据",
 
 	[Key.themeColor]: "主题色相",
+	[Key.displaySettingsLanguage]: "界面语言",
+	[Key.settingsResetToDefault]: "恢复默认",
+	[Key.navMobileMenu]: "导航菜单",
+	[Key.navMobileMenuClose]: "关闭菜单",
 
 	[Key.lightMode]: "亮色",
 	[Key.darkMode]: "暗色",

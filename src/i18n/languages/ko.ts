@@ -70,6 +70,10 @@ export const ko: Translation = {
 	[Key.noData]: "데이터 없음",
 
 	[Key.themeColor]: "테마 색상",
+	[Key.displaySettingsLanguage]: "표시 언어",
+	[Key.settingsResetToDefault]: "기본값으로 재설정",
+	[Key.navMobileMenu]: "탐색 메뉴",
+	[Key.navMobileMenuClose]: "메뉴 닫기",
 
 	[Key.lightMode]: "라이트",
 	[Key.darkMode]: "다크",

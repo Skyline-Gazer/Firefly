@@ -1,3 +1,7 @@
+import { siteConfig } from "@/config";
+
+export const UI_LANGUAGE_STORAGE_KEY = "shigure.uiLanguage";
+
 export const languages = {
 	"zh-cn": "简体中文", "zh-tw": "繁體中文", en: "English",
 	ja: "日本語", ko: "한국어", es: "Español", ru: "Русский",
@@ -27,8 +31,25 @@ export function routeInfo(pathname: string): { prefix: string; path: string } {
 		? { prefix: first, path: rest } : { prefix: "", path: local };
 }
 
+function readStoredUiLanguage(): string | null {
+	try {
+		const raw = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY)?.trim();
+		if (!raw || !Object.hasOwn(languages, raw)) return null;
+		return raw;
+	} catch {
+		return null;
+	}
+}
+
 export function uiPrefix(): string {
-	if (typeof document !== "undefined") return routeInfo(location.pathname).prefix;
+	if (typeof document !== "undefined") {
+		const fromUrl = routeInfo(location.pathname).prefix;
+		if (fromUrl) return fromUrl;
+		const stored = readStoredUiLanguage();
+		const standard = languageKey(siteConfig.lang);
+		if (stored && stored !== standard) return stored;
+		return "";
+	}
 	return (globalThis as typeof globalThis & {
 		shigureLocale?: { getStore(): string | undefined };
 	}).shigureLocale?.getStore() ?? "";

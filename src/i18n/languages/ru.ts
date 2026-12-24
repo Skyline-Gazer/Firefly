@@ -70,6 +70,10 @@ export const ru: Translation = {
 	[Key.noData]: "Нет данных",
 
 	[Key.themeColor]: "Цвет темы",
+	[Key.displaySettingsLanguage]: "Язык интерфейса",
+	[Key.settingsResetToDefault]: "Сбросить по умолчанию",
+	[Key.navMobileMenu]: "Меню навигации",
+	[Key.navMobileMenuClose]: "Закрыть меню",
 
 	[Key.lightMode]: "Светлая",
 	[Key.darkMode]: "Тёмная",

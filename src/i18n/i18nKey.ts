@@ -49,6 +49,10 @@ enum I18nKey {
 	noData = "noData",
 
 	themeColor = "themeColor",
+	displaySettingsLanguage = "displaySettingsLanguage",
+	settingsResetToDefault = "settingsResetToDefault",
+	navMobileMenu = "navMobileMenu",
+	navMobileMenuClose = "navMobileMenuClose",
 
 	lightMode = "lightMode",
 	darkMode = "darkMode",

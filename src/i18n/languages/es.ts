@@ -70,6 +70,10 @@ export const es: Translation = {
 	[Key.noData]: "Aún no hay datos",
 
 	[Key.themeColor]: "Color del tema",
+	[Key.displaySettingsLanguage]: "Idioma de la interfaz",
+	[Key.settingsResetToDefault]: "Restablecer valores predeterminados",
+	[Key.navMobileMenu]: "Menú de navegación",
+	[Key.navMobileMenuClose]: "Cerrar menú",
 
 	[Key.lightMode]: "Claro",
 	[Key.darkMode]: "Oscuro",

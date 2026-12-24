@@ -70,6 +70,10 @@ export const ja: Translation = {
 	[Key.noData]: "データなし",
 
 	[Key.themeColor]: "テーマカラー",
+	[Key.displaySettingsLanguage]: "表示言語",
+	[Key.settingsResetToDefault]: "既定に戻す",
+	[Key.navMobileMenu]: "ナビゲーションメニュー",
+	[Key.navMobileMenuClose]: "メニューを閉じる",
 
 	[Key.lightMode]: "ライト",
 	[Key.darkMode]: "ダーク",
