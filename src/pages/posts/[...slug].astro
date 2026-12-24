@@ -43,6 +43,7 @@ import {
 	buildBreadcrumbList,
 	buildPersonEntity,
 	buildPublisherEntity,
+	serializeJsonLd,
 	toAbsoluteUrl,
 } from "@/utils/schema-utils";
 import { url } from "@/utils/url-utils";
@@ -233,7 +234,7 @@ const seriesData = await getSeriesPosts(entry);
     is:inline
     slot="head"
     type="application/ld+json"
-    set:html={JSON.stringify(jsonLd)}
+    set:html={serializeJsonLd(jsonLd)}
   />
   <div
     class="flex w-full rounded-(--radius-large) overflow-hidden relative mb-4"

@@ -31,7 +31,7 @@ import { defaultFavicons } from "@/constants/icon";
 import type { Favicon } from "@/types/config";
 import { isHomePage } from "@/utils/layout-utils";
 import { getAuthorAvatarUrl, getSiteLogo } from "@/utils/schema-image";
-import { buildSiteGraph, toAbsoluteUrl } from "@/utils/schema-utils";
+import { buildSiteGraph, serializeJsonLd, toAbsoluteUrl } from "@/utils/schema-utils";
 import { getOgLocale } from "@/utils/site-config-utils";
 import { getCanonicalUrl, url } from "@/utils/url-utils";
 
@@ -233,7 +233,7 @@ const ogImageAlt = propsOgImageAlt ?? pageTitle;
         <script
           is:inline
           type="application/ld+json"
-          set:html={JSON.stringify(
+          set:html={serializeJsonLd(
             buildSiteGraph({
               site: siteConfig.site_url,
               siteConfig,
