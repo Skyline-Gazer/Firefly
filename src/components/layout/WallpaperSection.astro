@@ -238,7 +238,23 @@ const wallpaperPosition = state.isFullscreenMode
             }
 
             // 把 <template> 里的图片实例化进 DOM —— 插入的那一刻才开始下载
+            var visibilityObserver;
             function materialize(slideEl, high) {
+                // A mobile article can hide the entire banner. Wait for a real
+                // layout box, then resolve the active slide at the new width.
+                if (window.ResizeObserver && !container.offsetWidth) {
+                    if (!visibilityObserver) {
+                        visibilityObserver = new ResizeObserver(function () {
+                            if (!container.offsetWidth) return;
+                            visibilityObserver.disconnect();
+                            visibilityObserver = null;
+                            var current = getVisibleSlides();
+                            materialize(current[getCurrentIndex(current)], true);
+                        });
+                        visibilityObserver.observe(container);
+                    }
+                    return false;
+                }
                 if (!slideEl) return false;
                 var tpl = slideEl.querySelector('template');
                 if (!tpl) return false;
@@ -524,7 +540,20 @@ const wallpaperPosition = state.isFullscreenMode
                 }
             }
 
+            var visibilityObserver;
             function sync() {
+                if (window.ResizeObserver && !container.offsetWidth) {
+                    if (!visibilityObserver) {
+                        visibilityObserver = new ResizeObserver(function () {
+                            if (!container.offsetWidth) return;
+                            visibilityObserver.disconnect();
+                            visibilityObserver = null;
+                            sync();
+                        });
+                        visibilityObserver.observe(container);
+                    }
+                    return;
+                }
                 var all = container.querySelectorAll('.banner-image-slot');
                 var isLg = window.innerWidth >= 1024;
                 for (var i = 0; i < all.length; i++) {
