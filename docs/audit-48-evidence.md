@@ -6,7 +6,7 @@ Branch: `fix/audit-48-purge` · baseline `e41d0e6e`.
 
 | Suite | Count | Notes |
 |-------|------:|-------|
-| `pnpm test:ghc` | 54 | +purge failure, response STALE headers, scan fixtures, github coalesce |
+| `pnpm test:ghc` | 58 | +normalize-failure stale guard, L1 purge on deny, avatar passthrough |
 | `src/utils/theme-color.test.ts` | (existing) | readable link accent |
 
 ## Verification commands

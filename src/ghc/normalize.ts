@@ -60,9 +60,7 @@ export function normalizeUpstreamBody(
 		return new TextEncoder().encode(JSON.stringify(processed));
 	}
 
-	return {
-		error: { status: 415, message: "Unexpected upstream content type." },
-	};
+	return body;
 }
 
 /** Strip third-party avatar URLs; cards load avatars via whitelisted /ghc ids. */

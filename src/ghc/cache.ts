@@ -149,7 +149,7 @@ async function refreshCache(
 				return jsonError(403, "Only public repositories may be published.");
 			}
 			if (
-				mayServeStaleFallback(502, route, fallback) &&
+				mayServeStaleFallback(upstream.status, route, fallback) &&
 				!(upstream.ok && route.kind === "contents")
 			) {
 				return envelopeToResponse(fallback, "STALE", lookupKey);

@@ -1,6 +1,19 @@
 import { describe, expect, it } from "vitest";
 import { normalizeUpstreamBody } from "./normalize";
 
+describe("normalizeUpstreamBody passthrough", () => {
+	it("returns avatar image bytes unchanged", () => {
+		const png = new Uint8Array([137, 80, 78, 71]);
+		const result = normalizeUpstreamBody(
+			{ kind: "avatar", owner: "octocat", size: 32 },
+			png,
+			"image/png",
+			"https://site.test",
+		);
+		expect(result).toBe(png);
+	});
+});
+
 describe("normalizeUpstreamBody content type guard", () => {
 	it("rejects non-json contents payloads", () => {
 		const body = new TextEncoder().encode("plain text");
