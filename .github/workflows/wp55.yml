@@ -13,7 +13,7 @@ jobs:
     strategy:
       fail-fast: false
       matrix:
-        ref: [9af8b13d75271a9fdd27ffa22a9149f0d03b45e9, 68a790fe9af604d126c41001e3553b7c7b592e04]
+        ref: [9af8b13d75271a9fdd27ffa22a9149f0d03b45e9]
     steps:
       - uses: actions/checkout@v4
       - run: cp scripts/wp55.cjs /tmp/wp55.cjs
@@ -27,13 +27,26 @@ jobs:
       - uses: pnpm/action-setup@v4
       - run: pnpm install --frozen-lockfile
       - run: sudo apt-get install -y fonts-noto-cjk || true
-      - run: pnpm build
+      - uses: actions/checkout@v4
+        with:
+          ref: 68a790fe9af604d126c41001e3553b7c7b592e04
+          path: old
+          persist-credentials: false
+      - run: |
+          mv old /tmp/baseline
+          cp src/components/layout/WallpaperSection.astro /tmp/candidate
+          cp /tmp/baseline/src/components/layout/WallpaperSection.astro src/components/layout/
+          pnpm build > /tmp/build.log
+          mv dist /tmp/before
+          cp /tmp/candidate src/components/layout/WallpaperSection.astro
+          pnpm build
       - run: |
           cp /tmp/wp55.cjs .
           mkdir shots
           root=dist
           if test -d dist/client; then root=dist/client; fi
           python3 -m http.server 8080 --bind 127.0.0.1 -d "$root" >/tmp/site.log 2>&1 &
+          python3 -m http.server 8081 --bind 127.0.0.1 -d /tmp/before >/tmp/old.log 2>&1 &
           node wp55.cjs
       - uses: actions/upload-artifact@v4
         with:
