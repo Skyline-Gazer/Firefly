@@ -1,6 +1,6 @@
 # T31 acceptance evidence (2026-12-23, PR #44)
 
-> **Issue #43** design is **implemented** on `dev` (native `/ghc`, file cards, build snapshots). The issue body still shows the original checklist; use this file and [Firefly-Docs/en/github-ghc-deploy.md](../../Firefly-Docs/en/github-ghc-deploy.md) for current status. Open gaps: [Audit #48](https://github.com/Skyline-Gazer/Shigure/issues/48).
+> **Issue #43** design is **implemented** on `dev` (native `/ghc`, file cards, build snapshots). Audit remediation tracked in Issue #48 landed via PR #49; residual unverified items are real KV / production Pages only. See [Firefly-Docs/en/github-ghc-deploy.md](../../Firefly-Docs/en/github-ghc-deploy.md).
 
 Branch: `feat/t31-native-github-card-cache` · commit series through Owner re-review fixes.
 
@@ -8,7 +8,7 @@ Branch: `feat/t31-native-github-card-cache` · commit series through Owner re-re
 
 | Command | Result |
 |---------|--------|
-| `pnpm test:ghc` | **45** tests — incl. mock-KV `handleCachedRoute` (sync revalidate, 403 purge, 502 STALE, expired stale window), contents TTL 1h vs pinned SHA 24h |
+| `pnpm test:ghc` | **76** tests on `dev @ 4cc5851` — incl. mock-KV revalidate, 403 purge, stale window, contents TTL |
 | `pnpm check` | pass (this round) |
 | `pnpm type-check` | pass (this round) |
 | `pnpm build` | pass (this round) |
