@@ -1,12 +1,13 @@
 # Issue #48 audit remediation evidence
 
-Branch: `fix/audit-48-purge` · baseline `e41d0e6e`.
+Delivered via PR #49 (merged) · baseline **`dev @ 4cc5851`** (post–Issue #69 i18n).
 
 ## Tests (TDD)
 
 | Suite | Count | Notes |
 |-------|------:|-------|
-| `pnpm test` (vitest) | **93** | ghc scan draft YAML (`gray-matter`) + coalesce, AST scan, card clients |
+| `pnpm test` (vitest) | **135** | incl. i18n + ghc suites on current `dev` |
+| `pnpm test:ghc` | **76** | ghc-only slice |
 | `pnpm test:code-groups` (Playwright) | **34** | desktop + mobile; GitHub cards, audit regression, code-groups |
 | `src/utils/theme-color.test.ts` | 3 | readable link accent |
 
