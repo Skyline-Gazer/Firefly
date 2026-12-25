@@ -10,7 +10,7 @@ export const prerender = true;
 
 export async function GET(context: APIContext): Promise<Response> {
 	const includeContent = (siteConfig.feed?.contentMode ?? "full") === "full";
-	const blog = await getSortedPosts();
+	const blog = await getSortedPosts({ mode: "feed" });
 	const entries = await renderFeedEntries(blog, { includeContent });
 	const feedItems: RSSFeedItem[] = entries.map((entry) => ({
 		title: entry.title,

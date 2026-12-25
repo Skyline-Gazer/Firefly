@@ -225,6 +225,7 @@ export const zh_CN: Translation = {
 
 	// 置顶
 	[Key.pinned]: "置顶",
+	[Key.postContentLanguage]: "正文：{language}",
 
 	// 相关文章推荐
 	[Key.relatedPosts]: "相关文章",

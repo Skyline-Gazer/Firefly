@@ -1,3 +1,9 @@
+import {
+	getPostContentLocale,
+	getTranslationGroupKey,
+} from "@/utils/post-translation-identity";
+import type { SiteConfig } from "@/types/siteConfig";
+
 type Post = {
 	id: string;
 	data: { lang?: string; translationKey?: string; draft?: boolean };
@@ -5,13 +11,15 @@ type Post = {
 
 type Translation = { id: string; locale: string; label: string };
 
-export function groupTranslations(posts: Post[], defaultLang: string): Map<string, Translation[]> {
+export function groupTranslations(
+	posts: Post[],
+	defaultLang: SiteConfig["lang"],
+): Map<string, Translation[]> {
 	const groups = new Map<string, Map<string, string>>();
 	for (const { id, data } of posts) {
-		const key = data.translationKey?.trim();
-		if (!key || data.draft) continue;
-		const raw = data.lang?.trim() || defaultLang;
-		const locale = new Intl.Locale(raw.replaceAll("_", "-")).baseName;
+		const key = getTranslationGroupKey(id, data.translationKey);
+		if (data.draft) continue;
+		const locale = getPostContentLocale(id, data.lang, defaultLang);
 		const group = groups.get(key) ?? new Map<string, string>();
 		if (group.has(locale)) {
 			throw new Error(
@@ -25,11 +33,17 @@ export function groupTranslations(posts: Post[], defaultLang: string): Map<strin
 	const byId = new Map<string, Translation[]>();
 	for (const group of groups.values()) {
 		if (group.size < 2) continue;
-		const links = Array.from(group, ([locale, id]) => ({
-			id,
-			locale,
-			label: new Intl.DisplayNames([locale], { type: "language" }).of(locale) || locale,
-		}));
+		const links = Array.from(group, ([locale, id]) => {
+			const hrefLang = new Intl.Locale(locale.replaceAll("_", "-")).baseName;
+			return {
+				id,
+				locale: hrefLang,
+				label:
+					new Intl.DisplayNames([hrefLang], { type: "language" }).of(
+						hrefLang,
+					) || locale,
+			};
+		});
 		for (const id of group.values()) byId.set(id, links);
 	}
 	return byId;

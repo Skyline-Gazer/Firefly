@@ -220,6 +220,9 @@ enum I18nKey {
 	// 置顶
 	pinned = "pinned",
 
+	/** List badge when the card links to a non-UI-locale article body. */
+	postContentLanguage = "postContentLanguage",
+
 	// 相关文章推荐
 	relatedPosts = "relatedPosts",
 	randomPosts = "randomPosts",

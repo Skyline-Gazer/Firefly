@@ -230,6 +230,7 @@ export const ko: Translation = {
 
 	// Pinned
 	[Key.pinned]: "고정됨",
+	[Key.postContentLanguage]: "본문: {language}",
 
 	// Related Posts
 	[Key.relatedPosts]: "관련 게시글",
