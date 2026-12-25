@@ -5,6 +5,7 @@ import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
 import { url as formatUrl } from "@/utils/url-utils";
+import { ensurePagefindLoaded } from "@/utils/pagefind-client";
 
 // --- Props ---
 export let title = i18n(I18nKey.search);
@@ -15,6 +16,7 @@ let keyword = "";
 let results: SearchResult[] = [];
 let isSearching = false;
 let initialized = false;
+let searchUnavailable = false;
 
 // 在客户端获取 URL 参数
 const getInitialKeyword = (): string => {
@@ -48,6 +50,10 @@ const search = async () => {
 	isSearching = true;
 
 	try {
+		if (searchUnavailable) {
+			results = [];
+			return;
+		}
 		if (import.meta.env.PROD && window.pagefind) {
 			const response = await window.pagefind.search(keyword);
 			const rawResults = await Promise.all(
@@ -87,20 +93,19 @@ onMount(() => {
 		}
 	};
 
-	// 开发环境直接初始化
-	if (import.meta.env.DEV) {
-		initialize();
-	} else {
-		// 生产环境等待 Pagefind 加载
-		window.__loadPagefind?.();
-		if (window.pagefind) {
-			initialize();
-		} else {
-			document.addEventListener("pagefindready", initialize, {
-				once: true,
-			});
+	void (async () => {
+		if (import.meta.env.DEV) {
+			await initialize();
+			return;
 		}
-	}
+		const loadState = await ensurePagefindLoaded();
+		if (loadState === "failed") {
+			searchUnavailable = true;
+			initialized = true;
+			return;
+		}
+		await initialize();
+	})();
 });
 
 let debounceTimer: NodeJS.Timeout;
@@ -168,6 +173,10 @@ const handleInput = () => {
                         </a>
                     </div>
                 {/each}
+            </div>
+        {:else if searchUnavailable}
+            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">
+                {i18n(I18nKey.searchUnavailable)}
             </div>
         {:else if keyword}
             <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">

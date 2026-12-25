@@ -1,0 +1,9 @@
+---
+import { getLocaleStaticPaths } from "@/i18n/locale-paths";
+import View from "../../projects/index.astro";
+
+export function getStaticPaths() {
+	return getLocaleStaticPaths("projects");
+}
+---
+<View />

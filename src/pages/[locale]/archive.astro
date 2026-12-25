@@ -1,10 +1,7 @@
 ---
-import { siteConfig } from "@/config";
-import { otherLanguages } from "@/i18n/ui";
+import { getLocaleStaticPaths } from "@/i18n/locale-paths";
 import View from "../archive.astro";
 
-export function getStaticPaths() {
-	return otherLanguages(siteConfig.lang).map((locale) => ({ params: { locale } }));
-}
+export const getStaticPaths = getLocaleStaticPaths;
 ---
 <View />

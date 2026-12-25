@@ -72,8 +72,8 @@ const useContentPadding = !adConfig.padding;
         bg-neutral-200 hover:bg-neutral-300 dark:bg-neutral-700 dark:hover:bg-neutral-600
         text-neutral-500 hover:text-neutral-700 dark:text-neutral-400 dark:hover:text-neutral-200
         transition-all duration-200 z-10 opacity-0 group-hover:opacity-100"
-      title="Close"
-      aria-label="Close"
+      title={i18n(I18nKey.advertisementClose)}
+      aria-label={i18n(I18nKey.advertisementClose)}
       data-ad-id={widgetId}
     >
       <Icon name="fa7-solid:xmark" class="w-3.5 h-3.5" aria-hidden="true" />

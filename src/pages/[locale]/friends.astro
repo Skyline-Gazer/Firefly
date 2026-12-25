@@ -1,0 +1,9 @@
+---
+import { getLocaleStaticPaths } from "@/i18n/locale-paths";
+import View from "../friends.astro";
+
+export function getStaticPaths() {
+	return getLocaleStaticPaths("friends");
+}
+---
+<View />

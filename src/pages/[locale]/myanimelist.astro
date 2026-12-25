@@ -1,0 +1,9 @@
+---
+import { getLocaleStaticPaths } from "@/i18n/locale-paths";
+import View from "../myanimelist.astro";
+
+export function getStaticPaths() {
+	return getLocaleStaticPaths("mal");
+}
+---
+<View />

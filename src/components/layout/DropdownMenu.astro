@@ -74,11 +74,11 @@ const hasChildren = processedLink.children && processedLink.children.length > 0;
 	@reference "../../styles/main.css";
 
 	.dropdown-container {
-		@apply relative;
+		@apply relative isolate z-[90];
 	}
 
 	.dropdown-menu {
-		@apply absolute top-full left-0 pt-2 pointer-events-none z-50;
+		@apply absolute top-full left-0 pt-2 pointer-events-none z-[90];
 	}
 
 	.dropdown-container:hover .dropdown-menu,

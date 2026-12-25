@@ -1,20 +1,31 @@
 <script lang="ts">
-import { languages, languageKey, routeInfo, uiPath, uiPrefix } from "@/i18n/ui";
+import { languages, uiLanguage, UI_LANGUAGE_STORAGE_KEY } from "@/i18n/ui";
+import {
+	resolveUiLanguageNavigation,
+	standardUiLanguageKey,
+} from "@/i18n/ui-language";
 import { siteConfig as languageConfig } from "@/config";
 
-const standard = languageKey(languageConfig.lang);
-const activeLanguage = uiPrefix() || standard;
+const standard = standardUiLanguageKey();
+const activeLanguage = uiLanguage() || standard;
 let preferredLanguage = $state("");
 onMount(() => {
-	try { preferredLanguage = localStorage.getItem("shigure.uiLanguage") || ""; } catch {}
+	try {
+		preferredLanguage = localStorage.getItem(UI_LANGUAGE_STORAGE_KEY) || "";
+	} catch {}
 });
 
 function chooseLanguage(key: string) {
-	const { path } = routeInfo(location.pathname);
-	const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-	const suffix = uiPath(path) ? path + location.search + location.hash : "/";
-	try { localStorage.setItem("shigure.uiLanguage", key); } catch {}
-	location.assign(base + (key === standard ? "" : "/" + key) + suffix);
+	const nav = resolveUiLanguageNavigation(
+		key,
+		location,
+		import.meta.env.BASE_URL,
+	);
+	if (nav.kind === "reload") {
+		location.reload();
+		return;
+	}
+	location.assign(nav.href);
 }
 
 import ThemeColorPicker from "./ThemeColorPicker.svelte";
@@ -621,7 +632,7 @@ $effect(() => {
 
 {#if hasAnyContent}
 <div id="display-setting" class="float-panel float-panel-closed absolute transition-all w-80 right-4 px-3 pt-0 pb-3 max-h-[80vh] overflow-y-auto custom-scrollbar" data-floating-panel data-floating-panel-trigger="display-settings-switch" inert aria-hidden="true">
-	<div class="flex flex-wrap gap-2 pt-3 text-sm" role="group" aria-label="Language">
+	<div class="flex flex-wrap gap-2 pt-3 text-sm" role="group" aria-label={i18n(I18nKey.displaySettingsLanguage)}>
 		{#each Object.entries(languages) as [key, label]}
 			<button type="button" lang={key} aria-pressed={key === activeLanguage}
 				class="btn-plain rounded-lg px-2 py-1 aria-pressed:font-bold aria-pressed:underline"
@@ -659,7 +670,7 @@ $effect(() => {
 		<div class="">
 			<div class="section-title">
 				{i18n(I18nKey.postListLayout)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+				<button aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 						class:opacity-0={currentLayout === effectiveDefaultLayout} class:pointer-events-none={currentLayout === effectiveDefaultLayout}
 						disabled={currentLayout === effectiveDefaultLayout} aria-hidden={currentLayout === effectiveDefaultLayout ? "true" : undefined} onclick={resetLayout}>
 					<div class="text-(--btn-content)">
@@ -705,7 +716,7 @@ $effect(() => {
 		<div>
 			<div class="section-title">
 				{i18n(I18nKey.cardSettings)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+				<button aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 						class:opacity-0={cardSettingsIsDefault} class:pointer-events-none={cardSettingsIsDefault}
 						disabled={cardSettingsIsDefault} aria-hidden={cardSettingsIsDefault ? "true" : undefined} onclick={resetCardSettings}>
 					<div class="text-(--btn-content)">
@@ -760,7 +771,7 @@ $effect(() => {
 		<div>
 			<div class="section-title">
 				{i18n(I18nKey.wallpaperMode)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+				<button aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 						class:opacity-0={wallpaperMode === defaultWallpaperMode} class:pointer-events-none={wallpaperMode === defaultWallpaperMode}
 						disabled={wallpaperMode === defaultWallpaperMode} aria-hidden={wallpaperMode === defaultWallpaperMode ? "true" : undefined} onclick={resetWallpaperMode}>
 					<div class="text-(--btn-content)">
@@ -814,7 +825,7 @@ $effect(() => {
 		<div>
 			<div class="section-title">
 				{i18n(I18nKey.fullscreenLayout)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+				<button aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 						class:opacity-0={fullscreenLayout === defaultFullscreenLayout} class:pointer-events-none={fullscreenLayout === defaultFullscreenLayout}
 						disabled={fullscreenLayout === defaultFullscreenLayout} aria-hidden={fullscreenLayout === defaultFullscreenLayout ? "true" : undefined} onclick={resetFullscreenLayout}>
 					<div class="text-(--btn-content)">
@@ -850,7 +861,7 @@ $effect(() => {
 		<div class="">
 			<div class="section-title">
 				{i18n(I18nKey.overlaySettings)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+				<button aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 						class:opacity-0={overlaySettingsIsDefault} class:pointer-events-none={overlaySettingsIsDefault}
 						disabled={overlaySettingsIsDefault} aria-hidden={overlaySettingsIsDefault ? "true" : undefined} onclick={resetOverlaySettings}>
 					<div class="text-(--btn-content)">
@@ -888,7 +899,7 @@ $effect(() => {
 		<div class="">
 			<div class="section-title">
 				{i18n(I18nKey.wallpaperSettings)}
-				<button aria-label="Reset to Default" class="btn-regular rounded-md active:scale-90"
+				<button aria-label={i18n(I18nKey.settingsResetToDefault)} class="btn-regular rounded-md active:scale-90"
 						class:opacity-0={bannerSettingsIsDefault} class:pointer-events-none={bannerSettingsIsDefault}
 						disabled={bannerSettingsIsDefault} aria-hidden={bannerSettingsIsDefault ? "true" : undefined} onclick={resetBannerSettings}>
 					<div class="text-(--btn-content)">

@@ -39,6 +39,7 @@ import {
 } from "./src/config";
 import I18nKey from "./src/i18n/i18nKey";
 import { i18n } from "./src/i18n/translation";
+import { shouldIncludePageInSitemap } from "./src/utils/sitemap-page-filter.ts";
 import { GithubCardComponent } from "./src/plugins/rehype-component-github-card.mjs";
 import { GithubFileCardComponent } from "./src/plugins/rehype-component-github-file.mjs";
 import { rehypeDiagramPanZoom } from "./src/plugins/rehype-diagram-panzoom.mjs";
@@ -91,7 +92,7 @@ const adapter = process.env.CF_WORKERS
 export default defineConfig({
 	site: siteConfig.site_url,
 
-	base: "/",
+	base: process.env.ASTRO_VERIFY_BASE?.replace(/\/?$/, "/") || "/",
 	trailingSlash: "always",
 
 	// 字体配置 - 只加载实际使用的字体，跳过未引用的以加快构建
@@ -257,30 +258,7 @@ export default defineConfig({
 		}),
 		svelte(),
 		sitemap({
-			filter: (page) => {
-				// 根据页面开关配置过滤sitemap
-				const url = new URL(page);
-				const pathname = url.pathname;
-				if (
-					!siteConfig.pages.projects &&
-					(pathname === "/projects" || pathname.startsWith("/projects/"))
-				) {
-					return false;
-				}
-				if (pathname === "/friends/" && !siteConfig.pages.friends) {
-					return false;
-				}
-				if (pathname === "/bangumi/" && !siteConfig.pages.bangumi) {
-					return false;
-				}
-				if (pathname === "/myanimelist/" && !siteConfig.pages.mal) {
-					return false;
-				}
-				if (pathname === "/sponsor/" && !siteConfig.pages.sponsor) {
-					return false;
-				}
-				return true;
-			},
+			filter: (page) => shouldIncludePageInSitemap(page),
 		}),
 		mdx(),
 	],
