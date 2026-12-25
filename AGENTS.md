@@ -12,8 +12,10 @@ Use `pnpm`; the `preinstall` script enforces it.
 - `pnpm check`: run Astro diagnostics.
 - `pnpm type-check`: run TypeScript with `--noEmit`.
 - `pnpm format`: format `src` with Biome.
-- `pnpm lint`: run Biome checks and safe fixes on `src`.
-- `pnpm build`: GitHub card data, LQIPs, Astro build, font subsets, inline script minify, and Pagefind search output in `dist` (see `package.json` `build` script).
+- `pnpm lint`: run Biome checks and safe fixes on `src` and `scripts`.
+- `pnpm test`: run Vitest (`src/ghc`, `src/agw`, `src/i18n`, `src/utils`).
+- `pnpm test:ghc` / `pnpm test:agw`: targeted gateway test suites.
+- `pnpm build`: GHC/AGW manifests, GitHub card data, LQIPs, Astro build, Cloudflare routes, font subsets, inline minify, Pagefind (see `package.json`).
 - `pnpm preview`: preview the production build locally.
 - `pnpm new-post`: scaffold a new content post.
 
@@ -23,7 +25,7 @@ Biome is the formatter and linter. It uses tabs for indentation and double quote
 
 ## Testing Guidelines
 
-There is no dedicated unit-test framework configured. Before submitting changes, run `pnpm check`, `pnpm type-check`, and `pnpm build` for rendering, content, or generated asset work. For visual or interactive changes, verify with `pnpm dev` or `pnpm preview` and include screenshots in the PR. Name future tests near the feature they cover, using the local file name as the stem.
+There is no dedicated unit-test framework configured. Before submitting changes, run `pnpm check`, `pnpm type-check`, `pnpm test`, and `pnpm build` for rendering, content, or generated asset work. For visual or interactive changes, verify with `pnpm dev` or `pnpm preview` and include screenshots in the PR. Name future tests near the feature they cover, using the local file name as the stem.
 
 ## Commit & Pull Request Guidelines
 
