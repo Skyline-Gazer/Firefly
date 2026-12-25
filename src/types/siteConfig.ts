@@ -168,6 +168,14 @@ export type SiteConfig = {
 		immersiveReading?: ImmersiveReadingConfig;
 	};
 
+	/** Anime API Gateway (`/agw`) — R2-backed Bangumi/MAL proxy when enabled on Cloudflare */
+	animeGateway?: {
+		enabled?: boolean;
+		syncIntervalHours?: number;
+		/** Public site origin for static build fetches, e.g. `https://blog.example.com` */
+		buildBaseUrl?: string;
+	};
+
 	// bangumi配置
 	bangumi?: {
 		userId?: string; // Bangumi用户ID

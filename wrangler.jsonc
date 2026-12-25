@@ -7,5 +7,14 @@
 		"directory": "./dist",
 		"binding": "ASSETS"
 	},
-	"previews": {}
+	"previews": {},
+	"r2_buckets": [
+		{
+			"binding": "ANIME_CACHE",
+			"bucket_name": "anime-cache"
+		}
+	],
+	"triggers": {
+		"crons": ["0 */6 * * *"]
+	}
 }

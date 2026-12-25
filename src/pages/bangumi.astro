@@ -12,6 +12,15 @@ import type {
 	UserSubjectCollectionResponse,
 } from "@/types/bangumi";
 import { formatDateI18n } from "@/utils/date-utils";
+import { rewriteToGatewayCdnUrls } from "@/agw/image-core";
+import {
+	bangumiCollectionsUrls,
+	fetchJsonWithGatewayBootstrap,
+} from "@/utils/anime-gateway-fetch";
+import {
+	isAnimeGatewayEnabled,
+	resolveBangumiApiBase,
+} from "@/utils/anime-gateway-url";
 import { filterNsfw, isBangumiNsfw } from "@/utils/nsfw-utils";
 
 //参考：霞葉 https://kasuha.com/posts/fuwari-enhance-ep2/
@@ -28,7 +37,9 @@ const buildTime = formatDateI18n(new Date());
 const bangumiConfig = {
 	username: siteConfig.bangumi?.userId, // 在这里配置你的Bangumi用户名
 	mode: (siteConfig.bangumi?.mode || "static") as "static" | "dynamic",
-	apiUrl: siteConfig.bangumi?.apiUrl || "https://api.bangumi.one",
+	apiUrl: resolveBangumiApiBase(
+		(siteConfig.bangumi?.mode || "static") as "static" | "dynamic",
+	),
 	subjectBaseUrl:
 		siteConfig.bangumi?.subjectBaseUrl || "https://bangumi.one/subject/",
 	// 从配置文件中读取各分类是否启用，若未配置则使用默认值
@@ -97,24 +108,28 @@ async function fetchBangumiData(username: string, subjectType: number) {
 			break;
 		}
 
-		const url = `${bangumiConfig.apiUrl}/v0/users/${username}/collections?subject_type=${subjectType}&limit=${limit}&offset=${offset}`;
+		const { gateway, upstream } = bangumiCollectionsUrls(
+			username,
+			subjectType,
+			limit,
+			offset,
+			"static",
+		);
 
-		console.log(`[Bangumi] Fetching data: ${url} (fetched: ${allData.length})`);
+		console.log(
+			`[Bangumi] Fetching data: ${gateway} (fetched: ${allData.length})`,
+		);
 
-		const response = await fetch(url, {
-			headers: {
-				"User-Agent": "YuuOuRou Blog",
-				Accept: "application/json",
+		const { data } = await fetchJsonWithGatewayBootstrap<UserSubjectCollectionResponse>(
+			gateway,
+			upstream,
+			{
+				headers: {
+					"User-Agent": "YuuOuRou Blog",
+					Accept: "application/json",
+				},
 			},
-		});
-
-		if (!response.ok) {
-			throw new Error(
-				`[Bangumi] Failed to fetch data (status: ${response.status}): ${url}`,
-			);
-		}
-
-		const data = (await response.json()) as UserSubjectCollectionResponse;
+		);
 		const currentBatch = data.data || [];
 
 		if (currentBatch.length > 0) {
@@ -136,6 +151,9 @@ async function fetchBangumiData(username: string, subjectType: number) {
 	}
 
 	console.log(`[Bangumi] Fetched ${allData.length} items in total`);
+	if (isAnimeGatewayEnabled()) {
+		return await rewriteToGatewayCdnUrls(allData, "bgm");
+	}
 	return allData;
 }
 

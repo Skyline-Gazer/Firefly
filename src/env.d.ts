@@ -5,6 +5,47 @@ declare global {
 	interface CloudflareEnv {
 		GITHUB_CACHE?: KVNamespace;
 		GITHUB_TOKEN?: string;
+		ANIME_CACHE?: R2Bucket;
+		MAL_CLIENT_ID?: string;
+		BANGUMI_ACCESS_TOKEN?: string;
+		AGW_UPSTREAM_BGM?: string;
+		AGW_UPSTREAM_MAL?: string;
+		AGW_SYNC_SECRET?: string;
+	}
+
+	interface R2HTTPMetadata {
+		contentType?: string;
+	}
+
+	interface R2Object {
+		key: string;
+		size: number;
+		etag?: string;
+		httpMetadata?: R2HTTPMetadata;
+	}
+
+	interface R2ObjectBody extends R2Object {
+		body: ReadableStream | null;
+		text(): Promise<string>;
+		arrayBuffer(): Promise<ArrayBuffer>;
+	}
+
+	interface R2PutOptions {
+		httpMetadata?: R2HTTPMetadata;
+		customMetadata?: Record<string, string>;
+		onlyIfMatch?: string;
+		onlyIfNoneMatch?: string;
+	}
+
+	interface R2Bucket {
+		get(key: string): Promise<R2ObjectBody | null>;
+		head(key: string): Promise<R2Object | null>;
+		put(
+			key: string,
+			value: ReadableStream | ArrayBuffer | string | null,
+			options?: R2PutOptions,
+		): Promise<R2Object>;
+		delete(key: string): Promise<void>;
 	}
 
 	type PagesFunction<
@@ -36,6 +77,12 @@ declare global {
 	interface ExecutionContext {
 		waitUntil(promise: Promise<unknown>): void;
 		passThroughOnException(): void;
+	}
+
+	interface ScheduledController {
+		readonly scheduledTime: number;
+		readonly cron: string;
+		noRetry(): void;
 	}
 
 	interface CacheStorage {

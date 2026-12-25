@@ -1,6 +1,11 @@
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
 import type { MalListItem, MalListResponse } from "@/types/mal";
+import {
+	fetchJsonWithGatewayBootstrap,
+	malListUrls,
+} from "@/utils/anime-gateway-fetch";
+import { isAnimeGatewayEnabled } from "@/utils/anime-gateway-url";
 
 // MAL 只返回请求中明确列出的字段，必须显式声明
 export const MAL_ANIME_FIELDS: string = [
@@ -61,14 +66,36 @@ export async function fetchMalList(
 		limit: String(options.limit),
 		offset: String(options.offset),
 	});
+	const useGateway = isAnimeGatewayEnabled();
+	const headers: Record<string, string> = { Accept: "application/json" };
+	if (!useGateway && options.clientId.trim()) {
+		headers["X-MAL-CLIENT-ID"] = options.clientId.trim();
+	}
+
+	if (useGateway) {
+		const { gateway, upstream } = malListUrls(
+			options.username,
+			endpoint,
+			params.toString(),
+		);
+		const upstreamHeaders: Record<string, string> = {
+			Accept: "application/json",
+		};
+		if (options.clientId.trim()) {
+			upstreamHeaders["X-MAL-CLIENT-ID"] = options.clientId.trim();
+		}
+		const { data } = await fetchJsonWithGatewayBootstrap<MalListResponse>(
+			gateway,
+			upstream,
+			{ headers },
+			{ headers: upstreamHeaders },
+		);
+		return data;
+	}
+
 	const response = await fetch(
 		`${options.apiUrl}/users/${encodeURIComponent(options.username)}/${endpoint}?${params.toString()}`,
-		{
-			headers: {
-				"X-MAL-CLIENT-ID": options.clientId,
-				Accept: "application/json",
-			},
-		},
+		{ headers },
 	);
 
 	if (!response.ok) {

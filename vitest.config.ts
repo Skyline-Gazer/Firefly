@@ -16,6 +16,7 @@ export default defineConfig({
 	test: {
 		environment: "node",
 		include: [
+			"src/agw/**/*.test.ts",
 			"src/ghc/**/*.test.ts",
 			"src/i18n/**/*.test.ts",
 			"src/utils/**/*.test.ts",
