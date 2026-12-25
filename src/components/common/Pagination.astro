@@ -50,7 +50,15 @@ if (r < page.lastPage) pages.push(page.lastPage);
 
 const getPageUrl = (p: number) => (p === 1 ? "/" : `/${p}/`);
 
-const paginateNavHref = (href: string | undefined) => (href ? url(href) : href);
+const paginateNavHref = (href: string | undefined) => {
+	if (!href) return href;
+	const base = import.meta.env.BASE_URL.replace(/\/$/, "");
+	let local = href;
+	if (base && local.startsWith(base)) {
+		local = local.slice(base.length) || "/";
+	}
+	return url(local);
+};
 
 // 传给 PageJump island 的跳转模板。函数没法跨 island 边界传，只能给字符串
 const jumpHrefTemplate = url("/{page}/");

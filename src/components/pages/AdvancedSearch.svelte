@@ -5,6 +5,7 @@ import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
 import { url as formatUrl } from "@/utils/url-utils";
+import { ensurePagefindLoaded } from "@/utils/pagefind-client";
 
 // --- Props ---
 export let title = i18n(I18nKey.search);
@@ -87,20 +88,14 @@ onMount(() => {
 		}
 	};
 
-	// 开发环境直接初始化
-	if (import.meta.env.DEV) {
-		initialize();
-	} else {
-		// 生产环境等待 Pagefind 加载
-		window.__loadPagefind?.();
-		if (window.pagefind) {
-			initialize();
-		} else {
-			document.addEventListener("pagefindready", initialize, {
-				once: true,
-			});
+	void (async () => {
+		if (import.meta.env.DEV) {
+			await initialize();
+			return;
 		}
-	}
+		await ensurePagefindLoaded();
+		await initialize();
+	})();
 });
 
 let debounceTimer: NodeJS.Timeout;
