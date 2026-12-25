@@ -7,6 +7,7 @@ export const zh_TW: Translation = {
 	[Key.archive]: "歸檔",
 	[Key.search]: "搜尋",
 	[Key.searchNoResults]: "找不到相關結果。",
+	[Key.searchUnavailable]: "搜尋暫時無法使用，請稍後再試。",
 	[Key.searchTypeSomething]: "請輸入搜尋關鍵字。",
 	[Key.searchLoading]: "搜尋中...",
 	[Key.searchContent]: "內容",

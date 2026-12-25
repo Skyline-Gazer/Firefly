@@ -16,6 +16,7 @@ let keyword = "";
 let results: SearchResult[] = [];
 let isSearching = false;
 let initialized = false;
+let searchUnavailable = false;
 
 // 在客户端获取 URL 参数
 const getInitialKeyword = (): string => {
@@ -49,6 +50,10 @@ const search = async () => {
 	isSearching = true;
 
 	try {
+		if (searchUnavailable) {
+			results = [];
+			return;
+		}
 		if (import.meta.env.PROD && window.pagefind) {
 			const response = await window.pagefind.search(keyword);
 			const rawResults = await Promise.all(
@@ -93,7 +98,12 @@ onMount(() => {
 			await initialize();
 			return;
 		}
-		await ensurePagefindLoaded();
+		const loadState = await ensurePagefindLoaded();
+		if (loadState === "failed") {
+			searchUnavailable = true;
+			initialized = true;
+			return;
+		}
 		await initialize();
 	})();
 });
@@ -163,6 +173,10 @@ const handleInput = () => {
                         </a>
                     </div>
                 {/each}
+            </div>
+        {:else if searchUnavailable}
+            <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">
+                {i18n(I18nKey.searchUnavailable)}
             </div>
         {:else if keyword}
             <div class="card-base p-10 text-center text-50 rounded-(--radius-large)">

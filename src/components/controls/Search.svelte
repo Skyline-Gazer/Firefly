@@ -15,6 +15,7 @@ let keywordMobile = "";
 let result: SearchResult[] = [];
 let isSearching = false;
 let initialized = false;
+let searchUnavailable = false;
 let debounceTimer: NodeJS.Timeout;
 let searchRequestId = 0;
 
@@ -110,7 +111,9 @@ const search = async (keyword: string, isDesktop: boolean): Promise<void> => {
 		try {
 			let searchResults: SearchResult[] = [];
 
-			if (import.meta.env.PROD && window.pagefind) {
+			if (searchUnavailable) {
+				searchResults = [];
+			} else if (import.meta.env.PROD && window.pagefind) {
 				const response = await window.pagefind.search(keyword);
 				searchResults = await Promise.all(
 					response.results.map((item) => item.data()),
@@ -151,7 +154,8 @@ onMount(() => {
 			initializePagefind();
 			return;
 		}
-		await ensurePagefindLoaded();
+		const loadState = await ensurePagefindLoaded();
+		searchUnavailable = loadState === "failed";
 		initializePagefind();
 	})();
 
@@ -259,6 +263,10 @@ top-20 left-4 md:left-[unset] right-4 shadow-2xl rounded-2xl p-2"
                 </span>
             </a>
         {/if}
+    {:else if searchUnavailable}
+        <div class="transition first-of-type:mt-2 lg:first-of-type:mt-0 block rounded-xl text-lg px-3 py-2 text-50">
+            {i18n(I18nKey.searchUnavailable)}
+        </div>
     {:else if result.length === 0}
         <div class="transition first-of-type:mt-2 lg:first-of-type:mt-0 block rounded-xl text-lg px-3 py-2 text-50">
             {i18n(I18nKey.searchNoResults)}

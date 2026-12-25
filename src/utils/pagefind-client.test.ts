@@ -6,6 +6,7 @@ describe("ensurePagefindLoaded", () => {
 		vi.stubGlobal("window", {
 			pagefind: undefined,
 			__loadPagefind: undefined,
+			__pagefindLoadFailed: undefined,
 		});
 	});
 
@@ -13,10 +14,16 @@ describe("ensurePagefindLoaded", () => {
 		const load = vi.fn();
 		window.pagefind = {
 			search: () => Promise.resolve({ results: [] }),
+			options: () => Promise.resolve(),
 		};
 		window.__loadPagefind = load;
-		await ensurePagefindLoaded();
+		expect(await ensurePagefindLoaded()).toBe("ready");
 		expect(load).not.toHaveBeenCalled();
+	});
+
+	it("reports failed when load flag is set", async () => {
+		window.__pagefindLoadFailed = true;
+		expect(await ensurePagefindLoaded()).toBe("failed");
 	});
 
 	it("awaits the shared loader promise", async () => {
@@ -29,6 +36,6 @@ describe("ensurePagefindLoaded", () => {
 		const pending = ensurePagefindLoaded();
 		expect(load).toHaveBeenCalledOnce();
 		resolveLoad();
-		await pending;
+		expect(await pending).toBe("failed");
 	});
 });

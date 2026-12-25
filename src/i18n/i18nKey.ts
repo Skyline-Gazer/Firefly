@@ -4,6 +4,7 @@ enum I18nKey {
 	archive = "archive",
 	search = "search",
 	searchNoResults = "searchNoResults",
+	searchUnavailable = "searchUnavailable",
 	searchTypeSomething = "searchTypeSomething",
 	searchLoading = "searchLoading",
 	searchContent = "searchContent",
