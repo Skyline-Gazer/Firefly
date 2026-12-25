@@ -66,7 +66,7 @@
 >
 >Firefly 也保留了原版 fuwari 的布局，可根据自己的喜好在配置文件中自由切换。
 >
->**更多布局配置及演示请查看：[Firefly 布局系统详解](https://firefly.cuteleaf.cn/posts/guide/firefly-layout-system/)**
+>**示例文章（Markdown / 扩展语法）见站内 `src/content/posts/`（如 `markdown-extended`、`firefly`）。**
 >
 >Firefly 支持 i18n 多语言 UI，但除了简体中文，其他语言均为 AI 翻译转换，如有错误，欢迎提交 [Pull Request](https://github.com/CuteLeaf/Firefly/pulls) 修正。
 
@@ -178,7 +178,6 @@ src/
 │   ├── index.ts                  # 配置索引文件
 │   ├── siteConfig.ts             # 站点基础配置
 │   ├── analyticsConfig.ts        # 统计分析配置
-│   ├── announcementConfig.ts     # 公告配置
 │   ├── backgroundWallpaper.ts    # 背景壁纸配置
 │   ├── commentConfig.ts          # 评论系统配置
 │   ├── coverImageConfig.ts       # 封面图配置
