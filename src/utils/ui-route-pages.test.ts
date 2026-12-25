@@ -1,6 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
-import { routeInfo, uiPath } from "@/i18n/ui";
 import { getLocaleStaticPaths } from "@/i18n/locale-paths";
+import { routeInfo, uiPath } from "@/i18n/ui";
 import { shouldIncludePageInSitemap } from "@/utils/sitemap-page-filter";
 import { isUiRouteSegmentEnabled } from "@/utils/ui-route-pages";
 
@@ -29,15 +29,15 @@ describe("page toggles vs locale routes", () => {
 	});
 
 	it("filters localized URLs out of sitemap", () => {
-		expect(
-			shouldIncludePageInSitemap("https://example.com/en/bangumi/"),
-		).toBe(false);
+		expect(shouldIncludePageInSitemap("https://example.com/en/bangumi/")).toBe(
+			false,
+		);
 		expect(
 			shouldIncludePageInSitemap("https://example.com/es/myanimelist/"),
 		).toBe(false);
-		expect(
-			shouldIncludePageInSitemap("https://example.com/en/archive/"),
-		).toBe(true);
+		expect(shouldIncludePageInSitemap("https://example.com/en/archive/")).toBe(
+			true,
+		);
 	});
 
 	it("respects mal page key on myanimelist segment", () => {

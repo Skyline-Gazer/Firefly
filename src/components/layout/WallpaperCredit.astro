@@ -15,7 +15,10 @@ const entries = (["mobile", "desktop"] as const).flatMap((device) =>
 		if (!author) return [];
 		const label = [author, item?.title?.trim()].filter(Boolean).join(" / ");
 		const link = item?.url?.trim();
-		const href = link && /^https?:\/\//i.test(link) && URL.canParse(link) ? link : undefined;
+		const href =
+			link && /^https?:\/\//i.test(link) && URL.canParse(link)
+				? link
+				: undefined;
 		return [{ device, index, label, href }];
 	}),
 );

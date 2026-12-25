@@ -46,7 +46,9 @@ export function planRepoCardRefresh(
 	return { action: "noop" };
 }
 
-export function repoPayloadToText(data: GithubRepoPayload): RepoCardTextSnapshot {
+export function repoPayloadToText(
+	data: GithubRepoPayload,
+): RepoCardTextSnapshot {
 	return {
 		stars: String(data.stargazers_count),
 		forks: String(data.forks),

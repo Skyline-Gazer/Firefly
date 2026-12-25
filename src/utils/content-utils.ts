@@ -1,15 +1,17 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
-import { effectiveUiLocale } from "@/utils/post-translation-identity";
+import { i18n } from "@i18n/translation";
+import { getCategoryUrl } from "@utils/url-utils";
+import { siteConfig } from "@/config";
+import { uiLanguage } from "@/i18n/ui";
 import {
 	filterPostsForDefaultContentLanguage,
 	resolvePostsForUiLocale,
 } from "@/utils/locale-content-resolver";
-import { i18n } from "@i18n/translation";
-import { siteConfig } from "@/config";
-import { uiLanguage } from "@/i18n/ui";
-import { getCategoryUrl } from "@utils/url-utils";
-import { getTranslationGroupKey } from "@/utils/post-translation-identity";
+import {
+	effectiveUiLocale,
+	getTranslationGroupKey,
+} from "@/utils/post-translation-identity";
 
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
@@ -353,8 +355,7 @@ export async function getRelatedPosts(
 
 		// timeFreshnessScore (0-30): 6 个月半衰期
 		const daysSincePublished =
-			(now - new Date(entry.data.published).getTime()) /
-			(1000 * 60 * 60 * 24);
+			(now - new Date(entry.data.published).getTime()) / (1000 * 60 * 60 * 24);
 		const timeFreshnessScore =
 			30 * Math.exp((-Math.LN2 * daysSincePublished) / 180);
 

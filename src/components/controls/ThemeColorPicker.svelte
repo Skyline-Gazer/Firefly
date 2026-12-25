@@ -1,10 +1,18 @@
 <script lang="ts">
-import { onMount } from "svelte";
-import Icon from "@/components/common/Icon.svelte";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { onMount } from "svelte";
+import Icon from "@/components/common/Icon.svelte";
 import { getDefaultHue, getHue, setHue } from "@/utils/setting-utils";
-import { fromHSV, paletteHue, parseColor, readableLinkAccent, toHex, toHSV, type RGB } from "@/utils/theme-color";
+import {
+	fromHSV,
+	paletteHue,
+	parseColor,
+	type RGB,
+	readableLinkAccent,
+	toHex,
+	toHSV,
+} from "@/utils/theme-color";
 
 let { label }: { label: string } = $props();
 let hsv = $state({ h: 0, s: 0, v: 1 });
@@ -23,7 +31,9 @@ function readTheme() {
 	// Sample the actual light/dark CSS default without overriding it.
 	const ctx = document.createElement("canvas").getContext("2d");
 	if (!ctx) return;
-	const lightness = document.documentElement.classList.contains("dark") ? 0.75 : 0.7;
+	const lightness = document.documentElement.classList.contains("dark")
+		? 0.75
+		: 0.7;
 	ctx.fillStyle = `oklch(${lightness} 0.14 ${getHue()})`;
 	ctx.fillRect(0, 0, 1, 1);
 	const [r, g, b] = ctx.getImageData(0, 0, 1, 1).data;
@@ -44,7 +54,10 @@ onMount(() => {
 		}
 		readTheme();
 	});
-	observer.observe(document.documentElement, { attributes: true, attributeFilter: ["class"] });
+	observer.observe(document.documentElement, {
+		attributes: true,
+		attributeFilter: ["class"],
+	});
 	return () => observer.disconnect();
 });
 
@@ -74,11 +87,16 @@ function reset() {
 function pick(event: PointerEvent & { currentTarget: HTMLElement }) {
 	const el = event.currentTarget;
 	if (!event.isPrimary) return;
-	if (event.type === "pointerdown" && event.button === 0) el.setPointerCapture(event.pointerId);
+	if (event.type === "pointerdown" && event.button === 0)
+		el.setPointerCapture(event.pointerId);
 	if (!el.hasPointerCapture(event.pointerId)) return;
 	const box = el.getBoundingClientRect();
 	const clamp = (x: number) => Math.min(1, Math.max(0, x));
-	apply({ h: hsv.h, s: clamp((event.clientX - box.left) / box.width), v: clamp(1 - (event.clientY - box.top) / box.height) });
+	apply({
+		h: hsv.h,
+		s: clamp((event.clientX - box.left) / box.width),
+		v: clamp(1 - (event.clientY - box.top) / box.height),
+	});
 }
 
 function editChannel(index: number, value: string) {

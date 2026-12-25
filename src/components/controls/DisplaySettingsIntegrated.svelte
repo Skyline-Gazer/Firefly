@@ -1,10 +1,10 @@
 <script lang="ts">
-import { languages, uiLanguage, UI_LANGUAGE_STORAGE_KEY } from "@/i18n/ui";
+import { siteConfig as languageConfig } from "@/config";
+import { languages, UI_LANGUAGE_STORAGE_KEY, uiLanguage } from "@/i18n/ui";
 import {
 	resolveUiLanguageNavigation,
 	standardUiLanguageKey,
 } from "@/i18n/ui-language";
-import { siteConfig as languageConfig } from "@/config";
 
 const standard = standardUiLanguageKey();
 const activeLanguage = uiLanguage() || standard;
@@ -28,7 +28,6 @@ function chooseLanguage(key: string) {
 	location.assign(nav.href);
 }
 
-import ThemeColorPicker from "./ThemeColorPicker.svelte";
 import {
 	WALLPAPER_BANNER,
 	WALLPAPER_FULLSCREEN,
@@ -76,6 +75,7 @@ import {
 	siteConfig,
 } from "@/config";
 import type { FullscreenWallpaperLayout, WALLPAPER_MODE } from "@/types/config";
+import ThemeColorPicker from "./ThemeColorPicker.svelte";
 
 type OverlaySliderItem = {
 	key: "opacity" | "blur" | "cardOpacity";
@@ -153,9 +153,7 @@ const isCardFollowThemeSwitchable =
 	displaySettingsConfig.cardFollowThemeSwitchable;
 // 是否有任何横幅设置可显示（后续添加新设置时在此处添加条件）
 const hasBannerSettings =
-	isGradientSwitchable ||
-	isBannerTitleSwitchable ||
-	isBannerCarouselSwitchable;
+	isGradientSwitchable || isBannerTitleSwitchable || isBannerCarouselSwitchable;
 const overlaySwitchableConfig = displaySettingsConfig.overlaySwitchable;
 const isOverlaySettingsSwitchable =
 	typeof overlaySwitchableConfig === "boolean" ? overlaySwitchableConfig : true;
@@ -321,7 +319,6 @@ let overlaySliderItems = $derived<OverlaySliderItem[]>([
 let hasVisibleOverlaySlider = $derived(
 	overlaySliderItems.some((item) => item.enabled),
 );
-
 
 function resetWallpaperMode() {
 	wallpaperMode = defaultWallpaperMode;
@@ -598,7 +595,6 @@ onMount(() => {
 		);
 	};
 });
-
 
 $effect(() => {
 	if (wallpaperMode === WALLPAPER_OVERLAY) {

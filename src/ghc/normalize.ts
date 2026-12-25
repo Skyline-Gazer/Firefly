@@ -1,13 +1,7 @@
 import type { CommitMeta } from "./contents-bundle";
+import { encodeGithubBlobPath, sliceFileLines } from "./line-range";
+import { isLikelyBinaryText, MAX_FILE_BYTES } from "./path-validation";
 import { assertPublicRepoMetadata } from "./public-access";
-import {
-	encodeGithubBlobPath,
-	sliceFileLines,
-} from "./line-range";
-import {
-	isLikelyBinaryText,
-	MAX_FILE_BYTES,
-} from "./path-validation";
 import type { GhcRoute } from "./types";
 
 export function ghcAvatarBaseUrl(requestUrl: string): string {
@@ -103,7 +97,11 @@ function processContentsPayload(
 	commit?: CommitMeta,
 ): ProcessedContents | { ok: false; status: number; message: string } {
 	if (!isRecord(value)) {
-		return { ok: false, status: 502, message: "Invalid GitHub contents payload." };
+		return {
+			ok: false,
+			status: 502,
+			message: "Invalid GitHub contents payload.",
+		};
 	}
 
 	if (value.type !== "file") {
@@ -129,7 +127,11 @@ function processContentsPayload(
 
 	const text = new TextDecoder("utf-8", { fatal: false }).decode(raw);
 	if (isLikelyBinaryText(text)) {
-		return { ok: false, status: 400, message: "Binary files are not supported." };
+		return {
+			ok: false,
+			status: 400,
+			message: "Binary files are not supported.",
+		};
 	}
 
 	const sliced = sliceFileLines(text, route.startLine, route.endLine);

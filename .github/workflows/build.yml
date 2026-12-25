@@ -26,6 +26,16 @@ jobs:
           node-version: 24
           cache: pnpm
       - run: pnpm install --frozen-lockfile
-      - run: pnpm check
-      - run: pnpm type-check
-      - run: pnpm test
+      - name: Astro check
+        run: pnpm check
+      - name: Type-check and unit tests (parallel)
+        run: |
+          set -e
+          pnpm type-check &
+          pid_type=$!
+          pnpm test &
+          pid_test=$!
+          failed=0
+          wait $pid_type || failed=1
+          wait $pid_test || failed=1
+          exit $failed

@@ -1,6 +1,6 @@
 import { describe, expect, it } from "vitest";
-import Key from "./i18nKey";
 import type I18nKey from "./i18nKey";
+import Key from "./i18nKey";
 import { en } from "./languages/en";
 import { es } from "./languages/es";
 import { ja } from "./languages/ja";

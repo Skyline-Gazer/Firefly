@@ -1,14 +1,11 @@
+import type { CommitMeta } from "./contents-bundle";
 import { fetchContentsBundle } from "./contents-bundle";
 import { fetchGithub } from "./github";
-import type { CommitMeta } from "./contents-bundle";
 import { normalizeUpstreamBody } from "./normalize";
-import {
-	canServeStaleFallback,
-	isAccessDeniedStatus,
-} from "./public-access";
+import { canServeStaleFallback, isAccessDeniedStatus } from "./public-access";
 import { applyBrowserCache, jsonError } from "./response";
 import { routeToCacheParts } from "./route-parts";
-import { BROWSER_MAX_AGE_SECONDS, getTtlPolicy } from "./ttl";
+import { getTtlPolicy } from "./ttl";
 import type { GhcBindings, GhcRoute } from "./types";
 
 export type CacheStatus = "HIT-L1" | "HIT-KV" | "MISS" | "STALE";
@@ -245,9 +242,7 @@ async function upstreamToEnvelope(
 	const body = await readBoundedBody(upstream, maxBytes);
 	const contentType =
 		upstream.headers.get("Content-Type") ??
-		(route.kind === "avatar"
-			? "image/png"
-			: "application/json; charset=utf-8");
+		(route.kind === "avatar" ? "image/png" : "application/json; charset=utf-8");
 
 	const normalized = normalizeUpstreamBody(
 		route,
@@ -385,8 +380,7 @@ function isCacheEnvelope(value: unknown): value is CacheEnvelope {
 	return (
 		typeof envelope.status === "number" &&
 		typeof envelope.body === "string" &&
-		(envelope.bodyEncoding === "utf-8" ||
-			envelope.bodyEncoding === "base64") &&
+		(envelope.bodyEncoding === "utf-8" || envelope.bodyEncoding === "base64") &&
 		typeof envelope.cachedAt === "number" &&
 		typeof envelope.freshUntil === "number" &&
 		typeof envelope.staleUntil === "number" &&

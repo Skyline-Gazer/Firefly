@@ -4,8 +4,8 @@ import { i18n } from "@i18n/translation";
 import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
-import { url as formatUrl } from "@/utils/url-utils";
 import { ensurePagefindLoaded } from "@/utils/pagefind-client";
+import { url as formatUrl } from "@/utils/url-utils";
 
 // --- Props ---
 export let title = i18n(I18nKey.search);

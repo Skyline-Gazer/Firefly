@@ -1,8 +1,8 @@
 import type { CollectionEntry } from "astro:content";
 import { getCollection } from "astro:content";
-import sharp from "sharp";
 import * as fs from "node:fs";
 import type { APIContext, GetStaticPaths } from "astro";
+import sharp from "sharp";
 import type { FontDetails } from "takumi-js";
 import { ImageResponse } from "takumi-js/response";
 import { profileConfig } from "@/config/profileConfig";
@@ -27,7 +27,10 @@ export const getStaticPaths: GetStaticPaths = async () => {
 			props: { post },
 		};
 	});
-	return [{ params: { slug: "_home.png" }, props: { post: null } }, ...articles];
+	return [
+		{ params: { slug: "_home.png" }, props: { post: null } },
+		...articles,
+	];
 };
 
 // OG 图用的中文字体从 @fontsource 包本地读取，构建期不再请求 Google Fonts。
@@ -78,30 +81,42 @@ async function makeBanner() {
 		'<svg width="1200" height="630" xmlns="http://www.w3.org/2000/svg"><linearGradient id="g"><stop stop-color="#041044"/><stop offset=".34" stop-color="#041044" stop-opacity=".96"/><stop offset=".55" stop-color="#041044" stop-opacity=".76"/><stop offset=".78" stop-color="#041044" stop-opacity="0"/></linearGradient><rect width="1200" height="630" fill="url(#g)"/></svg>',
 	);
 	const art = await sharp("src/assets/og/banner.webp")
-		.resize(1120, 630).png().toBuffer();
-	return sharp({ create: { width: 1200, height: 630, channels: 3, background: "#041044" } })
-		.composite([
-			{ input: art, left: 360, top: 0 },
-			{ input: shade },
-		]).png().toBuffer();
+		.resize(1120, 630)
+		.png()
+		.toBuffer();
+	return sharp({
+		create: { width: 1200, height: 630, channels: 3, background: "#041044" },
+	})
+		.composite([{ input: art, left: 360, top: 0 }, { input: shade }])
+		.png()
+		.toBuffer();
 }
 
 export async function GET({
 	props,
 }: APIContext<{ post: Post | null }>): Promise<Response> {
 	const { post } = props;
-	const image = await (banner ??= makeBanner());
+	if (!banner) banner = makeBanner();
+	const image = await banner;
 	const title = post?.data.title || siteConfig.title;
 	const host = new URL(siteConfig.site_url).hostname;
-	const brand = host.endsWith(".vercel.app") || host === "example.com" ? "" : host;
-	const label = post ? [siteConfig.title, brand].filter(Boolean).join("   /   ") : brand;
-	const date = post?.data.published.toLocaleDateString("sv-SE", {
-		timeZone: siteConfig.timezone,
-	}).replaceAll("-", ".");
+	const brand =
+		host.endsWith(".vercel.app") || host === "example.com" ? "" : host;
+	const label = post
+		? [siteConfig.title, brand].filter(Boolean).join("   /   ")
+		: brand;
+	const date = post?.data.published
+		.toLocaleDateString("sv-SE", {
+			timeZone: siteConfig.timezone,
+		})
+		.replaceAll("-", ".");
 	const footer = post
 		? [post.data.author?.trim() || profileConfig.name, date].join("   ·   ")
 		: siteConfig.subtitle || siteConfig.description;
-	const units = Array.from(title).reduce((n, c) => n + (c.charCodeAt(0) < 128 ? 0.6 : 1), 0);
+	const units = Array.from(title).reduce(
+		(n, c) => n + (c.charCodeAt(0) < 128 ? 0.6 : 1),
+		0,
+	);
 	const size = !post ? 106 : units > 28 ? 48 : units > 17 ? 60 : 76;
 	const ink = "#ffffff";
 
@@ -110,15 +125,21 @@ export async function GET({
 			type: "div",
 			props: {
 				style: {
-					width: 1200, height: 630, display: "flex", position: "relative",
+					width: 1200,
+					height: 630,
+					display: "flex",
+					position: "relative",
 					backgroundColor: "#041044",
-					fontFamily: OG_FONT_FAMILY, color: ink,
+					fontFamily: OG_FONT_FAMILY,
+					color: ink,
 				},
 				children: [
 					{
 						type: "img",
 						props: {
-							src: "og-art", width: 1200, height: 630,
+							src: "og-art",
+							width: 1200,
+							height: 630,
 							style: { position: "absolute", right: 0, top: 0 },
 						},
 					},
@@ -126,29 +147,54 @@ export async function GET({
 						type: "div",
 						props: {
 							style: {
-								position: "absolute", left: 0, top: 0, zIndex: 1,
-								display: "flex", flexDirection: "column", justifyContent: "space-between",
-								width: 724, height: 630, padding: "60px 54px",
+								position: "absolute",
+								left: 0,
+								top: 0,
+								zIndex: 1,
+								display: "flex",
+								flexDirection: "column",
+								justifyContent: "space-between",
+								width: 724,
+								height: 630,
+								padding: "60px 54px",
 							},
 							children: [
 								{
 									type: "div",
 									props: {
-										style: { fontSize: 32, fontWeight: 800, color: ink, height: 52, overflow: "hidden" },
+										style: {
+											fontSize: 32,
+											fontWeight: 800,
+											color: ink,
+											height: 52,
+											overflow: "hidden",
+										},
 										children: label,
 									},
 								},
 								{
 									type: "div",
 									props: {
-										style: { fontSize: size, fontWeight: 900, lineHeight: 1.2, lineClamp: 3, overflow: "hidden", wordBreak: "break-all" },
+										style: {
+											fontSize: size,
+											fontWeight: 900,
+											lineHeight: 1.2,
+											lineClamp: 3,
+											overflow: "hidden",
+											wordBreak: "break-all",
+										},
 										children: title,
 									},
 								},
 								{
 									type: "div",
 									props: {
-										style: { fontSize: 26, fontWeight: 600, lineClamp: 2, overflow: "hidden" },
+										style: {
+											fontSize: 26,
+											fontWeight: 600,
+											lineClamp: 2,
+											overflow: "hidden",
+										},
 										children: footer,
 									},
 								},
@@ -162,7 +208,11 @@ export async function GET({
 			width: 1200,
 			height: 630,
 			format: "png",
-			images: { sources: [{ src: "og-art", data: async () => new Uint8Array(image).buffer }] },
+			images: {
+				sources: [
+					{ src: "og-art", data: async () => new Uint8Array(image).buffer },
+				],
+			},
 			fonts: loadOgFonts(),
 			headers: { "Content-Type": "image/png" },
 		},

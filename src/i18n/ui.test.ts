@@ -1,7 +1,6 @@
 import { describe, expect, it, vi } from "vitest";
+import { routeInfo, UI_LANGUAGE_STORAGE_KEY, uiPath } from "./ui";
 import { resolveUiLanguageNavigation } from "./ui-language";
-import { UI_LANGUAGE_STORAGE_KEY } from "./ui";
-import { routeInfo, uiPath } from "./ui";
 
 describe("uiPath", () => {
 	it("matches home, pagination, archive, and search", () => {

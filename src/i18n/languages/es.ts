@@ -7,7 +7,8 @@ export const es: Translation = {
 	[Key.archive]: "Archivo",
 	[Key.search]: "Buscar",
 	[Key.searchNoResults]: "No se han encontrado resultados.",
-	[Key.searchUnavailable]: "La búsqueda no está disponible temporalmente. Inténtelo más tarde.",
+	[Key.searchUnavailable]:
+		"La búsqueda no está disponible temporalmente. Inténtelo más tarde.",
 	[Key.searchTypeSomething]: "Escribe algo para buscar...",
 	[Key.searchLoading]: "Buscando...",
 	[Key.searchContent]: "Contenido",
@@ -248,7 +249,6 @@ export const es: Translation = {
 	[Key.seriesPart]: "Parte {n}",
 	[Key.seriesThisArticle]: "Este artículo",
 	[Key.noSeries]: "Aún no hay series",
-
 
 	// Wallpaper Mode
 	[Key.wallpaperMode]: "Modo de fondo",

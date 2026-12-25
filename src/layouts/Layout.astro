@@ -1,5 +1,4 @@
 ---
-import { languages, languageKey, routeInfo, uiLanguage, uiPath } from "@/i18n/ui";
 import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
@@ -11,7 +10,6 @@ import GithubCardManager from "@components/features/GithubCardManager.astro";
 import GithubFileCardManager from "@components/features/GithubFileCardManager.astro";
 import ConfigCarrier from "@components/layout/ConfigCarrier.astro";
 import BrowserChrome from "@/components/layout/BrowserChrome.astro";
-
 import {
 	analyticsConfig,
 	backgroundWallpaper,
@@ -29,13 +27,27 @@ import {
 	PAGE_WIDTH,
 } from "@/constants/constants";
 import { defaultFavicons } from "@/constants/icon";
+import {
+	languageKey,
+	languages,
+	routeInfo,
+	uiLanguage,
+	uiPath,
+} from "@/i18n/ui";
 import type { Favicon } from "@/types/config";
 import { isHomePage } from "@/utils/layout-utils";
 import { getAuthorAvatarUrl, getSiteLogo } from "@/utils/schema-image";
-import { buildSiteGraph, serializeJsonLd, toAbsoluteUrl } from "@/utils/schema-utils";
+import {
+	buildSiteGraph,
+	serializeJsonLd,
+	toAbsoluteUrl,
+} from "@/utils/schema-utils";
 import { getOgLocale } from "@/utils/site-config-utils";
+import {
+	isUiRouteSegmentEnabled,
+	uiSegmentFromPath,
+} from "@/utils/ui-route-pages";
 import { getCanonicalUrl, url } from "@/utils/url-utils";
-import { isUiRouteSegmentEnabled, uiSegmentFromPath } from "@/utils/ui-route-pages";
 
 import "@/styles/main.css";
 import "@/styles/immersive-reading.css";
@@ -128,9 +140,8 @@ const equivalents = hreflangEnabled
 	? Object.keys(languages).map((key) => {
 			const original = key === languageKey(siteConfig.lang);
 			return {
-				tag: new Intl.Locale(
-					original ? siteConfig.lang.replace("_", "-") : key,
-				).baseName,
+				tag: new Intl.Locale(original ? siteConfig.lang.replace("_", "-") : key)
+					.baseName,
 				href: new URL(
 					root + (original ? "" : `/${key}`) + uiRoute.path,
 					Astro.site,
@@ -154,7 +165,8 @@ const canonicalUrl = getCanonicalUrl(Astro.url);
 let ogImageUrl: string | undefined;
 let ogImageWidth: number | undefined;
 let ogImageHeight: number | undefined;
-const isGeneratedOg = siteConfig.post.generateOgImages && (postSlug || Astro.url.pathname === "/");
+const isGeneratedOg =
+	siteConfig.post.generateOgImages && (postSlug || Astro.url.pathname === "/");
 if (isGeneratedOg) {
 	ogImageUrl = new URL(`/og/${postSlug || "_home"}.png`, Astro.site).toString();
 	ogImageWidth = 1200;

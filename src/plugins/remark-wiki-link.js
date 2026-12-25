@@ -415,11 +415,7 @@ function createWikiLinkCard(parsed, context) {
 	}
 
 	const info = [
-		createElement(
-			"div",
-			{ class: "wlc-title" },
-			[createText(title)],
-		),
+		createElement("div", { class: "wlc-title" }, [createText(title)]),
 	];
 	if (description) {
 		info.push(

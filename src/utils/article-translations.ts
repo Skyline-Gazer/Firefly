@@ -1,8 +1,8 @@
+import type { SiteConfig } from "@/types/siteConfig";
 import {
 	getPostContentLocale,
 	getTranslationGroupKey,
 } from "@/utils/post-translation-identity";
-import type { SiteConfig } from "@/types/siteConfig";
 
 type Post = {
 	id: string;

@@ -14,12 +14,7 @@ interface Props {
 	widgetConfig?: WidgetComponentConfig;
 }
 
-const {
-	headings = [],
-	class: className,
-	style,
-	widgetConfig,
-} = Astro.props;
+const { headings = [], class: className, style, widgetConfig } = Astro.props;
 
 const showTitle = widgetConfig?.showTitle !== false;
 

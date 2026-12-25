@@ -7,21 +7,30 @@ export function isValidGithubName(value: unknown): value is string {
 	return typeof value === "string" && NAME_PATTERN.test(value);
 }
 
+function hasAsciiControl(value: string): boolean {
+	for (const ch of value) {
+		const code = ch.charCodeAt(0);
+		if (code <= 0x1f || code === 0x7f) return true;
+	}
+	return false;
+}
+
 export function isValidRef(value: string): boolean {
 	return (
 		value.length > 0 &&
 		value.length <= MAX_REF_LENGTH &&
-		!/[\u0000-\u001f\u007f]/.test(value)
+		!hasAsciiControl(value)
 	);
 }
 
-export function validateRepoPath(path: string):
-	| { ok: true }
-	| { ok: false; message: string } {
+export function validateRepoPath(
+	path: string,
+): { ok: true } | { ok: false; message: string } {
 	if (
 		!path ||
 		path.length > MAX_PATH_LENGTH ||
-		/[\u0000-\u001f\u007f\\]/.test(path) ||
+		path.includes("\\") ||
+		hasAsciiControl(path) ||
 		/%2f|%2F|%5c|%5C|%2e%2e/i.test(path)
 	) {
 		return { ok: false, message: "Invalid GitHub file path." };

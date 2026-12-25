@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { GhcClientResult } from "./ghc-fetch";
 import {
+	type ContentsPayload,
 	planFileCardRefresh,
 	REVOKED_FILE_TEXT,
-	type ContentsPayload,
 } from "./github-file-card-client";
 
 const contents: ContentsPayload = {

@@ -236,7 +236,6 @@ export function initImmersiveReading(): void {
 		window.addEventListener("keydown", (e) => {
 			if (e.key === "Escape") exitImmersiveReading();
 		});
-
 	}
 }
 

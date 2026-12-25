@@ -1,8 +1,8 @@
 import { siteConfig } from "@/config";
 import { routeInfo, uiPath } from "@/i18n/ui";
 import {
-	type UI_ROUTE_SEGMENTS,
 	isUiRouteSegmentEnabled,
+	type UI_ROUTE_SEGMENTS,
 	uiSegmentFromPath,
 } from "@/utils/ui-route-pages";
 
@@ -20,7 +20,10 @@ export function shouldIncludePageInSitemap(pageUrl: string): boolean {
 
 	const { path } = routeInfo(pathname);
 	const segment = uiSegmentFromPath(path);
-	if (segment && !isUiRouteSegmentEnabled(segment as (typeof UI_ROUTE_SEGMENTS)[number])) {
+	if (
+		segment &&
+		!isUiRouteSegmentEnabled(segment as (typeof UI_ROUTE_SEGMENTS)[number])
+	) {
 		return false;
 	}
 	if (!uiPath(path)) {

@@ -1,5 +1,5 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
-import { buildCacheKey, handleCachedRoute, type CacheEnvelope } from "./cache";
+import { buildCacheKey, type CacheEnvelope, handleCachedRoute } from "./cache";
 import { fetchContentsBundle } from "./contents-bundle";
 import { fetchGithub } from "./github";
 import type { GhcBindings, GhcRoute } from "./types";
@@ -103,10 +103,13 @@ describe("handleCachedRoute (mock KV)", () => {
 		await kv.put(key, JSON.stringify(repoEnvelope()));
 
 		vi.mocked(fetchGithub).mockResolvedValue(
-			new Response(JSON.stringify({ ...publicRepoJson, stargazers_count: 42 }), {
-				status: 200,
-				headers: { "Content-Type": "application/json" },
-			}),
+			new Response(
+				JSON.stringify({ ...publicRepoJson, stargazers_count: 42 }),
+				{
+					status: 200,
+					headers: { "Content-Type": "application/json" },
+				},
+			),
 		);
 
 		const res = await handleCachedRoute(
@@ -205,7 +208,10 @@ describe("handleCachedRoute (mock KV)", () => {
 			),
 		);
 
-		vi.mocked(fetchContentsBundle).mockResolvedValue({ ok: false, status: 404 });
+		vi.mocked(fetchContentsBundle).mockResolvedValue({
+			ok: false,
+			status: 404,
+		});
 
 		const res = await handleCachedRoute(
 			new Request("https://site.test/ghc/i/id"),
@@ -297,7 +303,10 @@ describe("handleCachedRoute (mock KV)", () => {
 		);
 
 		vi.mocked(fetchGithub).mockResolvedValue(
-			new Response("", { status: 404, headers: { "Content-Type": "image/png" } }),
+			new Response("", {
+				status: 404,
+				headers: { "Content-Type": "image/png" },
+			}),
 		);
 
 		const res = await handleCachedRoute(

@@ -14,7 +14,10 @@ function relativeLuminance(rgb: [number, number, number]): number {
 }
 
 describe("readableLinkAccent", () => {
-	function contrast(fg: ReturnType<typeof parseColor>, bg: [number, number, number]) {
+	function contrast(
+		fg: ReturnType<typeof parseColor>,
+		bg: [number, number, number],
+	) {
 		if (!fg) throw new Error("bad color");
 		const channel = (value: number) => {
 			const c = value / 255;

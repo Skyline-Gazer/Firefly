@@ -1,4 +1,6 @@
-import manifest from "@/constants/github-ghc-manifest.json" with { type: "json" };
+import manifest from "@/constants/github-ghc-manifest.json" with {
+	type: "json",
+};
 import { resourceIdForRoute } from "@/ghc/ids";
 import type { GhcManifest, GhcRoute } from "@/ghc/types";
 

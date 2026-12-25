@@ -1,6 +1,4 @@
 ---
-import ArticleLanguages from "@/components/common/ArticleLanguages.astro";
-import { groupTranslations } from "@/utils/article-translations";
 import { render } from "astro:content";
 import Comment from "@components/comment/index.astro";
 import Markdown from "@components/common/Markdown.astro";
@@ -9,6 +7,8 @@ import License from "@components/misc/License.astro";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
+import ArticleLanguages from "@/components/common/ArticleLanguages.astro";
+import { groupTranslations } from "@/utils/article-translations";
 import "@/styles/banner-post.css";
 import {
 	getPublishedPostEntriesForRouting,
@@ -68,12 +68,14 @@ export async function getStaticPaths() {
 }
 
 const { entry, translations } = Astro.props;
-const languageLinks = translations.map(({ id, locale, label }: { id: string; locale: string; label: string }) => ({
-	href: getPostUrlBySlug(id),
-	locale,
-	label,
-	current: id === entry.id,
-}));
+const languageLinks = translations.map(
+	({ id, locale, label }: { id: string; locale: string; label: string }) => ({
+		href: getPostUrlBySlug(id),
+		locale,
+		label,
+		current: id === entry.id,
+	}),
+);
 const { Content, headings } = await render(entry);
 
 const { remarkPluginFrontmatter } = await render(entry);

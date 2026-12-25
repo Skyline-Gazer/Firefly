@@ -1,9 +1,9 @@
 import { describe, expect, it } from "vitest";
 import type { GhcClientResult } from "./ghc-fetch";
 import {
+	type GithubRepoPayload,
 	planRepoCardRefresh,
 	REVOKED_REPO_TEXT,
-	type GithubRepoPayload,
 } from "./github-repo-card-client";
 
 describe("planRepoCardRefresh", () => {
