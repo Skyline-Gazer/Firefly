@@ -16,5 +16,8 @@ Before submitting code, please run the appropriate commands to check for errors 
 
 ```bash
 pnpm check
+pnpm type-check
+pnpm test
+pnpm build
 pnpm format
 ```

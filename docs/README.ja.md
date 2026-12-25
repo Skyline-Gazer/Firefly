@@ -66,7 +66,7 @@
 >
 >Firefly はオリジナルの fuwari レイアウトも保持しており、設定ファイルで好みに応じて自由に切り替えられます。
 >
->**レイアウト設定とデモの詳細については、[Firefly レイアウトシステム詳解](https://firefly.cuteleaf.cn/posts/guide/firefly-layout-system/)をご覧ください**
+>**サンプル記事は `src/content/posts/` を参照してください。**
 >
 >Firefly は i18n の多言語 UI をサポートしていますが、簡体字中国語以外の言語は AI 翻訳です。誤りがある場合は、[Pull Request](https://github.com/CuteLeaf/Firefly/pulls) の提出を歓迎します。
 
@@ -179,7 +179,6 @@ src/
 │   ├── index.ts                  # 設定インデックスファイル
 │   ├── siteConfig.ts             # サイト基本設定
 │   ├── analyticsConfig.ts        # アナリティクス設定
-│   ├── announcementConfig.ts     # お知らせ設定
 │   ├── backgroundWallpaper.ts    # 背景壁紙設定
 │   ├── commentConfig.ts          # コメントシステム設定
 │   ├── coverImageConfig.ts       # カバー画像設定

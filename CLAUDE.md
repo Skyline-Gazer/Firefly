@@ -11,7 +11,9 @@ Firefly is a feature-rich static blog theme built on **Astro 7** with **Svelte 5
 | Command | Purpose |
 |---|---|
 | `pnpm dev` | Dev server at `localhost:4321` |
-| `pnpm build` | Production build (GitHub cards → LQIPs → Astro build → font subsetting → inline minify → Pagefind) |
+| `pnpm build` | GHC/AGW manifests → GitHub cards → LQIPs → Astro build → routes → fonts → minify → Pagefind |
+| `pnpm test` | Vitest (GHC, AGW, i18n, utils) |
+| `pnpm test:ghc` / `pnpm test:agw` | Gateway-focused tests |
 | `pnpm preview` | Preview production build |
 | `pnpm check` | `astro check` for type/error checking |
 | `pnpm type-check` | `tsc --noEmit --isolatedDeclarations` (covers `src/` and `scripts/`) |
@@ -80,7 +82,7 @@ Defined in `src/content.config.ts`:
 
 ## Build Pipeline
 
-Multi-step: `scripts/generate-github-card-data.ts` → `scripts/generate-lqips.ts` → `astro build` → `scripts/subset-fonts.ts` → `scripts/minify-inline-scripts.ts` → `scripts/run-pagefind.ts`
+Multi-step: see `package.json` `build` — includes `generate-github-ghc-manifest.ts`, `generate-anime-gateway-manifest.ts`, `generate-github-card-data.ts`, `generate-lqips.ts`, `astro build`, `write-cloudflare-routes.ts`, `subset-fonts.ts`, `minify-inline-scripts.ts`, `run-pagefind.ts`
 
 LQIP data is generated into `src/constants/lqips.json` and committed — regenerate with `pnpm lqips`. Icon data lives in `src/constants/icons-data.json` (committed, Biome-ignored, consumed by `src/components/common/Icon.svelte`) but has no generator script in the current build.
 
