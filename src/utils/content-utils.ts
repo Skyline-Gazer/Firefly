@@ -1,7 +1,15 @@
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
+import { effectiveUiLocale } from "@/utils/post-translation-identity";
+import {
+	filterPostsForDefaultContentLanguage,
+	resolvePostsForUiLocale,
+} from "@/utils/locale-content-resolver";
 import { i18n } from "@i18n/translation";
+import { siteConfig } from "@/config";
+import { uiLanguage } from "@/i18n/ui";
 import { getCategoryUrl } from "@utils/url-utils";
+import { getTranslationGroupKey } from "@/utils/post-translation-identity";
 
 // // Retrieve posts and sort them by publication date
 async function getRawSortedPosts() {
@@ -22,34 +30,90 @@ async function getRawSortedPosts() {
 	return sorted;
 }
 
-export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
-	const sorted = await getRawSortedPosts();
+/** All published posts (every locale file) for routing and machine-readable feeds. */
+export async function getPublishedPostEntriesForRouting(): Promise<
+	CollectionEntry<"posts">[]
+> {
+	return getRawSortedPosts();
+}
 
-	for (let i = 1; i < sorted.length; i++) {
-		sorted[i].data.nextSlug = sorted[i - 1].id;
-		sorted[i].data.nextTitle = sorted[i - 1].data.title;
-	}
-	for (let i = 0; i < sorted.length - 1; i++) {
-		sorted[i].data.prevSlug = sorted[i + 1].id;
-		sorted[i].data.prevTitle = sorted[i + 1].data.title;
-	}
+export type GetSortedPostsOptions = {
+	/** UI locale prefix (e.g. `en`, `zh-cn`). Defaults to the active UI language. */
+	uiLocale?: string;
+	/** `ui` applies locale-first deduplication; `feed` keeps default-language sources only. */
+	mode?: "ui" | "feed";
+};
 
+function sortPosts(a: CollectionEntry<"posts">, b: CollectionEntry<"posts">) {
+	if (a.data.pinned && !b.data.pinned) return -1;
+	if (!a.data.pinned && b.data.pinned) return 1;
+	const dateA = new Date(a.data.published);
+	const dateB = new Date(b.data.published);
+	return dateA > dateB ? -1 : 1;
+}
+
+function attachPrevNext(posts: CollectionEntry<"posts">[]) {
+	for (let i = 1; i < posts.length; i++) {
+		posts[i].data.nextSlug = posts[i - 1].id;
+		posts[i].data.nextTitle = posts[i - 1].data.title;
+	}
+	for (let i = 0; i < posts.length - 1; i++) {
+		posts[i].data.prevSlug = posts[i + 1].id;
+		posts[i].data.prevTitle = posts[i + 1].data.title;
+	}
+}
+
+function activeUiLocale(override?: string): string {
+	if (override) return effectiveUiLocale(override, siteConfig.lang);
+	return effectiveUiLocale(uiLanguage(), siteConfig.lang);
+}
+
+async function getPostsForMode(
+	options?: GetSortedPostsOptions,
+): Promise<CollectionEntry<"posts">[]> {
+	const raw = await getRawSortedPosts();
+	if (options?.mode === "feed") {
+		return filterPostsForDefaultContentLanguage(raw, siteConfig.lang).sort(
+			sortPosts,
+		);
+	}
+	const uiLocale = activeUiLocale(options?.uiLocale);
+	const resolved = resolvePostsForUiLocale(raw, uiLocale, siteConfig.lang);
+	return resolved.map((item) => item.post).sort(sortPosts);
+}
+
+export async function getSortedPosts(
+	options?: GetSortedPostsOptions,
+): Promise<CollectionEntry<"posts">[]> {
+	const sorted = await getPostsForMode(options);
+	attachPrevNext(sorted);
 	return sorted;
 }
+
 export type PostForList = {
 	id: string;
 	data: CollectionEntry<"posts">["data"];
+	isContentFallback?: boolean;
 };
-export async function getSortedPostsList(): Promise<PostForList[]> {
-	const sortedFullPosts = await getRawSortedPosts();
 
-	// delete post.body
-	const sortedPostsList = sortedFullPosts.map((post) => ({
-		id: post.id,
-		data: post.data,
-	}));
-
-	return sortedPostsList;
+export async function getSortedPostsList(
+	options?: GetSortedPostsOptions,
+): Promise<PostForList[]> {
+	const raw = await getRawSortedPosts();
+	if (options?.mode === "feed") {
+		return filterPostsForDefaultContentLanguage(raw, siteConfig.lang)
+			.sort(sortPosts)
+			.map((post) => ({ id: post.id, data: post.data }));
+	}
+	const uiLocale = activeUiLocale(options?.uiLocale);
+	const resolved = resolvePostsForUiLocale(raw, uiLocale, siteConfig.lang);
+	return resolved
+		.sort((a, b) => sortPosts(a.post, b.post))
+		.map((item) => ({
+			id: item.post.id,
+			data: item.post.data,
+			isContentFallback: item.isContentFallback,
+		}));
 }
 
 /**
@@ -156,13 +220,13 @@ export type Tag = {
 	count: number;
 };
 
-export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+export async function getTagList(
+	options?: GetSortedPostsOptions,
+): Promise<Tag[]> {
+	const allBlogPosts = await getSortedPostsList(options);
 
 	const countMap: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
+	allBlogPosts.forEach((post) => {
 		post.data.tags.forEach((tag: string) => {
 			if (!countMap[tag]) countMap[tag] = 0;
 			countMap[tag]++;
@@ -183,12 +247,12 @@ export type Category = {
 	url: string;
 };
 
-export async function getCategoryList(): Promise<Category[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+export async function getCategoryList(
+	options?: GetSortedPostsOptions,
+): Promise<Category[]> {
+	const allBlogPosts = await getSortedPostsList(options);
 	const count: { [key: string]: number } = {};
-	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
+	allBlogPosts.forEach((post) => {
 		if (!post.data.category) {
 			const ucKey = i18n(I18nKey.uncategorized);
 			count[ucKey] = count[ucKey] ? count[ucKey] + 1 : 1;
@@ -260,36 +324,42 @@ export async function getRelatedPosts(
 	currentPost: CollectionEntry<"posts">,
 	maxCount = 5,
 ): Promise<PostForList[]> {
-	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
-
-	const candidates = allPosts.filter((p) => p.id !== currentPost.id);
+	const allPosts = await getSortedPostsList();
+	const currentGroup = getTranslationGroupKey(
+		currentPost.id,
+		currentPost.data.translationKey,
+	);
+	const candidates = allPosts.filter(
+		(p) =>
+			p.id !== currentPost.id &&
+			getTranslationGroupKey(p.id, p.data.translationKey) !== currentGroup,
+	);
 
 	const currentTags = new Set(currentPost.data.tags || []);
 	const currentTokens = tokenizeTitle(currentPost.data.title);
 	const currentCategory = currentPost.data.category || "";
 	const now = Date.now();
 
-	const scored = candidates.map((post) => {
-		const postTags = new Set(post.data.tags || []);
+	const scored = candidates.map((entry) => {
+		const postTags = new Set(entry.data.tags || []);
 
 		// tagMatchScore (0-100)
 		const tagMatchScore = jaccardSimilarity(currentTags, postTags) * 100;
 
 		// titleSimilarityScore (0-100)
-		const postTokens = tokenizeTitle(post.data.title);
+		const postTokens = tokenizeTitle(entry.data.title);
 		const titleSimilarityScore =
 			jaccardSimilarity(currentTokens, postTokens) * 100;
 
 		// timeFreshnessScore (0-30): 6 个月半衰期
 		const daysSincePublished =
-			(now - new Date(post.data.published).getTime()) / (1000 * 60 * 60 * 24);
+			(now - new Date(entry.data.published).getTime()) /
+			(1000 * 60 * 60 * 24);
 		const timeFreshnessScore =
 			30 * Math.exp((-Math.LN2 * daysSincePublished) / 180);
 
 		// categoryBonus (0 or 10)
-		const postCategory = post.data.category || "";
+		const postCategory = entry.data.category || "";
 		const categoryBonus =
 			currentCategory && postCategory && currentCategory === postCategory
 				? 10
@@ -299,7 +369,7 @@ export async function getRelatedPosts(
 			tagMatchScore + titleSimilarityScore + timeFreshnessScore + categoryBonus;
 
 		return {
-			post,
+			entry,
 			totalScore,
 			tagMatchScore,
 			timeFreshnessScore,
@@ -318,7 +388,11 @@ export async function getRelatedPosts(
 
 	for (const s of withTagMatch) {
 		if (result.length >= maxCount) break;
-		result.push({ id: s.post.id, data: s.post.data });
+		result.push({
+			id: s.entry.id,
+			data: s.entry.data,
+			isContentFallback: s.entry.isContentFallback,
+		});
 	}
 
 	// 不足时从剩余候选中按 timeFreshnessScore + categoryBonus 降序补充
@@ -331,7 +405,11 @@ export async function getRelatedPosts(
 		);
 		for (const s of withoutTagMatch) {
 			if (result.length >= maxCount) break;
-			result.push({ id: s.post.id, data: s.post.data });
+			result.push({
+				id: s.entry.id,
+				data: s.entry.data,
+				isContentFallback: s.entry.isContentFallback,
+			});
 		}
 	}
 

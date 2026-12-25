@@ -6,7 +6,14 @@ import CoverImage from "@/components/common/CoverImage.astro";
 import PostMetadata from "@/components/layout/PostMeta.astro";
 import PostStats from "@/components/layout/PostStats.astro";
 import { siteConfig } from "@/config";
+import I18nKey from "@/i18n/i18nKey";
+import { i18n } from "@/i18n/translation";
+import { uiLanguage } from "@/i18n/ui";
 import { getApiUrlList, processCoverImageSync } from "@/utils/image-utils";
+import {
+	getPostContentLocale,
+	isContentFallbackForUi,
+} from "@/utils/post-translation-identity";
 import { getFileDirFromPath, getTagUrl } from "@/utils/url-utils";
 
 interface Props {
@@ -93,6 +100,26 @@ const bottomTags = metaTagCount > 0 ? tagList.slice(0, metaTagCount) : tagList;
 const hiddenTags = tagList.slice(bottomTags.length);
 const hiddenTagCount = hiddenTags.length;
 
+const showContentLanguageBadge = isContentFallbackForUi(
+	entry.id,
+	entry.data.lang,
+	uiLanguage(),
+	siteConfig.lang,
+);
+const contentLocale = getPostContentLocale(
+	entry.id,
+	entry.data.lang,
+	siteConfig.lang,
+);
+const contentLanguageLabel =
+	new Intl.DisplayNames([contentLocale.replace("_", "-")], {
+		type: "language",
+	}).of(contentLocale) || contentLocale;
+const contentLanguageBadge = i18n(I18nKey.postContentLanguage).replace(
+	"{language}",
+	contentLanguageLabel,
+);
+
 const { remarkPluginFrontmatter } = await render(entry);
 const descriptionText = description || remarkPluginFrontmatter.excerpt || "";
 const words = remarkPluginFrontmatter.words;
@@ -132,6 +159,17 @@ const minutes = remarkPluginFrontmatter.minutes;
       {title}
 
     </a>
+
+    {
+      showContentLanguageBadge && (
+        <p
+          class="mb-2 text-xs text-50 w-fit rounded-(--radius-small) border border-(--line-divider) px-2 py-0.5"
+          lang={contentLocale}
+        >
+          {contentLanguageBadge}
+        </p>
+      )
+    }
 
     <!-- metadata -->
     <PostMetadata

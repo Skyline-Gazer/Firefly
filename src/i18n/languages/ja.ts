@@ -230,6 +230,7 @@ export const ja: Translation = {
 
 	// ピン留め
 	[Key.pinned]: "ピン留め",
+	[Key.postContentLanguage]: "本文：{language}",
 
 	// 関連記事
 	[Key.relatedPosts]: "関連記事",

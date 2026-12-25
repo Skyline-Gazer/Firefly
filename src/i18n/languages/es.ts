@@ -232,6 +232,7 @@ export const es: Translation = {
 
 	// Pinned
 	[Key.pinned]: "Fijado",
+	[Key.postContentLanguage]: "Artículo en {language}",
 
 	// Related Posts
 	[Key.relatedPosts]: "Entradas relacionadas",

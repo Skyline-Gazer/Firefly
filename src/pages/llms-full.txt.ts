@@ -11,7 +11,7 @@ export const prerender = true;
 export const GET: APIRoute = async ({ site }) => {
 	const base = site ?? new URL(siteConfig.site_url);
 	const now = Date.now();
-	const posts = (await getSortedPosts()).filter(({ data }) =>
+	const posts = (await getSortedPosts({ mode: "feed" })).filter(({ data }) =>
 		!data.draft && data.published.getTime() <= now
 	);
 	const entries = await renderFeedEntries(posts, { includeContent: true });

@@ -6,10 +6,13 @@ import { getSortedPosts } from "@/utils/content-utils";
 import Home from "../[...page].astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const posts = await getSortedPosts();
-	return otherLanguages(siteConfig.lang).flatMap((locale) =>
-		paginate(posts, { pageSize: siteConfig.pagination.postsPerPage, params: { locale } }),
-	);
+	const pageSize = siteConfig.pagination.postsPerPage;
+	const paths = [];
+	for (const locale of otherLanguages(siteConfig.lang)) {
+		const posts = await getSortedPosts({ uiLocale: locale });
+		paths.push(...paginate(posts, { pageSize, params: { locale } }));
+	}
+	return paths;
 }) satisfies GetStaticPaths;
 ---
 <Home page={Astro.props.page} />

@@ -232,6 +232,7 @@ export const ru: Translation = {
 
 	// Закреплено
 	[Key.pinned]: "Закреплено",
+	[Key.postContentLanguage]: "Статья на {language}",
 
 	// Похожие статьи
 	[Key.relatedPosts]: "Похожие статьи",
