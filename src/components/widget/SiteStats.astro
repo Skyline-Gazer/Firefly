@@ -7,7 +7,7 @@ import { i18n } from "@/i18n/translation";
 import type { WidgetComponentConfig } from "@/types/config";
 import {
 	getCategoryList,
-	getSortedPosts,
+	getVisiblePosts,
 	getTagList,
 } from "@/utils/content-utils";
 
@@ -25,7 +25,7 @@ const showTitle = widgetConfig?.showTitle !== false;
 const siteStartDate = siteConfig.siteStartDate || "2025-01-01";
 
 // 获取所有文章
-const posts = await getSortedPosts();
+const posts = await getVisiblePosts();
 const categories = await getCategoryList();
 const tags = await getTagList();
 

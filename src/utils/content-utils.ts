@@ -1,10 +1,13 @@
+import { siteConfig } from "@/config";
+import { uiLanguage } from "@/i18n/ui";
+import { selectPosts } from "./post-selection";
 import { type CollectionEntry, getCollection } from "astro:content";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import { getCategoryUrl } from "@utils/url-utils";
 
 // // Retrieve posts and sort them by publication date
-async function getRawSortedPosts() {
+export async function getRawSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 	const allBlogPosts = await getCollection("posts", ({ data }) => {
 		return import.meta.env.PROD ? data.draft !== true : true;
 	});
@@ -25,23 +28,34 @@ async function getRawSortedPosts() {
 export async function getSortedPosts(): Promise<CollectionEntry<"posts">[]> {
 	const sorted = await getRawSortedPosts();
 
-	for (let i = 1; i < sorted.length; i++) {
-		sorted[i].data.nextSlug = sorted[i - 1].id;
-		sorted[i].data.nextTitle = sorted[i - 1].data.title;
-	}
-	for (let i = 0; i < sorted.length - 1; i++) {
-		sorted[i].data.prevSlug = sorted[i + 1].id;
-		sorted[i].data.prevTitle = sorted[i + 1].data.title;
-	}
-
-	return sorted;
+	const views = new Map<string, Map<string, typeof sorted[number]["data"]>>();
+	return sorted.map((entry) => {
+		const lang = entry.data.lang?.trim() || siteConfig.lang;
+		let view = views.get(lang);
+		if (!view) {
+			const list = selectPosts(sorted, lang, siteConfig.lang);
+			view = new Map(list.map((item, i) => [item.id, {
+				...item.data,
+				nextSlug: list[i - 1]?.id ?? "",
+				nextTitle: list[i - 1]?.data.title ?? "",
+				prevSlug: list[i + 1]?.id ?? "",
+				prevTitle: list[i + 1]?.data.title ?? "",
+			}]));
+			views.set(lang, view);
+		}
+		return { ...entry, data: view.get(entry.id) ?? entry.data };
+	});
 }
+export async function getVisiblePosts(lang = uiLanguage()): Promise<CollectionEntry<"posts">[]> {
+	return selectPosts(await getRawSortedPosts(), lang, siteConfig.lang);
+}
+
 export type PostForList = {
 	id: string;
 	data: CollectionEntry<"posts">["data"];
 };
-export async function getSortedPostsList(): Promise<PostForList[]> {
-	const sortedFullPosts = await getRawSortedPosts();
+export async function getSortedPostsList(lang = uiLanguage()): Promise<PostForList[]> {
+	const sortedFullPosts = await getVisiblePosts(lang);
 
 	// delete post.body
 	const sortedPostsList = sortedFullPosts.map((post) => ({
@@ -117,7 +131,7 @@ export async function getSeriesPosts(
 	const seriesName = currentPost.data.series.trim();
 	if (!seriesName) return null;
 
-	const allPosts = await getSortedPostsList();
+	const allPosts = await getSortedPostsList(currentPost.data.lang || siteConfig.lang);
 	const posts = allPosts.filter((p) => p.data.series.trim() === seriesName);
 	posts.sort(sortBySeriesOrder);
 
@@ -157,9 +171,7 @@ export type Tag = {
 };
 
 export async function getTagList(): Promise<Tag[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = await getSortedPostsList();
 
 	const countMap: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { tags: string[] } }) => {
@@ -184,9 +196,7 @@ export type Category = {
 };
 
 export async function getCategoryList(): Promise<Category[]> {
-	const allBlogPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allBlogPosts = await getSortedPostsList();
 	const count: { [key: string]: number } = {};
 	allBlogPosts.forEach((post: { data: { category: string | null } }) => {
 		if (!post.data.category) {
@@ -260,9 +270,7 @@ export async function getRelatedPosts(
 	currentPost: CollectionEntry<"posts">,
 	maxCount = 5,
 ): Promise<PostForList[]> {
-	const allPosts = await getCollection<"posts">("posts", ({ data }) => {
-		return import.meta.env.PROD ? data.draft !== true : true;
-	});
+	const allPosts = await getSortedPostsList(currentPost.data.lang || siteConfig.lang);
 
 	const candidates = allPosts.filter((p) => p.id !== currentPost.id);
 

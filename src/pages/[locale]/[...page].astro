@@ -2,13 +2,14 @@
 import type { GetStaticPaths } from "astro";
 import { siteConfig } from "@/config";
 import { otherLanguages } from "@/i18n/ui";
-import { getSortedPosts } from "@/utils/content-utils";
+import { selectPosts } from "@/utils/post-selection";
+import { getRawSortedPosts } from "@/utils/content-utils";
 import Home from "../[...page].astro";
 
 export const getStaticPaths = (async ({ paginate }) => {
-	const posts = await getSortedPosts();
+	const posts = await getRawSortedPosts();
 	return otherLanguages(siteConfig.lang).flatMap((locale) =>
-		paginate(posts, { pageSize: siteConfig.pagination.postsPerPage, params: { locale } }),
+		paginate(selectPosts(posts, locale, siteConfig.lang), { pageSize: siteConfig.pagination.postsPerPage, params: { locale } }),
 	);
 }) satisfies GetStaticPaths;
 ---
