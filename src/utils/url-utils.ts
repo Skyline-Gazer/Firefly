@@ -1,6 +1,6 @@
-import { routeInfo, uiLanguage, uiPath } from "../i18n/ui";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
+import { routeInfo, uiLanguage, uiPath } from "../i18n/ui";
 
 /**
  * 移除文件扩展名（.md, .mdx, .markdown）

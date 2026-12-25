@@ -9,11 +9,12 @@ describe("fetchGhcResource", () => {
 	it("classifies JSON 404 as denied", async () => {
 		vi.stubGlobal(
 			"fetch",
-			vi.fn(async () =>
-				new Response(JSON.stringify({ error: true }), {
-					status: 404,
-					headers: { "Content-Type": "application/json" },
-				}),
+			vi.fn(
+				async () =>
+					new Response(JSON.stringify({ error: true }), {
+						status: 404,
+						headers: { "Content-Type": "application/json" },
+					}),
 			),
 		);
 		const result = await fetchGhcResource("/ghc/i/x");
@@ -23,11 +24,12 @@ describe("fetchGhcResource", () => {
 	it("classifies HTML 404 as missing runtime", async () => {
 		vi.stubGlobal(
 			"fetch",
-			vi.fn(async () =>
-				new Response("<html></html>", {
-					status: 404,
-					headers: { "Content-Type": "text/html" },
-				}),
+			vi.fn(
+				async () =>
+					new Response("<html></html>", {
+						status: 404,
+						headers: { "Content-Type": "text/html" },
+					}),
 			),
 		);
 		const result = await fetchGhcResource("/ghc/i/x");

@@ -22,7 +22,8 @@ export function hastToLlmsMarkdown(
 	pre = false,
 	listCtx?: ListContext,
 ): string {
-	if (node.type === "text") return pre ? node.value : node.value.replace(/\s+/g, " ");
+	if (node.type === "text")
+		return pre ? node.value : node.value.replace(/\s+/g, " ");
 	if (node.type !== "element") return "";
 	const tag = node.tagName;
 	const ordered = tag === "ol";
@@ -34,9 +35,15 @@ export function hastToLlmsMarkdown(
 	const text = node.children
 		.map((child: HastChild, i: number) => {
 			const ctx =
-				nextListCtx && tag === "ol" && child.type === "element" && child.tagName === "li"
+				nextListCtx &&
+				tag === "ol" &&
+				child.type === "element" &&
+				child.tagName === "li"
 					? { ordered: true, index: i + 1 }
-					: nextListCtx && tag === "ul" && child.type === "element" && child.tagName === "li"
+					: nextListCtx &&
+							tag === "ul" &&
+							child.type === "element" &&
+							child.tagName === "li"
 						? { ordered: false, index: i + 1 }
 						: nextListCtx;
 			return hastToLlmsMarkdown(child, base, pre || tag === "pre", ctx);
@@ -48,7 +55,10 @@ export function hastToLlmsMarkdown(
 		const fence = "~".repeat(
 			Math.max(
 				3,
-				...Array.from(text.matchAll(/~+/g), (m: RegExpMatchArray) => m[0].length + 1),
+				...Array.from(
+					text.matchAll(/~+/g),
+					(m: RegExpMatchArray) => m[0].length + 1,
+				),
 			),
 		);
 		return "\n\n" + fence + "\n" + text.trimEnd() + "\n" + fence + "\n\n";
@@ -62,7 +72,13 @@ export function hastToLlmsMarkdown(
 		return (tag === "img" ? "!" : "") + "[" + label + "](" + href + ")";
 	}
 	if (/^h[1-6]$/.test(tag))
-		return "\n\n" + "#".repeat(Math.min(6, Number(tag[1]) + 2)) + " " + text.trim() + "\n\n";
+		return (
+			"\n\n" +
+			"#".repeat(Math.min(6, Number(tag[1]) + 2)) +
+			" " +
+			text.trim() +
+			"\n\n"
+		);
 	if (tag === "li") {
 		if (listCtx?.ordered) return `${listCtx.index}. ` + text.trim() + "\n";
 		return "- " + text.trim() + "\n";

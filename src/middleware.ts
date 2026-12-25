@@ -1,5 +1,5 @@
-import { AsyncLocalStorage } from "node:async_hooks";
 import { defineMiddleware } from "astro:middleware";
+import { AsyncLocalStorage } from "node:async_hooks";
 import { resolveRequestUiLanguage, routeInfo } from "./i18n/ui";
 
 // Keep the request context available across separate SSR bundles.

@@ -1,5 +1,5 @@
-import { routeInfo } from "../i18n/ui";
 import { backgroundWallpaper } from "../config";
+import { routeInfo } from "../i18n/ui";
 
 export type BackgroundImages = {
 	desktop: string[];

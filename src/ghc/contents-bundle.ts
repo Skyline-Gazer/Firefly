@@ -53,8 +53,7 @@ export async function fetchContentsBundle(
 	}
 
 	const latest = commitsJson[0] as Record<string, unknown>;
-	const commitSha =
-		typeof latest.sha === "string" ? latest.sha : undefined;
+	const commitSha = typeof latest.sha === "string" ? latest.sha : undefined;
 	if (!commitSha) {
 		return { ok: false, status: 502 };
 	}
@@ -72,8 +71,7 @@ export async function fetchContentsBundle(
 		typeof commitRecord?.author === "object" && commitRecord.author !== null
 			? (commitRecord.author as Record<string, unknown>)
 			: null;
-	const date =
-		typeof author?.date === "string" ? author.date : null;
+	const date = typeof author?.date === "string" ? author.date : null;
 
 	const contentsRes = await fetchGithub(
 		{

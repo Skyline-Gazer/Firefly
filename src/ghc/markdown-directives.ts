@@ -22,7 +22,9 @@ function directiveAttributes(node: {
 }
 
 /** Published markdown body only — no frontmatter. */
-export function extractGithubDirectives(markdownBody: string): GithubDirective[] {
+export function extractGithubDirectives(
+	markdownBody: string,
+): GithubDirective[] {
 	const tree = unified()
 		.use(remarkParse)
 		.use(remarkDirective)
@@ -39,7 +41,11 @@ export function extractGithubDirectives(markdownBody: string): GithubDirective[]
 			const attrs = directiveAttributes(node);
 			const repo = attrs.repo?.trim();
 			if (!repo) return;
-			directives.push({ kind: "github", repo, raw: `::github{repo="${repo}"}` });
+			directives.push({
+				kind: "github",
+				repo,
+				raw: `::github{repo="${repo}"}`,
+			});
 			return;
 		}
 		if (name === "githubfile") {

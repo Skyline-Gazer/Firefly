@@ -7,7 +7,8 @@ export const ja: Translation = {
 	[Key.archive]: "アーカイブ",
 	[Key.search]: "検索",
 	[Key.searchNoResults]: "結果が見つかりません。",
-	[Key.searchUnavailable]: "検索を利用できません。しばらくしてから再度お試しください。",
+	[Key.searchUnavailable]:
+		"検索を利用できません。しばらくしてから再度お試しください。",
 	[Key.searchTypeSomething]: "検索キーワードを入力してください。",
 	[Key.searchLoading]: "検索中...",
 	[Key.searchContent]: "内容",

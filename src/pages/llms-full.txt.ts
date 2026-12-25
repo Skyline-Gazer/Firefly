@@ -11,8 +11,8 @@ export const prerender = true;
 export const GET: APIRoute = async ({ site }) => {
 	const base = site ?? new URL(siteConfig.site_url);
 	const now = Date.now();
-	const posts = (await getSortedPosts({ mode: "feed" })).filter(({ data }) =>
-		!data.draft && data.published.getTime() <= now
+	const posts = (await getSortedPosts({ mode: "feed" })).filter(
+		({ data }) => !data.draft && data.published.getTime() <= now,
 	);
 	const entries = await renderFeedEntries(posts, { includeContent: true });
 	const sections = [
@@ -33,9 +33,14 @@ export const GET: APIRoute = async ({ site }) => {
 			.map((node) => hastToLlmsMarkdown(node, source))
 			.join("")
 			.trim();
-		sections.push("## [" + entry.title + "](" + source.href + ")",
-			"Published: " + entry.published.toISOString() + " · Updated: " + entry.updated.toISOString(),
-			body || entry.description);
+		sections.push(
+			"## [" + entry.title + "](" + source.href + ")",
+			"Published: " +
+				entry.published.toISOString() +
+				" · Updated: " +
+				entry.updated.toISOString(),
+			body || entry.description,
+		);
 	}
 	return new Response(sections.join("\n\n") + "\n", {
 		headers: { "Content-Type": "text/plain; charset=utf-8" },

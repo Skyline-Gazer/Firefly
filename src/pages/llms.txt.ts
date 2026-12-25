@@ -61,8 +61,8 @@ export const GET: APIRoute = async ({ site }) => {
 		(pageEntry) => !pageEntry.pageKey || siteConfig.pages[pageEntry.pageKey],
 	);
 	const now = Date.now();
-	const posts = (await getSortedPosts({ mode: "feed" })).filter(({ data }) =>
-		!data.draft && data.published.getTime() <= now
+	const posts = (await getSortedPosts({ mode: "feed" })).filter(
+		({ data }) => !data.draft && data.published.getTime() <= now,
 	);
 	const recentPosts = posts.slice(0, RECENT_POSTS_COUNT);
 

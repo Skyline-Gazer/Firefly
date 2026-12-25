@@ -4,8 +4,8 @@ import {
 	effectiveUiLocale,
 	getPostContentLocale,
 	getTranslationGroupKey,
-	siteLangToContentLocale,
 	type PostIdentityFields,
+	siteLangToContentLocale,
 } from "@/utils/post-translation-identity";
 
 export type PostLike = {

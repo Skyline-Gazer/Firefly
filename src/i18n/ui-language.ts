@@ -1,11 +1,11 @@
 import { siteConfig } from "@/config";
 import {
-	UI_LANGUAGE_STORAGE_KEY,
+	clearUiLanguageCookie,
 	languageKey,
 	routeInfo,
+	UI_LANGUAGE_STORAGE_KEY,
 	uiPath,
 	writeUiLanguageCookie,
-	clearUiLanguageCookie,
 } from "./ui";
 
 export function writeStoredUiLanguage(key: string): void {

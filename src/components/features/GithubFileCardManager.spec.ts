@@ -14,8 +14,8 @@ test("revokes file card content on JSON 404", async ({ page }) => {
 	await page.goto(article);
 	const card = page.locator(".card-github-file[data-ghc-contents]").first();
 	await expect(card).toHaveClass(/fetch-revoked/);
-	await expect(card.locator(".expressive-code code, .gfc-code").first()).toContainText(
-		"unavailable",
-	);
+	await expect(
+		card.locator(".expressive-code code, .gfc-code").first(),
+	).toContainText("unavailable");
 	await expect(card.locator(".gfc-commit-msg")).toContainText("revoked");
 });

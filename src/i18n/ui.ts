@@ -1,9 +1,9 @@
 import { siteConfig } from "@/config";
 
 export {
-	UI_ROUTE_SEGMENTS,
 	enabledUiRouteSegments,
 	isUiRouteSegmentEnabled,
+	UI_ROUTE_SEGMENTS,
 } from "@/utils/ui-route-pages";
 
 export const UI_LANGUAGE_STORAGE_KEY = "shigure.uiLanguage";
@@ -11,8 +11,13 @@ export const UI_LANGUAGE_COOKIE_KEY = "shigure.uiLanguage";
 const UI_LANGUAGE_COOKIE_MAX_AGE = 60 * 60 * 24 * 365;
 
 export const languages = {
-	"zh-cn": "简体中文", "zh-tw": "繁體中文", en: "English",
-	ja: "日本語", ko: "한국어", es: "Español", ru: "Русский",
+	"zh-cn": "简体中文",
+	"zh-tw": "繁體中文",
+	en: "English",
+	ja: "日本語",
+	ko: "한국어",
+	es: "Español",
+	ru: "Русский",
 };
 
 export function languageKey(lang: string): string {
@@ -27,9 +32,9 @@ export function otherLanguages(lang: string): string[] {
 }
 
 import {
-	type UI_ROUTE_SEGMENTS,
 	isUiRouteSegmentEnabled,
 	stripRoutePathSuffix,
+	type UI_ROUTE_SEGMENTS,
 	uiSegmentFromPath,
 } from "@/utils/ui-route-pages";
 
@@ -44,7 +49,10 @@ export function uiPath(path: string): boolean {
 
 export function routeInfo(pathname: string): { prefix: string; path: string } {
 	const base = import.meta.env.BASE_URL.replace(/\/$/, "");
-	const local = base && pathname.startsWith(base + "/") ? pathname.slice(base.length) : pathname;
+	const local =
+		base && pathname.startsWith(base + "/")
+			? pathname.slice(base.length)
+			: pathname;
 	const first = local.split("/")[1];
 	if (first && Object.hasOwn(languages, first)) {
 		const rest = local.slice(first.length + 1) || "/";

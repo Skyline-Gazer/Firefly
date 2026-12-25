@@ -10,7 +10,9 @@ interface Props {
 const { showHomeText } = Astro.props;
 const homeText = backgroundWallpaper.common?.homeText;
 const subtitle = homeText?.subtitle;
-const subtitles = Array.isArray(subtitle) ? subtitle.filter((line) => line.trim()) : [];
+const subtitles = Array.isArray(subtitle)
+	? subtitle.filter((line) => line.trim())
+	: [];
 const fallback = typeof subtitle === "string" ? subtitle : subtitles[0];
 const homeTextLinks = homeText?.links;
 const homeTextLinksEnable = homeText?.linksEnable !== false;

@@ -1,11 +1,8 @@
-import {
-	evaluateSameOriginAccess,
-	withSameOriginHeaders,
-} from "./access";
-import { handleCachedRoute } from "./cache";
 import manifest from "../constants/github-ghc-manifest.json" with {
 	type: "json",
 };
+import { evaluateSameOriginAccess, withSameOriginHeaders } from "./access";
+import { handleCachedRoute } from "./cache";
 import { headFromResponse, jsonError } from "./response";
 import { parseGhcRequest, resolveWhitelistedRoute } from "./router";
 import type { GhcBindings, GhcManifest } from "./types";
@@ -39,9 +36,7 @@ export async function handleGhcRequest(
 	const whitelist = manifest as GhcManifest;
 	const resolved = resolveWhitelistedRoute(whitelist, parsed.resourceId);
 	if (!resolved.ok) {
-		return withSameOriginHeaders(
-			jsonError(resolved.status, resolved.message),
-		);
+		return withSameOriginHeaders(jsonError(resolved.status, resolved.message));
 	}
 	const route = resolved.route;
 

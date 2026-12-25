@@ -19,18 +19,16 @@ function canonicalRoute(route: GhcRoute): string {
 			route.endLine ?? "",
 		].join("|");
 	}
-	return [
-		"commits",
-		route.owner,
-		route.repo,
-		route.path,
-		route.sha ?? "",
-	].join("|");
+	return ["commits", route.owner, route.repo, route.path, route.sha ?? ""].join(
+		"|",
+	);
 }
 
 /** Stable resource id for whitelist + URLs (`/ghc/i/{id}`). */
 export function resourceIdForRoute(route: GhcRoute): string {
-	const digest = createHash("sha256").update(canonicalRoute(route)).digest("hex");
+	const digest = createHash("sha256")
+		.update(canonicalRoute(route))
+		.digest("hex");
 	const prefix =
 		route.kind === "repo"
 			? "r"

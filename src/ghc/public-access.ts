@@ -1,11 +1,15 @@
 import type { GhcRoute } from "./types";
 
 /** GitHub repo metadata must be world-readable; token must not expose private repos. */
-export function assertPublicRepoMetadata(value: unknown):
-	| { ok: true }
-	| { ok: false; status: number; message: string } {
+export function assertPublicRepoMetadata(
+	value: unknown,
+): { ok: true } | { ok: false; status: number; message: string } {
 	if (typeof value !== "object" || value === null) {
-		return { ok: false, status: 502, message: "Invalid GitHub repository payload." };
+		return {
+			ok: false,
+			status: 502,
+			message: "Invalid GitHub repository payload.",
+		};
 	}
 	const record = value as Record<string, unknown>;
 	if (record.private === true) {
@@ -16,7 +20,11 @@ export function assertPublicRepoMetadata(value: unknown):
 		};
 	}
 	if (typeof record.private !== "boolean") {
-		return { ok: false, status: 502, message: "Invalid GitHub repository payload." };
+		return {
+			ok: false,
+			status: 502,
+			message: "Invalid GitHub repository payload.",
+		};
 	}
 	const visibility = record.visibility;
 	if (visibility !== undefined && visibility !== "public") {

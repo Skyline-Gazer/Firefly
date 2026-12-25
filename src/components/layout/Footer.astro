@@ -2,9 +2,9 @@
 import fs from "node:fs";
 import path from "node:path";
 import SiteInfo from "@/components/widget/SiteInfo.astro";
+import { profileConfig, siteConfig } from "@/config";
 import I18nKey from "@/i18n/i18nKey";
 import { i18n } from "@/i18n/translation";
-import { profileConfig, siteConfig } from "@/config";
 import { url } from "@/utils/url-utils";
 
 const start = Date.parse(siteConfig.siteStartDate || "2025-01-01");

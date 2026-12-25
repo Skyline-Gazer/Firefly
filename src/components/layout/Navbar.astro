@@ -1,6 +1,8 @@
 ---
 import { Picture } from "astro:assets";
 import * as path from "node:path";
+import I18nKey from "@i18n/i18nKey";
+import { i18n } from "@i18n/translation";
 import type { ImageMetadata } from "astro";
 import { Icon } from "astro-icon/components";
 import DisplaySettings from "@/components/controls/DisplaySettingsIntegrated.svelte";
@@ -11,14 +13,12 @@ import {
 	displaySettingsConfig,
 	siteConfig,
 } from "@/config";
+import { uiLanguage } from "@/i18n/ui";
 import type { NavBarLink } from "@/types/config";
 import { getFallbackFormat, getImageFormats } from "@/utils/image-utils";
 import { isHomePage } from "@/utils/layout-utils";
 import { resolveNavMenuLinks } from "@/utils/nav-menu-utils";
 import { url } from "@/utils/url-utils";
-import I18nKey from "@i18n/i18nKey";
-import { i18n } from "@i18n/translation";
-import { uiLanguage } from "@/i18n/ui";
 import DropdownMenu from "./DropdownMenu.astro";
 
 const pagefindLanguage = new Intl.Locale(

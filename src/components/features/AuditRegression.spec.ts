@@ -13,7 +13,9 @@ test("github cards render on extended markdown post", async ({ page }) => {
 	await expect(page.locator(".card-github-file").first()).toBeVisible();
 });
 
-test("theme settings panel opens and shows color controls", async ({ page }) => {
+test("theme settings panel opens and shows color controls", async ({
+	page,
+}) => {
 	await page.goto("/");
 	const settings = page.locator("#display-settings-switch");
 	if ((await settings.count()) === 0) {
@@ -43,7 +45,9 @@ test("wallpaper credit line is present when wallpaper enabled", async ({
 	page,
 }) => {
 	await page.goto("/");
-	const credit = page.locator("#wallpaper-credit, .wallpaper-credit, [data-wallpaper-credit]");
+	const credit = page.locator(
+		"#wallpaper-credit, .wallpaper-credit, [data-wallpaper-credit]",
+	);
 	if ((await credit.count()) === 0) {
 		test.skip(true, "wallpaper credit not present in this config");
 		return;

@@ -16,9 +16,9 @@ describe("extractGithubDirectives", () => {
 			.map((d) => d.repo);
 
 		expect(repos).toEqual(["Skyline-Gazer/Real", "Skyline-Gazer/Also"]);
-		expect(
-			directives.find((d) => d.kind === "githubfile")?.attrs.repo,
-		).toBe("Skyline-Gazer/FileRepo");
+		expect(directives.find((d) => d.kind === "githubfile")?.attrs.repo).toBe(
+			"Skyline-Gazer/FileRepo",
+		);
 	});
 
 	it("does not treat prose text as directives", () => {

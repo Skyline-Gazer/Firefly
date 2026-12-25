@@ -6,8 +6,8 @@ import { onMount } from "svelte";
 import Icon from "@/components/common/Icon.svelte";
 import type { SearchResult } from "@/global";
 import { FLOATING_PANEL_CLOSE_EVENT } from "@/utils/floating-panel-utils";
-import { url as formatUrl, getSearchUrl } from "@/utils/url-utils";
 import { ensurePagefindLoaded } from "@/utils/pagefind-client";
+import { url as formatUrl, getSearchUrl } from "@/utils/url-utils";
 
 // --- State ---
 let keywordDesktop = "";

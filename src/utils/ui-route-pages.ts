@@ -37,7 +37,9 @@ export function isUiRouteSegmentEnabled(
 }
 
 export function enabledUiRouteSegments(): (typeof UI_ROUTE_SEGMENTS)[number][] {
-	return UI_ROUTE_SEGMENTS.filter((segment) => isUiRouteSegmentEnabled(segment));
+	return UI_ROUTE_SEGMENTS.filter((segment) =>
+		isUiRouteSegmentEnabled(segment),
+	);
 }
 
 export function stripRoutePathSuffix(path: string): string {

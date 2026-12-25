@@ -1,7 +1,7 @@
-import Key from "@/i18n/i18nKey";
-import { routeInfo, uiLanguage, uiPath } from "@/i18n/ui";
-import { getTranslation } from "@/i18n/translation";
 import { siteConfig } from "@/config";
+import Key from "@/i18n/i18nKey";
+import { getTranslation } from "@/i18n/translation";
+import { routeInfo, uiLanguage, uiPath } from "@/i18n/ui";
 
 const allowedKeys = new Set<string>(Object.values(Key));
 
