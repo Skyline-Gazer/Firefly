@@ -1,5 +1,5 @@
 ---
-import { languages, languageKey, routeInfo, uiPath, uiPrefix } from "@/i18n/ui";
+import { languages, languageKey, routeInfo, uiLanguage, uiPath } from "@/i18n/ui";
 import GoogleAnalytics from "@components/analytics/GoogleAnalytics.astro";
 import La51Analytics from "@components/analytics/La51Analytics.astro";
 import MicrosoftClarity from "@components/analytics/MicrosoftClarity.astro";
@@ -114,7 +114,7 @@ const appleTouchIcon =
 
 // const siteLang = siteConfig.lang.replace('_', '-')
 if (!lang) {
-	lang = uiPrefix() || siteConfig.lang;
+	lang = uiLanguage() || siteConfig.lang;
 }
 const siteLang = new Intl.Locale(lang.replace("_", "-")).baseName;
 const uiRoute = routeInfo(Astro.url.pathname);

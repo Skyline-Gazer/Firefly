@@ -4,8 +4,13 @@ import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 import MainGridLayout from "@layouts/MainGridLayout.astro";
 import { url } from "@/utils/url-utils";
+import { siteConfig } from "@/config";
+import { uiLanguage } from "@/i18n/ui";
 
 const title = i18n(I18nKey.search);
+const pagefindLanguage = new Intl.Locale(
+	(uiLanguage() || siteConfig.lang).replace("_", "-"),
+).toString();
 const description = "";
 ---
 
@@ -16,7 +21,7 @@ const description = "";
 </MainGridLayout>
 
 {import.meta.env.PROD && (
-<script is:inline define:vars={{ scriptUrl: url('/pagefind/pagefind.js') }}>
+<script is:inline define:vars={{ scriptUrl: url('/pagefind/pagefind.js'), pagefindLanguage }}>
     if (!window.pagefind) {
         async function loadPagefind() {
             const url = scriptUrl.replace(/\/$/, "")
@@ -27,7 +32,8 @@ const description = "";
                 }
                 const pagefind = await import(scriptUrl);
                 await pagefind.options({
-                    "excerptLength": 20
+                    excerptLength: 20,
+                    language: pagefindLanguage,
                 });
                 window.pagefind = pagefind;
                 window.dispatchEvent(new Event('pagefindready'));

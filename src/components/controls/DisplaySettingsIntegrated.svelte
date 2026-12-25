@@ -1,5 +1,5 @@
 <script lang="ts">
-import { languages, uiPrefix, UI_LANGUAGE_STORAGE_KEY } from "@/i18n/ui";
+import { languages, uiLanguage, UI_LANGUAGE_STORAGE_KEY } from "@/i18n/ui";
 import {
 	resolveUiLanguageNavigation,
 	standardUiLanguageKey,
@@ -7,7 +7,7 @@ import {
 import { siteConfig as languageConfig } from "@/config";
 
 const standard = standardUiLanguageKey();
-const activeLanguage = uiPrefix() || standard;
+const activeLanguage = uiLanguage() || standard;
 let preferredLanguage = $state("");
 onMount(() => {
 	try {

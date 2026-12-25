@@ -1,4 +1,4 @@
-import { routeInfo, uiPath, uiPrefix } from "../i18n/ui";
+import { routeInfo, uiLanguage, uiPath } from "../i18n/ui";
 import I18nKey from "@i18n/i18nKey";
 import { i18n } from "@i18n/translation";
 
@@ -100,7 +100,7 @@ export function url(path: string): string {
 	}
 
 	// 只有本地相对路径才添加BASE_URL
-	const prefix = uiPath(path) ? uiPrefix() : "";
+	const prefix = uiPath(path) ? uiLanguage() : "";
 	return joinUrl("", import.meta.env.BASE_URL, prefix, path);
 }
 

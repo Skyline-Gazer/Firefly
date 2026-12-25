@@ -66,7 +66,7 @@ function initialActive(categoryName: string): {
       data-category-name="__archive__"
       data-active={initialActive("__archive__").active ? "" : undefined}
     >
-      {i18n(I18nKey.archive)}
+      <span data-i18n-key={I18nKey.archive}>{i18n(I18nKey.archive)}</span>
       <span class="pill-count">{totalPosts}</span>
     </a>
     <div class="category-divider shrink-0"></div>
@@ -103,7 +103,7 @@ function initialActive(categoryName: string): {
       data-active={initialActive("__categories__").active ? "" : undefined}
       aria-label={i18n(I18nKey.more)}
     >
-      <span>{i18n(I18nKey.more)}</span>
+      <span data-i18n-key={I18nKey.more}>{i18n(I18nKey.more)}</span>
       <Icon name="fa7-solid:chevron-right" class="text-sm" />
     </a>
   </div>

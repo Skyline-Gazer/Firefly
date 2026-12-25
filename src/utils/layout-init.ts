@@ -20,6 +20,7 @@ import { initImageLoadFadeIn } from "@/utils/lqip-utils";
 import { initScroll } from "@/utils/scroll-utils";
 import { initThemeListener, initWallpaperMode } from "@/utils/setting-utils";
 import { routeInfo } from "@/i18n/ui";
+import { patchClientI18n } from "@/utils/client-i18n-patch";
 import { setupSwupTransitions } from "@/utils/swup-transitions";
 import { initTouchCodeCopyReveal } from "@/utils/touch-copy-utils";
 
@@ -53,6 +54,12 @@ export function initLayout(): void {
 	]);
 
 	setupSwupTransitions();
+	patchClientI18n();
+	if (window.swup) {
+		window.swup.hooks.on("page:view", () => {
+			patchClientI18n();
+		});
+	}
 	document.addEventListener(
 		"click",
 		(event) => {

@@ -108,6 +108,16 @@
     transform: none;
     display: block;
   }
+
+  /* Banner 壁纸不抢导航/下拉菜单点击（<img> 默认仍可命中指针事件） */
+  #wallpaper-wrapper,
+  #wallpaper-wrapper * {
+    pointer-events: none !important;
+  }
+  #wallpaper-wrapper .scroll-down-indicator,
+  #wallpaper-wrapper .scroll-down-indicator * {
+    pointer-events: auto !important;
+  }
   @media (max-width: 1023px) {
     html[data-wallpaper-mode="banner"] body:not(.is-home) #wallpaper-wrapper {
       display: none !important;

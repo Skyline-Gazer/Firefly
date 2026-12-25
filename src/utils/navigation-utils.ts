@@ -1,4 +1,6 @@
 import { routeInfo } from "@/i18n/ui";
+import { url as formatSiteUrl } from "@/utils/url-utils";
+
 /**
  * 导航工具函数
  * 提供统一的页面导航功能，支持 Swup 无刷新跳转
@@ -6,35 +8,35 @@ import { routeInfo } from "@/i18n/ui";
 
 /**
  * 导航到指定页面
- * @param url 目标页面URL
+ * @param targetUrl 目标页面 URL
  * @param options 导航选项
  */
 export function navigateToPage(
-	url: string,
+	targetUrl: string,
 	options?: {
 		replace?: boolean;
 		force?: boolean;
 	},
 ): void {
 	// 检查 URL 是否有效
-	if (!url || typeof url !== "string") {
+	if (!targetUrl || typeof targetUrl !== "string") {
 		console.warn("navigateToPage: Invalid URL provided");
 		return;
 	}
 
 	// 如果是外部链接，直接跳转
 	if (
-		url.startsWith("http://") ||
-		url.startsWith("https://") ||
-		url.startsWith("//")
+		targetUrl.startsWith("http://") ||
+		targetUrl.startsWith("https://") ||
+		targetUrl.startsWith("//")
 	) {
-		window.open(url, "_blank");
+		window.open(targetUrl, "_blank");
 		return;
 	}
 
 	// 如果是锚点链接，滚动到对应位置
-	if (url.startsWith("#")) {
-		const element = document.getElementById(url.slice(1));
+	if (targetUrl.startsWith("#")) {
+		const element = document.getElementById(targetUrl.slice(1));
 		if (element) {
 			element.scrollIntoView({ behavior: "smooth" });
 		}
@@ -43,13 +45,13 @@ export function navigateToPage(
 
 	// UI locale prefix changes need a full navigation so SSR + html[lang] stay consistent.
 	try {
-		const target = new URL(url, window.location.href);
+		const target = new URL(targetUrl, window.location.href);
 		if (
 			target.origin === window.location.origin &&
 			routeInfo(window.location.pathname).prefix !==
 				routeInfo(target.pathname).prefix
 		) {
-			fallbackNavigation(url, options);
+			fallbackNavigation(targetUrl, options);
 			return;
 		}
 	} catch {
@@ -61,18 +63,18 @@ export function navigateToPage(
 		try {
 			// 使用 Swup 进行无刷新跳转
 			if (options?.replace) {
-				window.swup.navigate(url, { history: false });
+				window.swup.navigate(targetUrl, { history: false });
 			} else {
-				window.swup.navigate(url);
+				window.swup.navigate(targetUrl);
 			}
 		} catch (error) {
 			console.error("Swup navigation failed:", error);
 			// 降级到普通跳转
-			fallbackNavigation(url, options);
+			fallbackNavigation(targetUrl, options);
 		}
 	} else {
 		// Swup 不可用时的降级处理
-		fallbackNavigation(url, options);
+		fallbackNavigation(targetUrl, options);
 	}
 }
 
@@ -164,7 +166,7 @@ export function getCurrentPath(): string {
  */
 export function isHomePage(): boolean {
 	const path = getCurrentPath();
-	return path === url("/") || path === url("");
+	return path === formatSiteUrl("/") || path === formatSiteUrl("");
 }
 
 /**
@@ -172,7 +174,7 @@ export function isHomePage(): boolean {
  */
 export function isPostPage(): boolean {
 	const path = getCurrentPath();
-	return path.startsWith(url("/posts/"));
+	return path.startsWith(formatSiteUrl("/posts/"));
 }
 
 /**

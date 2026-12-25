@@ -4,6 +4,8 @@ import {
 	languageKey,
 	routeInfo,
 	uiPath,
+	writeUiLanguageCookie,
+	clearUiLanguageCookie,
 } from "./ui";
 
 export function writeStoredUiLanguage(key: string): void {
@@ -11,6 +13,12 @@ export function writeStoredUiLanguage(key: string): void {
 		localStorage.setItem(UI_LANGUAGE_STORAGE_KEY, key);
 	} catch {
 		/* navigation must not depend on storage */
+	}
+	const standard = standardUiLanguageKey();
+	if (key === standard) {
+		clearUiLanguageCookie();
+	} else {
+		writeUiLanguageCookie(key);
 	}
 }
 
