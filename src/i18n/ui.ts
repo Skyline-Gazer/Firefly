@@ -1,20 +1,10 @@
 import { siteConfig } from "@/config";
 
-/** Site UI routes that may carry a `/[locale]/` prefix (not content detail pages). */
-export const UI_ROUTE_SEGMENTS = [
-	"archive",
-	"search",
-	"about",
-	"friends",
-	"bangumi",
-	"myanimelist",
-	"rss",
-	"sponsor",
-	"categories",
-	"tags",
-	"series",
-	"projects",
-] as const;
+export {
+	UI_ROUTE_SEGMENTS,
+	enabledUiRouteSegments,
+	isUiRouteSegmentEnabled,
+} from "@/utils/ui-route-pages";
 
 export const UI_LANGUAGE_STORAGE_KEY = "shigure.uiLanguage";
 export const UI_LANGUAGE_COOKIE_KEY = "shigure.uiLanguage";
@@ -36,30 +26,32 @@ export function otherLanguages(lang: string): string[] {
 	return Object.keys(languages).filter((key) => key !== languageKey(lang));
 }
 
-function stripRouteSuffix(path: string): string {
-	const q = path.indexOf("?");
-	const h = path.indexOf("#");
-	let end = path.length;
-	if (q >= 0) end = Math.min(end, q);
-	if (h >= 0) end = Math.min(end, h);
-	const slice = path.slice(0, end);
-	return slice.endsWith("/") ? slice : `${slice}/`;
-}
+import {
+	type UI_ROUTE_SEGMENTS,
+	isUiRouteSegmentEnabled,
+	stripRoutePathSuffix,
+	uiSegmentFromPath,
+} from "@/utils/ui-route-pages";
 
 export function uiPath(path: string): boolean {
-	const local = stripRouteSuffix(path);
+	const local = stripRoutePathSuffix(path);
 	if (/^\/(?:([2-9]|[1-9]\d+)\/)?$/.test(local)) return true;
-	const segment = local.slice(1, -1);
-	return (UI_ROUTE_SEGMENTS as readonly string[]).includes(segment);
+	if (/^\/\{page\}\/$/.test(local)) return true;
+	const segment = uiSegmentFromPath(local);
+	if (!segment) return false;
+	return isUiRouteSegmentEnabled(segment as (typeof UI_ROUTE_SEGMENTS)[number]);
 }
 
 export function routeInfo(pathname: string): { prefix: string; path: string } {
 	const base = import.meta.env.BASE_URL.replace(/\/$/, "");
 	const local = base && pathname.startsWith(base + "/") ? pathname.slice(base.length) : pathname;
 	const first = local.split("/")[1];
-	const rest = local.slice(first.length + 1) || "/";
-	return Object.hasOwn(languages, first) && uiPath(rest)
-		? { prefix: first, path: rest } : { prefix: "", path: local };
+	if (first && Object.hasOwn(languages, first)) {
+		const rest = local.slice(first.length + 1) || "/";
+		const path = rest.startsWith("/") ? rest : `/${rest}`;
+		return { prefix: first, path };
+	}
+	return { prefix: "", path: local };
 }
 
 export function uiPrefixFromCookie(cookieHeader: string | undefined): string {
@@ -115,12 +107,33 @@ export function uiPrefix(): string {
 	return readUiLocaleContext().urlPrefix;
 }
 
-/** Locale used for UI strings and prefixed static routes: URL wins, else cookie. */
+function resolveUiLanguage(pathname: string, cookieHeader?: string): string {
+	const { prefix, path } = routeInfo(pathname);
+	if (prefix) return prefix;
+	// Default-language UI routes (no prefix): always site default, not cookie.
+	if (uiPath(path)) return "";
+	// Content routes: apply stored UI preference when valid.
+	return uiPrefixFromCookie(
+		cookieHeader ??
+			(typeof document !== "undefined" ? document.cookie : undefined),
+	);
+}
+
+/** Locale used for UI strings; see `resolveUiLanguage` for priority rules. */
 export function uiLanguage(): string {
 	if (typeof document !== "undefined") {
-		const fromUrl = routeInfo(location.pathname).prefix;
-		if (fromUrl) return fromUrl;
-		return uiPrefixFromCookie(document.cookie);
+		return resolveUiLanguage(location.pathname);
 	}
-	return readUiLocaleContext().language;
+	const ctx = readUiLocaleContext();
+	return ctx.language;
+}
+
+/** SSR middleware + tests: URL prefix on UI routes, else cookie on content routes only. */
+export function resolveRequestUiLanguage(
+	pathname: string,
+	cookieHeader?: string,
+): string {
+	const { prefix: urlPrefix, path } = routeInfo(pathname);
+	if (urlPrefix) return urlPrefix;
+	return uiPath(path) ? "" : uiPrefixFromCookie(cookieHeader);
 }

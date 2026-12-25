@@ -2,6 +2,8 @@
 import { getLocaleStaticPaths } from "@/i18n/locale-paths";
 import View from "../friends.astro";
 
-export const getStaticPaths = getLocaleStaticPaths;
+export function getStaticPaths() {
+	return getLocaleStaticPaths("friends");
+}
 ---
 <View />

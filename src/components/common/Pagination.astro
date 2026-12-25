@@ -48,10 +48,9 @@ if (r < page.lastPage - 2) pages.push(HIDDEN);
 if (r === page.lastPage - 2) pages.push(page.lastPage - 1);
 if (r < page.lastPage) pages.push(page.lastPage);
 
-const getPageUrl = (p: number) => {
-	if (p === 1) return "/";
-	return `/${p}/`;
-};
+const getPageUrl = (p: number) => (p === 1 ? "/" : `/${p}/`);
+
+const paginateNavHref = (href: string | undefined) => (href ? url(href) : href);
 
 // 传给 PageJump island 的跳转模板。函数没法跨 island 边界传，只能给字符串
 const jumpHrefTemplate = url("/{page}/");
@@ -64,7 +63,7 @@ const jumpHrefFirst = url("/");
     <!-- 移动端简化版分页 -->
     <div class="mobile-pagination flex items-center gap-3">
       <a
-        href={page.url.prev || "#"}
+        href={paginateNavHref(page.url.prev) || "#"}
         rel={page.url.prev ? "prev" : undefined}
         aria-label={i18n(I18nKey.paginationPrev)}
         aria-disabled={!page.url.prev ? "true" : "false"}
@@ -99,7 +98,7 @@ const jumpHrefFirst = url("/");
       </div>
 
       <a
-        href={page.url.next || "#"}
+        href={paginateNavHref(page.url.next) || "#"}
         rel={page.url.next ? "next" : undefined}
         aria-label={i18n(I18nKey.paginationNext)}
         aria-disabled={!page.url.next ? "true" : "false"}
@@ -124,7 +123,7 @@ const jumpHrefFirst = url("/");
     <!-- 桌面端完整版分页 -->
     <div class="desktop-pagination flex items-center gap-3">
       <a
-        href={page.url.prev || "#"}
+        href={paginateNavHref(page.url.prev) || "#"}
         rel={page.url.prev ? "prev" : undefined}
         aria-label={i18n(I18nKey.paginationPrev)}
         aria-disabled={!page.url.prev ? "true" : "false"}
@@ -179,7 +178,7 @@ const jumpHrefFirst = url("/");
         })
       }
       <a
-        href={page.url.next || "#"}
+        href={paginateNavHref(page.url.next) || "#"}
         rel={page.url.next ? "next" : undefined}
         aria-label={i18n(I18nKey.paginationNext)}
         aria-disabled={!page.url.next ? "true" : "false"}

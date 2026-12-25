@@ -35,6 +35,7 @@ import { getAuthorAvatarUrl, getSiteLogo } from "@/utils/schema-image";
 import { buildSiteGraph, serializeJsonLd, toAbsoluteUrl } from "@/utils/schema-utils";
 import { getOgLocale } from "@/utils/site-config-utils";
 import { getCanonicalUrl, url } from "@/utils/url-utils";
+import { isUiRouteSegmentEnabled, uiSegmentFromPath } from "@/utils/ui-route-pages";
 
 import "@/styles/main.css";
 import "@/styles/immersive-reading.css";
@@ -119,13 +120,24 @@ if (!lang) {
 const siteLang = new Intl.Locale(lang.replace("_", "-")).baseName;
 const uiRoute = routeInfo(Astro.url.pathname);
 const root = import.meta.env.BASE_URL.replace(/\/$/, "");
-const equivalents = uiPath(uiRoute.path) ? Object.keys(languages).map((key) => {
-	const original = key === languageKey(siteConfig.lang);
-	return {
-		tag: new Intl.Locale(original ? siteConfig.lang.replace("_", "-") : key).baseName,
-		href: new URL(root + (original ? "" : "/" + key) + uiRoute.path, Astro.site).href,
-	};
-}) : [];
+const uiSegment = uiSegmentFromPath(uiRoute.path);
+const hreflangEnabled =
+	uiPath(uiRoute.path) &&
+	(!uiSegment || isUiRouteSegmentEnabled(uiSegment as never));
+const equivalents = hreflangEnabled
+	? Object.keys(languages).map((key) => {
+			const original = key === languageKey(siteConfig.lang);
+			return {
+				tag: new Intl.Locale(
+					original ? siteConfig.lang.replace("_", "-") : key,
+				).baseName,
+				href: new URL(
+					root + (original ? "" : `/${key}`) + uiRoute.path,
+					Astro.site,
+				).href,
+			};
+		})
+	: [];
 
 // 首页站点级结构化数据用的作者头像 URL（Person.image），经 toAbsoluteImageUrl 三分解析
 const avatarUrl = await getAuthorAvatarUrl();
