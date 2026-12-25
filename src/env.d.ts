@@ -127,7 +127,6 @@ declare global {
 		toggleImmersiveTOC: () => void;
 		__immersiveReadingInit?: boolean;
 		// swup is defined in global.d.ts
-		closeAnnouncement: () => void;
 		semifullScrollHandler?: (() => void) | undefined;
 		initSemifullScrollDetection?: () => void;
 	}

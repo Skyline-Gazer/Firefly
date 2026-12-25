@@ -33,9 +33,6 @@ export const ko: Translation = {
 	[Key.tableOfContents]: "목차",
 	[Key.tocEmpty]: "이 페이지에는 목차가 없습니다",
 
-	// Announcement
-	[Key.announcement]: "공지사항",
-	[Key.announcementClose]: "닫기",
 
 	[Key.comments]: "댓글",
 	[Key.commentSection]: "댓글",

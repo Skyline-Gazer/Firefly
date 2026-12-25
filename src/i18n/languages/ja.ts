@@ -33,9 +33,6 @@ export const ja: Translation = {
 	[Key.tableOfContents]: "目次",
 	[Key.tocEmpty]: "このページには目次がありません",
 
-	// お知らせ
-	[Key.announcement]: "お知らせ",
-	[Key.announcementClose]: "閉じる",
 
 	[Key.comments]: "コメント",
 	[Key.commentSection]: "コメント欄",

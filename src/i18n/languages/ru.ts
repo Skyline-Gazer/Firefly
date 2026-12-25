@@ -33,9 +33,6 @@ export const ru: Translation = {
 	[Key.tableOfContents]: "Содержание",
 	[Key.tocEmpty]: "На этой странице нет оглавления",
 
-	// Объявление
-	[Key.announcement]: "Объявление",
-	[Key.announcementClose]: "Закрыть",
 
 	[Key.comments]: "Комментарии",
 	[Key.commentSection]: "Комментарии",

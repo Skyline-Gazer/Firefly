@@ -9,7 +9,6 @@ src/config/
 ├── index.ts                  # 配置索引文件 - 统一导出
 ├── siteConfig.ts             # 站点基础配置
 ├── analyticsConfig.ts        # 统计分析配置（Google Analytics、Umami、51la 等）
-├── announcementConfig.ts     # 公告配置
 ├── backgroundWallpaper.ts    # 背景壁纸配置
 ├── commentConfig.ts          # 评论系统配置
 ├── coverImageConfig.ts       # 封面图配置
@@ -46,7 +45,6 @@ import { profileConfig } from "@/config/profileConfig";
 |------|------|
 | `siteConfig.ts` | 站点基础配置（标题、描述、主题色、页面宽度、文章内容页配置等） |
 | `analyticsConfig.ts` | 统计分析配置（Google Analytics、Microsoft Clarity、Umami、51la） |
-| `announcementConfig.ts` | 公告配置（标题、内容、类型、链接等） |
 | `backgroundWallpaper.ts` | 背景壁纸配置（壁纸模式、图片、横幅文字等） |
 | `commentConfig.ts` | 评论系统配置（Twikoo、Waline、Artalk、Giscus、Disqus） |
 | `coverImageConfig.ts` | 封面图配置（文章封面图、随机封面图 API） |

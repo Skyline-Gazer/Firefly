@@ -32,9 +32,6 @@ export const zh_CN: Translation = {
 	[Key.tableOfContents]: "文章目录",
 	[Key.tocEmpty]: "当前页面没有目录",
 
-	// 公告栏
-	[Key.announcement]: "公告",
-	[Key.announcementClose]: "关闭",
 
 	[Key.comments]: "评论",
 	[Key.commentSection]: "评论区",
