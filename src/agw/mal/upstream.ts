@@ -49,12 +49,11 @@ export async function fetchMalListAll(
 	username: string,
 	kind: "anime" | "manga",
 	clientId: string,
-	maxTotal = 1000,
 ): Promise<MalListItem[]> {
 	const limit = 100;
 	let offset = 0;
 	const all: MalListItem[] = [];
-	while (all.length < maxTotal) {
+	for (;;) {
 		const { items } = await fetchMalListPage(
 			upstreamBase,
 			username,
@@ -69,7 +68,7 @@ export async function fetchMalListAll(
 		if (items.length < limit) break;
 		await sleep(100);
 	}
-	return all.slice(0, maxTotal);
+	return all;
 }
 
 function sleep(ms: number): Promise<void> {

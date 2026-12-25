@@ -10,6 +10,7 @@ declare global {
 		BANGUMI_ACCESS_TOKEN?: string;
 		AGW_UPSTREAM_BGM?: string;
 		AGW_UPSTREAM_MAL?: string;
+		AGW_SYNC_SECRET?: string;
 	}
 
 	interface R2HTTPMetadata {
@@ -19,6 +20,7 @@ declare global {
 	interface R2Object {
 		key: string;
 		size: number;
+		etag?: string;
 		httpMetadata?: R2HTTPMetadata;
 	}
 
@@ -31,6 +33,8 @@ declare global {
 	interface R2PutOptions {
 		httpMetadata?: R2HTTPMetadata;
 		customMetadata?: Record<string, string>;
+		onlyIfMatch?: string;
+		onlyIfNoneMatch?: string;
 	}
 
 	interface R2Bucket {

@@ -11,6 +11,7 @@ interface WorkerEnv {
 	BANGUMI_ACCESS_TOKEN?: string;
 	AGW_UPSTREAM_BGM?: string;
 	AGW_UPSTREAM_MAL?: string;
+	AGW_SYNC_SECRET?: string;
 }
 
 export default {

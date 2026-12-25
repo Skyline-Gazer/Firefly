@@ -29,8 +29,10 @@ async function main() {
 		if (enabled) subjectTypes.push(type);
 	}
 
+	const gatewayEnabled = siteConfig.animeGateway?.enabled === true;
 	const manifest: Record<string, unknown> = {
 		version: 1,
+		gatewayEnabled,
 		syncIntervalHours: siteConfig.animeGateway?.syncIntervalHours ?? 6,
 	};
 
@@ -43,6 +45,9 @@ async function main() {
 	if (siteConfig.pages.mal && username) {
 		manifest.mal = { username, kinds: ["anime", "manga"] as const };
 	}
+
+	manifest.gatewayEnabled =
+		gatewayEnabled && (manifest.bangumi !== undefined || manifest.mal !== undefined);
 
 	await fs.writeFile(OUT, `${JSON.stringify(manifest, null, "\t")}\n`);
 	console.log(`[AGW] Wrote ${OUT}`);

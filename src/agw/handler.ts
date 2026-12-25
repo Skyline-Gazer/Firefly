@@ -6,7 +6,8 @@ import { loadAgwManifest } from "./manifest";
 import { handleMalList } from "./mal/serve";
 import { headFromResponse, jsonError } from "./response";
 import { parseAgwRequest } from "./router";
-import { runAgwSync } from "./sync/run";
+import { isAgwRuntimeEnabled, runAgwSync } from "./sync/run";
+import { verifyAgwSyncRequest } from "./sync-auth";
 import type { AgwBindings, AgwExecutionContext } from "./types";
 
 export async function handleAgwRequest(
@@ -26,12 +27,19 @@ export async function handleAgwRequest(
 	}
 
 	const url = new URL(request.url);
+	const manifest = loadAgwManifest();
 	const parsed = parseAgwRequest(url);
+	if (
+		parsed.ok &&
+		!manifest.gatewayEnabled &&
+		parsed.route.provider !== "internal"
+	) {
+		return withSameOriginHeaders(jsonError(503, "Anime gateway is disabled."));
+	}
 	if (!parsed.ok) {
 		return withSameOriginHeaders(jsonError(parsed.status, parsed.message));
 	}
 
-	const manifest = loadAgwManifest();
 	const auth = authorizeRoute(manifest, parsed.route);
 	if (!auth.ok) {
 		return withSameOriginHeaders(jsonError(auth.status, auth.message));
@@ -39,8 +47,10 @@ export async function handleAgwRequest(
 
 	let response: Response;
 	if (parsed.route.provider === "internal") {
-		if (request.headers.get("X-Agw-Internal-Sync") !== "1") {
+		if (!verifyAgwSyncRequest(request, env)) {
 			response = jsonError(403, "Forbidden.");
+		} else if (!isAgwRuntimeEnabled(manifest, env)) {
+			response = jsonError(503, "Anime gateway disabled.");
 		} else {
 			const result = await runAgwSync(env, manifest, ctx);
 			response = new Response(JSON.stringify(result), {
@@ -50,6 +60,7 @@ export async function handleAgwRequest(
 		}
 	} else if (parsed.route.provider === "cdn") {
 		response = await serveCdnImage(
+			request,
 			env.ANIME_CACHE,
 			parsed.route.providerKey,
 			parsed.route.imageId,
@@ -70,5 +81,8 @@ export async function handleAgwScheduled(
 	ctx: AgwExecutionContext,
 ): Promise<void> {
 	const manifest = loadAgwManifest();
-	await runAgwSync(env, manifest, ctx);
+	if (!isAgwRuntimeEnabled(manifest, env)) {
+		return;
+	}
+	await runAgwSync(env, manifest);
 }

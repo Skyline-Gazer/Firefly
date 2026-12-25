@@ -9,7 +9,11 @@ import "@/styles/pages/common.css";
 import "@/styles/pages/media-grid.css";
 import type { MalListItem } from "@/types/mal";
 import { formatDateI18n } from "@/utils/date-utils";
-import { resolveMalApiBase } from "@/utils/anime-gateway-url";
+import { rewriteToGatewayCdnUrls } from "@/agw/image-core";
+import {
+	isAnimeGatewayEnabled,
+	resolveMalApiBase,
+} from "@/utils/anime-gateway-url";
 import {
 	fetchMalList,
 	type MalCategory,
@@ -91,6 +95,9 @@ async function fetchAll(kind: MalListKind): Promise<MalListItem[]> {
 		await new Promise((resolve) => setTimeout(resolve, delay));
 	}
 
+	if (isAnimeGatewayEnabled()) {
+		return await rewriteToGatewayCdnUrls(allItems, "mal");
+	}
 	return allItems;
 }
 

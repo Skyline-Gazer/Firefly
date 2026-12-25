@@ -25,17 +25,17 @@ export async function fetchBangumiCollectionsPage(
 	return payload.data ?? [];
 }
 
+/** Full pagination until upstream returns a short page. */
 export async function fetchBangumiCollectionsAll(
 	upstreamBase: string,
 	username: string,
 	subjectType: number,
 	token?: string,
-	maxTotal = 1000,
 ): Promise<UserSubjectCollection[]> {
 	const limit = 50;
 	let offset = 0;
 	const all: UserSubjectCollection[] = [];
-	while (all.length < maxTotal) {
+	for (;;) {
 		const batch = await fetchBangumiCollectionsPage(
 			upstreamBase,
 			username,
@@ -50,7 +50,7 @@ export async function fetchBangumiCollectionsAll(
 		if (batch.length < limit) break;
 		await sleep(50);
 	}
-	return all.slice(0, maxTotal);
+	return all;
 }
 
 function sleep(ms: number): Promise<void> {

@@ -7,9 +7,16 @@ import {
 } from "../r2-store";
 import type { BangumiCollectionsRoute } from "../router";
 import { jsonOk } from "../response";
-import { ensureImageCached, rewriteImageUrlsInJson } from "../images";
+import { rewriteLazyCdnUrls } from "../images";
 import { fetchBangumiCollectionsAll } from "./upstream";
 import { cachedJsonResponse } from "../cache-layer";
+import {
+	backfillLockKey,
+	releaseBackfillLock,
+	releaseSyncLock,
+	tryAcquireBackfillLock,
+	tryAcquireSyncLock,
+} from "../sync/lock";
 
 const BGM_SNAPSHOT_PREFIX = "bgm/snapshots/";
 
@@ -30,26 +37,44 @@ export async function handleBangumiCollections(
 		);
 
 		if (!snapshot && bucket) {
-			const upstream =
-				env.AGW_UPSTREAM_BGM?.replace(/\/$/, "") || "https://api.bgm.tv";
-			const data = await fetchBangumiCollectionsAll(
-				upstream,
+			const lockKey = backfillLockKey(
+				"bgm",
 				route.username,
-				subjectType,
-				env.BANGUMI_ACCESS_TOKEN,
+				`subject_${subjectType}`,
 			);
-			const objectKey = `${BGM_SNAPSHOT_PREFIX}${encodeURIComponent(route.username)}/subject_${subjectType}/latest.json`;
-			await publishSnapshot(
-				bucket,
-				pointerKey,
-				objectKey,
-				data,
-				data.length,
-			);
-			snapshot = await readActiveSnapshot<UserSubjectCollection[]>(
-				bucket,
-				pointerKey,
-			);
+			if (await tryAcquireBackfillLock(bucket, lockKey)) {
+				try {
+					if (await tryAcquireSyncLock(bucket, "backfill")) {
+						try {
+							const upstream =
+								env.AGW_UPSTREAM_BGM?.replace(/\/$/, "") ||
+								"https://api.bgm.tv";
+							const data = await fetchBangumiCollectionsAll(
+								upstream,
+								route.username,
+								subjectType,
+								env.BANGUMI_ACCESS_TOKEN,
+							);
+							const objectKey = `${BGM_SNAPSHOT_PREFIX}${encodeURIComponent(route.username)}/subject_${subjectType}/latest.json`;
+							await publishSnapshot(
+								bucket,
+								pointerKey,
+								objectKey,
+								data,
+								data.length,
+							);
+							snapshot = await readActiveSnapshot<UserSubjectCollection[]>(
+								bucket,
+								pointerKey,
+							);
+						} finally {
+							await releaseSyncLock(bucket);
+						}
+					}
+				} finally {
+					await releaseBackfillLock(bucket, lockKey);
+				}
+			}
 		}
 
 		if (!snapshot) {
@@ -66,7 +91,7 @@ export async function handleBangumiCollections(
 
 		const total = items.length;
 		const page = items.slice(route.offset, route.offset + route.limit);
-		const rewritten = await rewriteBangumiImages(bucket, page);
+		const rewritten = await rewriteLazyCdnUrls(page, "bgm");
 
 		const body = {
 			data: rewritten,
@@ -76,25 +101,4 @@ export async function handleBangumiCollections(
 		};
 		return jsonOk(body);
 	});
-}
-
-async function rewriteBangumiImages(
-	bucket: R2Bucket | undefined,
-	items: UserSubjectCollection[],
-): Promise<UserSubjectCollection[]> {
-	if (!bucket) return items;
-	const urlMap = new Map<string, string>();
-
-	for (const item of items) {
-		const imgs = item.subject?.images;
-		if (!imgs) continue;
-		for (const url of [imgs.large, imgs.common, imgs.medium, imgs.small, imgs.grid]) {
-			if (!url || urlMap.has(url)) continue;
-			const cdn = await ensureImageCached(bucket, "bgm", url);
-			if (cdn) urlMap.set(url, cdn);
-		}
-	}
-
-	const mappedRewrite = (url: string) => urlMap.get(url) ?? null;
-	return rewriteImageUrlsInJson(items, mappedRewrite) as UserSubjectCollection[];
 }

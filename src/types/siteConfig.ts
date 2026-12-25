@@ -172,6 +172,8 @@ export type SiteConfig = {
 	animeGateway?: {
 		enabled?: boolean;
 		syncIntervalHours?: number;
+		/** Public site origin for static build fetches, e.g. `https://blog.example.com` */
+		buildBaseUrl?: string;
 	};
 
 	// bangumi配置

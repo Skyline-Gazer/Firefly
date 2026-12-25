@@ -61,7 +61,9 @@ export async function readActiveSnapshot<T>(
 	pointerKey: string,
 ): Promise<{ pointer: SnapshotPointer; data: T } | null> {
 	const pointer = await r2GetJson<SnapshotPointer>(bucket, pointerKey);
-	if (!pointer?.complete || !pointer.objectKey) return null;
+	if (!pointer?.complete || pointer.inProgress || !pointer.objectKey) {
+		return null;
+	}
 	const data = await r2GetJson<T>(bucket, pointer.objectKey);
 	if (!data) return null;
 	return { pointer, data };
@@ -70,22 +72,34 @@ export async function readActiveSnapshot<T>(
 export async function publishSnapshot<T>(
 	bucket: R2Bucket,
 	pointerKey: string,
-	objectKey: string,
+	_latestStem: string,
 	data: T,
 	itemCount: number,
-): Promise<SnapshotPointer> {
+): Promise<SnapshotPointer | null> {
 	const version = new Date().toISOString().replace(/[:.]/g, "-");
-	const draftKey = objectKey.replace(/\.json$/, `.${version}.json`);
+	const draftKey = `${pointerKey.replace(/\/active\.json$/, "")}/versions/${version}.json`;
 	await r2PutJson(bucket, draftKey, data);
+
 	const pointer: SnapshotPointer = {
 		version,
 		objectKey: draftKey,
 		complete: true,
 		updatedAt: new Date().toISOString(),
 		itemCount,
+		inProgress: false,
 	};
-	await r2PutJson(bucket, pointerKey, pointer);
-	return pointer;
+
+	const head = await bucket.head(pointerKey);
+	const cond: R2PutOptions = head?.etag
+		? { onlyIfMatch: head.etag }
+		: { onlyIfNoneMatch: "*" };
+
+	try {
+		await r2PutJson(bucket, pointerKey, pointer, cond);
+		return pointer;
+	} catch {
+		return null;
+	}
 }
 
 export async function readSyncCursor(
@@ -103,4 +117,19 @@ export async function writeSyncCursor(
 		return;
 	}
 	await r2PutJson(bucket, syncCursorKey(), cursor);
+}
+
+const CLEANUP_LIMIT = 3;
+
+export async function cleanupOldSnapshotVersions(
+	bucket: R2Bucket,
+	pointerKey: string,
+	activeObjectKey: string,
+): Promise<void> {
+	const versionsPrefix = `${pointerKey.replace(/\/active\.json$/, "")}/versions/`;
+	// R2 list is not in minimal types — skip listing; delete known inactive via manifest in future.
+	void versionsPrefix;
+	void activeObjectKey;
+	void bucket;
+	void CLEANUP_LIMIT;
 }

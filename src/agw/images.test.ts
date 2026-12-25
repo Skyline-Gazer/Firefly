@@ -4,7 +4,7 @@ import {
 	imageIdFromUrl,
 	isAllowedImageUrl,
 	rewriteImageUrlsInJson,
-} from "./images";
+} from "./image-core";
 
 describe("isAllowedImageUrl", () => {
 	it("allows Bangumi and MAL CDN hosts", () => {
@@ -33,10 +33,10 @@ describe("rewriteImageUrlsInJson", () => {
 });
 
 describe("cdn helpers", () => {
-	it("builds stable image ids and CDN paths", () => {
+	it("builds sha256 image ids and CDN paths", async () => {
 		const url = "https://cdn.myanimelist.net/images/anime/1/1.jpg";
-		const id = imageIdFromUrl(url);
-		expect(id).toMatch(/^[0-9a-f]{8}$/);
+		const id = await imageIdFromUrl(url);
+		expect(id).toMatch(/^[0-9a-f]{64}$/);
 		expect(cdnImageUrl("mal", id)).toBe(`/agw/cdn/mal/${id}`);
 	});
 });

@@ -4,6 +4,7 @@ import type { AgwManifest } from "./types";
 
 const manifest: AgwManifest = {
 	version: 1,
+	gatewayEnabled: true,
 	syncIntervalHours: 6,
 	bangumi: { userId: "1143164", subjectTypes: [1, 2, 3, 4] },
 	mal: { username: "cuteleaf", kinds: ["anime", "manga"] },
