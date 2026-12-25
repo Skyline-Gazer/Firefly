@@ -29,8 +29,6 @@ enum I18nKey {
 	tocEmpty = "tocEmpty",
 
 	// 公告栏
-	announcement = "announcement",
-	announcementClose = "announcementClose",
 
 	comments = "comments",
 	commentSection = "commentSection",

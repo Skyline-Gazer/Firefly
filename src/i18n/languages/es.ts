@@ -33,9 +33,6 @@ export const es: Translation = {
 	[Key.tableOfContents]: "Índice",
 	[Key.tocEmpty]: "Esta página no tiene índice",
 
-	// Announcement
-	[Key.announcement]: "Anuncio",
-	[Key.announcementClose]: "Cerrar",
 
 	[Key.comments]: "Comentarios",
 	[Key.commentSection]: "Comentarios",
