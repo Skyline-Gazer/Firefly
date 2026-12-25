@@ -9,6 +9,7 @@ import "@/styles/pages/common.css";
 import "@/styles/pages/media-grid.css";
 import type { MalListItem } from "@/types/mal";
 import { formatDateI18n } from "@/utils/date-utils";
+import { resolveMalApiBase } from "@/utils/anime-gateway-url";
 import {
 	fetchMalList,
 	type MalCategory,
@@ -28,7 +29,7 @@ const buildTime = formatDateI18n(new Date());
 const malConfig = {
 	username: siteConfig.mal?.username || "",
 	clientId: siteConfig.mal?.clientId || "",
-	apiUrl: siteConfig.mal?.apiUrl || "https://api.myanimelist.net/v2",
+	apiUrl: resolveMalApiBase(),
 	animeBaseUrl:
 		siteConfig.mal?.animeBaseUrl || "https://myanimelist.net/anime/",
 	mangaBaseUrl:
